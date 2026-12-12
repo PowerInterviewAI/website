@@ -85,30 +85,24 @@ cut to the music. Live help is only ever described as something for interviews w
 allowed. `media/demos/tour.webp` is its cover. `TourPlayer` centres its play button, so the cover
 keeps that spot free of faces and text.
 
-## Open Graph image
+## Link preview and social banners
 
-`brand/open-graph.png` is 1200x630 and is rendered from the real report screenshot by
-`node scripts/generate-og.mjs`. Re-run it when the language count or the report screen changes.
-Social platforms cache this image by URL, so a replacement may take time to appear on links that
-were already shared.
-
-## Social covers
-
-`brand/social/*.png` (outside `public/`, since the site never serves them) are the profile
-banners for X, LinkedIn (profile and company page), Facebook, YouTube, the GitHub social preview
-and the Product Hunt gallery. `node scripts/generate-covers.mjs [name...]` renders them from the
-same real screenshots as the Open Graph card; each platform's size and safe area is listed at the
-top of the script. Both scripts share `scripts/lib/render-html.mjs`. Re-run them together when the
-hero copy or the language count changes.
+`node scripts/generate-social.mjs [name...]` renders `public/brand/open-graph.jpg` (1200x630, the
+link preview) and `brand/social/*.png` (outside `public/`, since the site never serves them): the
+banners for X, LinkedIn (profile and company page), Facebook and YouTube, the GitHub social preview
+and the Product Hunt gallery. Each platform's size and safe area is listed at the top of the script.
+The app window in them is `docs/app/overview.jpg`; the photographs are in `brand/photos/`. Re-run it
+when the hero copy, the language count or that screenshot changes. Platforms cache the link preview
+by URL, so a replacement may take time to appear on links that were already shared.
 
 ## People
 
 The stories are fictional, and so is everyone in the videos, the role clips and
 `media/lifestyle/*`. They were generated locally in ComfyUI: Qwen Image Edit 2511 for the still, a
 Z-Image Turbo pass for camera-like skin and light, Wan 2.2 for motion and FILM for 30 fps. A picture
-that does not pass for a photograph is thrown away. Different pictures show different people; only
-the two leads of the tour come back, as the presenters of the tutorials. Never caption anyone as a
-customer. The copy beside the tour says they are fictional.
+that does not pass for a photograph is thrown away. Different pictures show different people, and
+every tutorial has its own presenter; only the tour's lead comes back, as the candidate in the
+recorded calls. Never caption anyone as a customer. The copy beside the tour says they are fictional.
 
 Behind the app the picture stays bright, so the dark window and its glow stand out. The app window
 is never narrow enough for its bottom bar to take a second row; the recorder refuses one that is.
