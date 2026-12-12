@@ -21,7 +21,7 @@ export default {
     label: 'Tutorial 10',
     title: 'Simple, honest plans',
     note: 'Start free. Pay once. No surprise renewals.',
-    clip: 'h_explain',
+    clip: 't10',
   },
   intro:
     'One good interview can change your salary for years. So let us keep the price simple: start free, pay once when you are ready, and never get a surprise bill.',

@@ -3,24 +3,28 @@ import fs from 'node:fs';
 import { CALL } from './03-live-interview.mjs';
 import { LIVE, account, home, liveAnswer, named, startLive } from './sample.mjs';
 
-const summary = `## Summary
+const summary = `# **Emma Sato - Senior Product Manager Interview**
+
+## **Interview Summary**
 
 Second-round interview for **Senior Product Manager, Growth** at Northwind Travel. Emma explained how she raised activation at Brightpath, and how she decides with incomplete data.
 
-## Strengths
+## **Key Strengths**
 
 - Opened with a result: activation from **31% to 52%**
 - Named the team and her own part in the work
 - Gave a clear rule for deciding: smallest test, fixed date
 
-## Gaps
+## **Key Weaknesses**
 
 - The trade-off behind the rebuild was not explained
-- No example yet of a test that failed
 
-## Next steps
+## **Areas for Improvement**
 
 - Prepare one story about an experiment that did not work
+
+## **Recommended Post-Interview Actions**
+
 - Send a thank-you note that mentions the activation result
 `;
 export default {
@@ -35,7 +39,7 @@ export default {
     label: 'Tutorial 4',
     title: 'Keep every answer',
     note: 'Turn the interview into a report you can learn from.',
-    clip: 'h_report',
+    clip: 't04',
   },
   intro:
     'The call ends, and ten minutes later you have already forgotten half of it. Not this time. Let us turn the whole interview into a report.',

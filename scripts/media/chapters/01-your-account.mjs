@@ -18,7 +18,7 @@ export default {
     label: 'Tutorial 1',
     title: 'Your first two minutes',
     note: 'Create your account, sign in, and never get locked out.',
-    clip: 'h_hello',
+    clip: 't01',
   },
   intro:
     'Hi, and welcome! Two minutes from now, you will be signed in, with fifteen free minutes ready to use. No credit card. Let us get you started.',

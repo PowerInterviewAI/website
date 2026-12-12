@@ -81,7 +81,7 @@ const jobs = {
       '-i',
       join(work, 'stage/report.png'),
       '-vf',
-      'scale=1280:-2:flags=lanczos,crop=1280:887:0:0',
+      'scale=1280:-2:flags=lanczos,crop=1280:887:0:90',
       '-frames:v',
       '1',
       join(media, 'docs/export/example.png')

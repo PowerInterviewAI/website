@@ -14,7 +14,7 @@ export default {
     label: 'Tutorial 9',
     title: 'Hands on the keyboard',
     note: 'Move, resize and read, without reaching for the mouse.',
-    clip: 'm_hello',
+    clip: 't09',
   },
   intro:
     'Eyes on the camera, hands on the keyboard. These shortcuts let you control everything, without ever looking for a button.',

@@ -13,7 +13,7 @@ export default liveIn({
     label: 'チュートリアル 12 · 日本語',
     title: 'もう、頭が真っ白にならない',
     note: '最初の質問から最後まで、ライブアシスタントがそばに。',
-    clip: 'h_hello',
+    clip: 't12',
     size: 70,
   },
   intro:

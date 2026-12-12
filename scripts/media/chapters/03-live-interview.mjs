@@ -15,7 +15,7 @@ export default {
     label: 'Tutorial 3',
     title: 'Never go blank again',
     note: 'The live assistant, from the first question to the last.',
-    clip: 'h_laptop',
+    clip: 't03',
   },
   intro:
     'You know the feeling. The question lands, and your mind goes blank. What if the right words were already waiting, right beside the call?',

@@ -58,7 +58,7 @@ export default {
     label: 'Tutorial 6',
     title: 'It reads diagrams too',
     note: 'One key turns a picture on screen into a clear answer.',
-    clip: 'm_explain',
+    clip: 't06',
   },
   intro:
     'Walk me through this diagram. Six words that make any engineer sweat. Here is how one key turns a wall of boxes and arrows into a clear story.',

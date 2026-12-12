@@ -14,7 +14,7 @@ export default liveIn({
     label: 'Tutorial 11 · Español',
     title: 'No te quedes en blanco',
     note: 'El asistente en directo, de la primera pregunta a la última.',
-    clip: 'h_laptop',
+    clip: 't11',
     size: 74,
   },
   intro:

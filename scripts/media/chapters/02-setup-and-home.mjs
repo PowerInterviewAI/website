@@ -20,7 +20,7 @@ export default {
     label: 'Tutorial 2',
     title: 'Make it know you',
     note: 'Eight quick steps, and every answer is built on your own story.',
-    clip: 'h_explain',
+    clip: 't02',
   },
   intro:
     'A generic answer never got anyone hired. So before anything else, the app gets to know you: your experience, and the job you want. It takes about two minutes.',

@@ -77,7 +77,7 @@ export default {
     label: 'Tutorial 7',
     title: 'Practise out loud',
     note: 'An AI interviewer that asks, listens, and scores every answer.',
-    clip: 'h_practice',
+    clip: 't07',
   },
   intro:
     'In your head, your answer is perfect. Out loud, it falls apart. There is only one cure: saying it, before it counts. Meet your practice interviewer.',

@@ -24,7 +24,7 @@ export default {
     label: 'Tutorial 8',
     title: 'In your language',
     note: '97 interview languages, and an app that adapts to you.',
-    clip: 'h_laptop',
+    clip: 't08',
   },
   intro:
     'Dream job abroad? Interview in Spanish, Japanese, German, or any of ninety-seven languages. And make the app feel like home while you are at it.',

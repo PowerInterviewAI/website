@@ -57,7 +57,7 @@ export default {
     label: 'Tutorial 5',
     title: 'Screenshot it. Solve it.',
     note: 'A coding practice round, without leaving the keyboard.',
-    clip: 'm_hello',
+    clip: 't05',
   },
   intro:
     'Coding rounds are not about memory. They are about staying calm, and thinking out loud. Here is how to practise one, with a patient partner right beside your editor.',
