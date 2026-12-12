@@ -93,7 +93,7 @@ export async function generateMetadata({
       description: site.description,
       images: [
         {
-          url: '/brand/open-graph.png',
+          url: '/brand/open-graph.jpg',
           width: 1200,
           height: 630,
           alt: site.ogAlt,
@@ -106,7 +106,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: site.twitterTitle,
       description: site.twitterDescription,
-      images: ['/brand/open-graph.png'],
+      images: ['/brand/open-graph.jpg'],
     },
   };
 }

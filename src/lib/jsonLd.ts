@@ -72,7 +72,7 @@ export function buildSoftwareApplicationJsonLd(plans: Plan[] | null, locale: Loc
     operatingSystem: 'Windows, macOS',
     downloadUrl: absoluteUrl(localizePath(locale, DOWNLOAD_HREF)),
     description: structured.softwareDescription,
-    image: `${SITE_URL}/brand/open-graph.png`,
+    image: `${SITE_URL}/brand/open-graph.jpg`,
     // The Organization block in the root layout carries the full record.
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
@@ -194,7 +194,7 @@ export const buildDocArticleJsonLd = ({
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
   inLanguage: 'en',
-  image: `${SITE_URL}/brand/open-graph.png`,
+  image: `${SITE_URL}/brand/open-graph.jpg`,
   author: { '@id': ORGANIZATION_ID },
   publisher: { '@id': ORGANIZATION_ID },
   about: { '@id': SOFTWARE_ID },

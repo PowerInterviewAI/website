@@ -198,7 +198,7 @@ export const LEGACY_ASSET_REDIRECTS = [
   { source: '/logo.png', destination: '/brand/logo.png' },
   { source: '/favicon.png', destination: '/brand/favicon.png' },
   { source: '/favicon.svg', destination: '/brand/favicon.svg' },
-  { source: '/open-graph.png', destination: '/brand/open-graph.png' },
+  { source: '/open-graph.png', destination: '/brand/open-graph.jpg' },
   { source: '/media/docs/install-windows.png', destination: '/media/docs/install/windows.png' },
   { source: '/media/docs/install-macos.png', destination: '/media/docs/install/macos.png' },
   {
