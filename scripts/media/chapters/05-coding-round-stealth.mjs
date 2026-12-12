@@ -48,7 +48,7 @@ export default {
   },
   desk: { width: 1600, height: 900 },
   taskbar: true,
-  zoom: 1.2,
+  zoom: 1,
   window: { width: 1000, height: 660, x: 40, y: 110 },
   behind: page('code-top0'),
   config: { hintOnlyMode: true },

@@ -26,6 +26,7 @@ export const bubble = (pattern) => `(${text(pattern)})?.closest('.rounded-2xl')`
 export function createDirector(ctx) {
   const { win, keys, log, now, backend, chapter, view, appStateService } = ctx;
   const page = win.webContents;
+  page.session.setSpellCheckerEnabled(false);
   const js = (code) => page.executeJavaScript(code, true);
   let at = { x: view.width * 0.62, y: view.height * 0.72 };
 
@@ -34,8 +35,17 @@ export function createDirector(ctx) {
       `window.__shown = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && r.bottom > 0 && r.top < innerHeight; }; 1`
     );
   const zoom = () => js('outerWidth / innerWidth').catch(() => 1);
+  // `named` only finds what is on screen, so a button under the fold is wheeled into view first.
+  const unfold = (target) =>
+    js(
+      `(() => { const was = window.__shown; window.__shown = (e) => e.getBoundingClientRect().width > 1; const e = ${target}; window.__shown = was; if (!e) return; const r = e.getBoundingClientRect(); const mid = r.top + r.height / 2; if (mid > 8 && mid < innerHeight - 8) return; e.scrollIntoView({ block: 'center', behavior: 'smooth' }); return true; })()`
+    )
+      .then((moved) => moved && sleep(700))
+      .catch(() => {});
   async function rect(target, timeout = 12000) {
     const end = Date.now() + timeout;
+    await helper();
+    await unfold(target);
     for (;;) {
       await helper();
       const r = await js(
@@ -238,6 +248,9 @@ export function createDirector(ctx) {
         if (beat.section) log('section', { name: beat.section });
         if (beat.focus === null || beat.section) log('focus', { rect: null });
         if (beat.pre) await beat.pre(d);
+        // Below this width the app's control bar takes a second row, which looks broken in a film.
+        if (await js(`!!document.querySelector('#control-panel') && innerWidth <= 815`))
+          throw new Error('window too narrow: the control bar wraps');
         const voice = beat.say ? await clip(beat.say, 'narrator', chapter.lang) : null;
         const t0 = performance.now();
         if (voice)

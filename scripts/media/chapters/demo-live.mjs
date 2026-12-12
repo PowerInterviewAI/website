@@ -10,7 +10,7 @@ export default {
   call: LIVE,
   answer: liveAnswer,
   ...CALL,
-  zoom: 1.1,
+  zoom: 1,
   before: async (d) => {
     await home(d);
     d.scene('call', {

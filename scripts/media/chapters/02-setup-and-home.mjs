@@ -4,6 +4,7 @@ const next = (d) => d.click(named('/^Continue$/', 0, 'button'));
 export default {
   id: '02-setup-and-home',
   title: 'Setup and the home screen',
+  zoom: 1,
   account: {
     onboarding_completed: false,
     interview_config: { full_name: '', profile_data: '', context: '' },

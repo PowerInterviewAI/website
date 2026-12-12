@@ -482,7 +482,7 @@ window.run = async function run(job) {
           look,
           smooth((t - v.t + 0.2) / 0.5) * smooth((v.t + v.seconds + 0.5 - t) / 0.7)
         );
-    return 0.46 - 0.32 * look;
+    return 0.16 - 0.1 * look;
   };
   async function appWindow(t, win) {
     const i = before(shots, t);

@@ -35,8 +35,8 @@ export default {
   },
   desk: { width: 1600, height: 900 },
   taskbar: true,
-  zoom: 1.2,
-  window: { width: 900, height: 660, x: 660, y: 120 },
+  zoom: 1.05,
+  window: { width: 900, height: 660, x: 680, y: 110 },
   behind: page,
   config: { hintOnlyMode: true },
   answer: ({ kind }) =>

@@ -8,8 +8,8 @@ export default {
   answer: liveAnswer,
   desk: { width: 1600, height: 900 },
   taskbar: true,
-  zoom: 1.2,
-  window: { width: 900, height: 620, x: 350, y: 110 },
+  zoom: 1.1,
+  window: { width: 1100, height: 680, x: 250, y: 80 },
   card: {
     label: 'Tutorial 9',
     title: 'Hands on the keyboard',

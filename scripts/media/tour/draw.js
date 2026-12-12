@@ -83,7 +83,7 @@ window.runTour = async (job) => {
       lg.filter = 'blur(5px)';
       lg.drawImage(img, -10, -6, W / 6 + 20, H / 6 + 12);
       g.drawImage(layer, 0, 0, W, H);
-      g.fillStyle = 'rgba(16,9,8,.45)';
+      g.fillStyle = 'rgba(16,9,8,.2)';
       g.fillRect(0, 0, W, H);
       const a = s.app.full ? 620 : 660,
         x = left ? 70 : W - 70 - a,
@@ -136,7 +136,7 @@ window.runTour = async (job) => {
   function callFrame(t, n) {
     // The eye goes to the face while the question is asked, then to the answer.
     const asked = lines.find((l) => l.who === 'interviewer');
-    const held = 0.12 + 0.36 * smooth((t - asked.t - asked.seconds + 0.3) / 0.8);
+    const held = 0.05 + 0.12 * smooth((t - asked.t - asked.seconds + 0.3) / 0.8);
     g.fillStyle = `rgba(9,6,10,${held * smooth(n / 0.6)})`;
     g.fillRect(0, 0, W, H);
     const g2 = g.createLinearGradient(0, H - 120, 0, H);
