@@ -6,13 +6,13 @@ Twelve narrated walkthroughs of the desktop app: ten in English that cover the w
 
 ## 1. Your account: create, sign in, reset, sign out
 
-Create an account in three steps, sign in and see what Remember me keeps, sign out, and reset a forgotten password. (3 minutes)
+Create an account in three steps, sign in, see what Remember me keeps, and reset a forgotten password. (2 minutes)
 
 ![Tutorial 1: creating an account, signing in, signing out and resetting a password](/media/tutorials/01-your-account.mp4)
 
 ## 2. First-run setup and the home screen
 
-The setup wizard a new account sees once, step by step, then the home screen and the account page where your name, CV and job context live. (2 minutes)
+The setup wizard a new account sees once, step by step, then the home screen and the account page where you change the job context before each interview. (2 minutes)
 
 ![Tutorial 2: the first-run setup wizard, the home screen and the account page](/media/tutorials/02-setup-and-home.mp4)
 
@@ -30,25 +30,25 @@ Nothing is written to disk until you save it. Stop offers Word or Markdown, and 
 
 ## 5. Triggered suggestions: a coding round in stealth mode
 
-A sample coding problem solved in stealth mode, one hotkey at a time: park and fade the window, capture the whole problem in several screenshots, ask, scroll the answer, type it in and run it. Use this in practice, and only in interviews that allow AI tools. (5 minutes)
+A sample coding problem solved in stealth mode, one hotkey at a time: park and fade the window, capture the whole problem in several screenshots, ask, scroll the answer, type it in and run it. Use this in practice, and only in interviews that allow AI tools. (2 minutes)
 
 ![Tutorial 5: a coding practice round in stealth mode with triggered suggestions](/media/tutorials/05-coding-round-stealth.mp4)
 
 ## 6. Triggered suggestions: describing a diagram
 
-Triggered suggestions are not only for code. A system design diagram on screen and the interviewer's question become a structured answer with one keystroke. (2 minutes)
+Triggered suggestions are not only for code. A system design diagram on screen and the interviewer's question become a structured answer with one keystroke. (1 minute)
 
 ![Tutorial 6: a triggered suggestion that describes an architecture diagram](/media/tutorials/06-diagram-triggered-suggestion.mp4)
 
 ## 7. The mock interview and its report
 
-Set up a practice session, answer spoken questions out loud, and read the scored report: an overall score, strengths, gaps and a stronger answer for every question. (4 minutes)
+Set up a practice session, answer spoken questions out loud, and read the scored report: an overall score, strengths, gaps and a stronger answer for every question. (2 minutes)
 
 ![Tutorial 7: a mock interview from setup to the scored report](/media/tutorials/07-mock-interview.mp4)
 
 ## 8. Languages and settings
 
-Change the interview language mid-call, switch the app's own language, and go through Configuration setting by setting. (3 minutes)
+Change the interview language mid-call, switch the app's own language, and see the settings worth knowing before a big day. (2 minutes)
 
 ![Tutorial 8: interview and app languages, and every setting in Configuration](/media/tutorials/08-languages-and-settings.mp4)
 
@@ -60,7 +60,7 @@ Every window shortcut, then stealth mode one hotkey at a time: opacity levels, s
 
 ## 10. Plans, the website and notices
 
-Your plan and the passes, checkout and payment history on the website, your password, and the notices the app shows on its own: a session replaced by another computer, and free time running out. (3 minutes)
+Your free minutes, the three passes and what they cost, checkout on the website, and why one account runs one interview at a time. (1 minute)
 
 ![Tutorial 10: plans, the account website and the app's notices](/media/tutorials/10-plans-website-notices.mp4)
 

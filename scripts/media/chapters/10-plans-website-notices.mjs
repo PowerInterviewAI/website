@@ -29,7 +29,7 @@ export default {
   recapTitle: 'Plans in one minute',
   recap: [
     '15 free minutes, no card needed',
-    'Passes from $15 a month, billed yearly',
+    'A year for $180: just $15 a month',
     'Unlimited interviews on the Max model',
     'Prepaid: it never renews by itself',
   ],
