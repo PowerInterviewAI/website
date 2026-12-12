@@ -33,8 +33,9 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 - **Dual-Channel**: Your microphone captures your voice; system audio loopback captures the interviewer automatically
 - Streams transcription live via WebSocket with low latency
-- Each line is labeled by speaker (your name or "Interviewer") with a timestamp
-- Auto-scroll keeps up with new lines; a toggle lets you pause and scroll back
+- The interviewer's words appear on screen as chat bubbles, with the suggested answer beside each question
+- Both sides are kept for the saved report, where each line carries the speaker (your name or "Interviewer") and a timestamp
+- The view follows new answers until you scroll up, and a button takes you back to the newest
 - Change your microphone **mid-interview** without stopping the session - the swap is instant, with no gap in the transcript and nothing to reconnect
 
 ### Interview Language
@@ -64,8 +65,8 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture in Configuration, and the setting applies in stealth mode too. On macOS some newer recorders and meeting apps can still capture the window
 - Some employers and assessment platforms do not allow AI assistance. Check the rules for each interview and use live help only where it is permitted
 - Available while a live interview runs, stealth mode makes the window a click-through overlay with no taskbar button, so your keyboard and mouse stay locked on your coding challenge or video call
-- A minimal status bar shows running state, your plan or free time left, and active hotkeys
-- A hotkey cycles the window through opacity levels, so you can glance at suggestions without switching focus
+- The control bar gives way to a slim status line with the running state, your plan or free time left, the suggestion style and the hotkeys
+- A hotkey cycles the window through four opacity levels (95, 75, 55 and 35%), so you can glance at suggestions without switching focus
 - Entire workflow controllable by keyboard shortcuts - no mouse required, no lost focus
 
 ### Smart Meeting Notes & Export
@@ -78,17 +79,17 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 - 15 free minutes for every new account, on the Lite model with every feature, spent by the minute across live and mock sessions
 - A subscription - $25 a month, $60 a quarter or $180 a year - makes every session unlimited on the Max model
-- Passes are prepaid in coins and never renew on their own
+- Passes are prepaid in cryptocurrency and never renew on their own
 - Your plan and its end date, or your free time left, are shown live inside the app
 - Subscribe from the app's **Subscription** page, which opens checkout in your [account](/account/billing) on the website, where your payment history and payment status are kept
 
 ### Global Hotkeys
 
-Every function in Power Interview AI is accessible from any window via keyboard shortcuts:
+The controls you need during an interview work from any window via keyboard shortcuts:
 
 | Action                                      | Windows                         | macOS         |
 | ------------------------------------------- | ------------------------------- | ------------- |
-| Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
+| Stop the session & exit stealth             | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
 | Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
 | Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
@@ -100,8 +101,8 @@ Every function in Power Interview AI is accessible from any window via keyboard 
 | Scroll triggered suggestions panel          | `Ctrl+Shift+[U, I, O]`          | `⌃⌥[U, I, O]` |
 | Capture screen                              | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
 | Clear captures                              | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
-| Trigger without captures                    | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
-| Trigger with captures                       | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
+| Ask for a suggestion                        | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
+| Capture if none is waiting, then ask        | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
 
 On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Shift`, because `Ctrl+Shift` combinations collide with system shortcuts there. `⇧` is Shift and `⌘` is Command.
 
@@ -109,7 +110,7 @@ On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Sh
 
 ## How It Is Built
 
-Power Interview AI consists of three layers running together on your machine:
+Power Interview AI consists of three layers, two on your machine and one in the cloud:
 
 | Layer            | Technology                    | Purpose                                         |
 | ---------------- | ----------------------------- | ----------------------------------------------- |
@@ -117,7 +118,7 @@ Power Interview AI consists of three layers running together on your machine:
 | Desktop Runtime  | Electron                      | UI, local audio capture, and system integration |
 | Backend Services | Cloud (separate)              | AI/LLM inference and ASR processing             |
 
-The desktop client communicates with local services and with cloud services over secure channels. While a session runs, audio is streamed to the backend for transcription, the transcript goes with each suggestion request, and screenshots are sent only when you trigger a code suggestion. Transcripts and screenshots are not retained afterwards. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
+The desktop client communicates with the cloud services over secure channels. While a session runs, audio is streamed to the backend for transcription, the transcript goes with each suggestion request, and screenshots are sent only when you trigger a code suggestion. Audio and transcripts are not stored on our servers; screenshots are held temporarily and deleted automatically within six hours. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
 
 ---
 
@@ -125,7 +126,7 @@ The desktop client communicates with local services and with cloud services over
 
 - Your interview configuration (full name, profile/CV, and context) is saved to your account, so signing in on another device restores it
 - Session tokens and device settings (audio device, window layout, scroll preferences) are stored on your machine by Electron Store, in your user profile folder
-- Transcripts are not stored on external servers after a session ends
+- Audio and transcripts are not stored on our servers, and screenshots are deleted from them within six hours
 
 ---
 
@@ -135,4 +136,4 @@ Before getting started, ensure you have the following:
 
 - A Power Interview AI account (sign up in the application or on the website)
 - A Windows 10/11 PC or a Mac on macOS 14.4 or later (Apple Silicon or Intel)
-- A working microphone and (optionally) webcam
+- A working microphone, and headphones so it does not pick up the interviewer

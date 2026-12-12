@@ -164,7 +164,7 @@ export const story: Story = {
       },
       {
         title: 'Word o Markdown',
-        body: 'Se ofrece al detener la sesión, o expórtalo cuando quieras desde la barra de herramientas.',
+        body: 'Se ofrece al detener la sesión y antes de cualquier acción que la descartaría.',
       },
     ],
     panel: 'Notas de la entrevista',

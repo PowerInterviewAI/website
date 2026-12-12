@@ -60,7 +60,8 @@ export const HOTKEYS: Record<Hotkey, HotkeyInfo> = {
   [Hotkey.StopAll]: {
     combo: 'Ctrl+Shift+Q',
     title: 'Stop All',
-    description: 'Stop assistant and exit stealth mode',
+    description:
+      'Stop the assistant and leave stealth mode. In a mock interview, asks before ending it.',
   },
   [Hotkey.ToggleStealth]: {
     combo: 'Ctrl+Shift+M',
@@ -121,8 +122,8 @@ export const HOTKEYS: Record<Hotkey, HotkeyInfo> = {
   },
   [Hotkey.TriggerWithoutCaptures]: {
     combo: 'Ctrl+Shift+F11',
-    title: 'Trigger without Captures',
-    description: 'Generate suggestion without captures',
+    title: 'Ask for a Suggestion',
+    description: 'Answer the waiting captures, or the conversation if there are none',
   },
   [Hotkey.TriggerWithCaptures]: {
     combo: 'Ctrl+Shift+F12',

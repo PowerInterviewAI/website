@@ -10,11 +10,11 @@ If the interview has not happened yet, start with the [Mock Interview](/docs/moc
 
 1. Launch Power Interview AI.
 2. Review configuration and settings to ensure your profile is complete and devices are set up correctly.
-3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app asks you to confirm your headphones are on first: on speakers the microphone hears the interviewer too, and suggestions for that question can silently fail to appear.
+3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app first asks whether your job context is up to date, then whether your headphones are on: on speakers the microphone hears the interviewer too, and suggestions for that question can silently fail to appear. If other apps could capture the window, it tells you that as well.
 
 Once started, the app begins capturing audio from your configured microphone (your voice) and the system audio loopback (the interviewer's voice). Both channels are transcribed in real time. The interviewer's words appear as chat bubbles, with the suggested answer beside each question.
 
-To stop the session at any time, click **Stop** on the control bar or press `Ctrl+Shift+Q` from any window (this also exits stealth mode if active). The **Stop** button ends the session, offers to save the interview and returns to the home screen; the hotkey stops without a prompt, and the next start asks about the transcript it left behind.
+To stop the session at any time, click **Stop** on the control bar or press `Ctrl+Shift+Q` from any window (this also exits stealth mode if active). Both end the session, offer to save the interview and return to the home screen.
 
 ![Power Interview AI during a sample live session](/media/docs/app/overview.jpg)
 
@@ -34,7 +34,7 @@ To stop the session at any time, click **Stop** on the control bar or press `Ctr
 
 ## Interview Language
 
-Click the **language button** in the control panel to choose the language of your interview. The button shows the current code (`EN`, `ES`, `JA`) so you can read the setting without opening the menu.
+Click the **language button** on the control bar to choose the language of your interview. The button shows the current code (`EN`, `ES`, `JA`) so you can read the setting without opening the menu.
 
 ![Interview language menu open on the control bar](/media/docs/app/language-menu.png)
 
@@ -59,11 +59,11 @@ The two halves move at different speeds:
 - **Suggestions** follow immediately - the next one is generated in the new language.
 - **Transcription** carries its language as a connection setting, so both audio channels reconnect. Expect a second or two of gap, and whatever was being spoken at that moment may be lost.
 
-The button shows a spinner while the reconnect is in progress. If transcription cannot reconnect, the button turns red and reads **"Suggestions only"** - your answers are in the new language but the transcript is still arriving in the old one. Stopping and starting the assistant clears it, since the next session opens both channels on the stored language.
+The button shows a spinner while the reconnect is in progress. If transcription cannot reconnect, the button turns red and its tooltip says **"Suggestions only - transcription is still reconnecting"**: your answers are in the new language, but transcription has not followed yet. The app keeps retrying; if it does not come back, stopping and starting the assistant clears it, since the next session opens both channels on the stored language.
 
 ### Right-to-Left Languages
 
-Arabic, Hebrew, Persian, Urdu and the other right-to-left scripts render right-to-left throughout the transcript, suggestions, and exported report. Punctuation lands at the correct end of the sentence, and answers that mix scripts - a Hebrew explanation around a Latin product name, for example - keep their order. Code blocks stay left-to-right, since code is left-to-right in every language.
+Arabic, Hebrew, Persian, Urdu and the other right-to-left scripts render right-to-left throughout the questions, suggestions, and exported report. Punctuation lands at the correct end of the sentence, and answers that mix scripts - a Hebrew explanation around a Latin product name, for example - keep their order. Code blocks stay left-to-right, since code is left-to-right in every language.
 
 ### The App's Own Interface
 
@@ -77,13 +77,13 @@ Reply suggestions are generated based on the current transcript, your profile (n
 
 ### Getting a Suggestion
 
-Suggestions are triggered automatically when the interviewer says something that needs an answer; filler such as "mm-hm" produces no card. The suggestion streams into the reply panel word by word in real time.
+Suggestions are triggered automatically when the interviewer says something that needs an answer; filler such as "mm-hm" produces no card. The suggestion streams into the **Live Suggestions** panel word by word, beside the question it answers. A question asked while you are still talking waits until you pause.
 
 ![Video tutorial: a live interview session and every control on the bar](/media/tutorials/03-live-interview.mp4)
 
 ### Scrolling Suggestions
 
-You can use the keyboard to scroll through reply suggestion content without leaving your video call window (use J/K for line‑by‑line movement or L to jump to the end):
+You can use the keyboard to scroll through reply suggestion content without leaving your video call window (J and K move down and up, L jumps to the end):
 
 | Action        | Windows        | macOS |
 | ------------- | -------------- | ----- |
@@ -99,10 +99,10 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 
 ### Workflow
 
-1. When a coding problem appears on screen (in your browser, IDE, or shared screen), press `Ctrl+Shift+F9` to take a screenshot. You can also skip the queue and automatically submit in one step by using `Ctrl+Shift+F12` (capture + submit).
-2. You can capture up to **6 screenshots** to provide more context (e.g., multiple parts of the problem due overflowed content or different tabs). Screenshots from your earlier submissions in the same session are sent along too, up to 12 images in all, so a follow-up question is answered with the original problem still in view.
-3. Press `Ctrl+Shift+F11` to submit the screenshots for analysis (not needed if you used F12).
-4. The AI processes the images and streams a suggested solution with syntax-highlighted code into the code suggestion panel.
+1. When a coding problem appears on screen (in your browser, IDE, or shared screen), press `Ctrl+Shift+F9` to take a screenshot. For a problem that fits in one, `Ctrl+Shift+F12` takes it and asks in one step.
+2. You can capture up to **6 screenshots** to provide more context (e.g., parts of the problem below the fold or in different tabs). Screenshots from your earlier submissions in the same session are sent along too, up to 12 images in all, so a follow-up question is answered with the original problem still in view.
+3. Press `Ctrl+Shift+F11` to submit the screenshots for analysis (not needed if you used F12). With no screenshot waiting, the same key asks about the conversation instead.
+4. The AI processes the images and streams a suggested solution with syntax-highlighted code into the **Triggered Suggestions** panel, with your newest question at the top.
 5. To clear the captured screenshots (e.g., mistakes, or moving on to a new problem), press `Ctrl+Shift+F10`. This also clears the earlier screenshots that would otherwise be sent along.
 
 ![Video tutorial: a coding practice round in stealth mode with triggered suggestions](/media/tutorials/05-coding-round-stealth.mp4)
@@ -111,7 +111,7 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 
 ### Scrolling Code Suggestions
 
-You can also jump to the end of the code panel using the third shortcut (O).
+The Triggered Suggestions panel has its own keys: U and I move down and up, O jumps to the end.
 
 | Action        | Windows        | macOS |
 | ------------- | -------------- | ----- |
@@ -131,11 +131,11 @@ Stealth mode is about **focus control**. It is available once a live interview i
 
 Click the stealth button on the control bar or press `Ctrl+Shift+M` to enter stealth mode. The same shortcut brings the window back, since the control bar is hidden while stealth is on. Stealth also ends with the session.
 
-When active, the window collapses to a minimal status bar showing running state, your plan or free time left, and active hotkeys.
+While it is active, the suggestions stay on screen and the control bar gives way to a slim status line: the running state, your plan or free time left, the suggestion style, the connection, whether the window can be captured, and **Show Hotkeys**.
 
 ### Opacity
 
-Press `Ctrl+Shift+N` to cycle the window's opacity in stealth mode, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window. Outside stealth, the opacity during a live interview is set from the control bar or in Configuration.
+Press `Ctrl+Shift+N` to cycle the window's opacity in stealth mode through 95, 75, 55 and 35%, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window. Outside stealth, the opacity during a live interview is set from the control bar or in **Configuration**, from 15% to fully opaque (95% by default).
 
 ### Hint-only and Full-sentence Suggestions
 
@@ -145,7 +145,7 @@ Suggestions arrive as **hint-only** by default: a headline plus keyword bullets 
 
 ## Window Management
 
-Because you cannot use the mouse to interact with Power Interview AI while focused on your interview, all window controls are available via keyboard shortcuts.
+In stealth mode the window ignores the mouse, so moving, resizing and zooming it all have keyboard shortcuts. They work outside stealth too.
 
 ### Positioning the Window
 
@@ -207,13 +207,13 @@ Press `Cmd/Ctrl+K` anywhere in the app to search for an action, page or setting.
 
 ## Saving the Interview
 
-The transcript and suggestions are kept only in memory until you save them. When you press **Stop**, the app offers to save the interview; it asks the same before anything would discard it: starting a new session, signing out, closing the app or installing an update. Choose **Save as Word** (.docx) or **Save as Markdown** (.md), each containing:
+The transcript and suggestions are kept only in memory until you save them. When you press **Stop**, the app offers to save the interview; it asks the same before anything would discard it: starting a new session, signing out, closing the app, installing an update or opening your account on the website. Choose **Save as Word** (.docx) or **Save as Markdown** (.md), each containing:
 
-- An AI-generated summary of the interview
+- An AI-generated summary of the interview, with strengths, weaknesses, areas for improvement and recommended next actions
 - Full timestamped transcript with speaker labels
-- All reply suggestions with the questions that triggered them
+- The finished live suggestions with the questions they answer (triggered suggestions are not included)
 
-A save dialog appears so you can choose where to save the file.
+You then choose where to save the file. **Discard and go home** drops the interview instead.
 
 ![Pressing Stop asks whether to save the interview as Word or Markdown](/media/docs/app/save-dialog.png)
 
@@ -227,13 +227,13 @@ A save dialog appears so you can choose where to save the file.
 
 Every account starts with 15 free minutes on the Lite model. With a subscription the assistant is unlimited, on the Max model. Your plan and its end date, or the free time you have left, are shown live in the titlebar, and in the status bar while in stealth mode.
 
-On the free trial, a session needs at least a minute of free time to start. The app warns you when about five minutes and one minute are left, and when it runs out the session stops and offers to save the transcript. A [mock interview](/docs/mock-interview) spends the free time the same way.
+On the free trial, a session needs at least a minute of free time to start. The app warns you when about five minutes and one minute are left, and when it runs out the session stops and offers to save the interview (in stealth mode it only stops, and the app asks when you next start a session). A [mock interview](/docs/mock-interview) spends the free time the same way.
 
 To subscribe:
 
 1. Open **Subscription** from the app's navigation rail.
 2. Choose **Monthly** ($25), **Quarterly** ($60, $20 a month) or **Annual** ($180, $15 a month). Checkout opens in your account on the website, where you confirm your account to continue.
-3. Complete payment in coins, and the subscription is applied automatically. Passes never renew on their own; buying another while one is running adds its time after the current end date.
+3. Complete payment in cryptocurrency, and the subscription is applied automatically. Passes never renew on their own; buying another while one is running adds its time after the current end date.
 
 Your payment history, any payment still in progress and your password are in your [account](/account) on the website, which you can also open in any browser by signing in.
 
@@ -245,7 +245,7 @@ On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Sh
 
 | Action                                      | Windows                         | macOS         |
 | ------------------------------------------- | ------------------------------- | ------------- |
-| Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
+| Stop the session & exit stealth             | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
 | Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
 | Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
@@ -257,7 +257,5 @@ On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Sh
 | Scroll triggered suggestions panel          | `Ctrl+Shift+[U, I, O]`          | `⌃⌥[U, I, O]` |
 | Capture screen                              | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
 | Clear captures                              | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
-| Trigger without captures                    | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
-| Trigger with captures                       | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
-
-> The canonical list of hotkeys is maintained in `src/main/hotkeys.ts` in the desktop app; update both the code and documentation when making changes.
+| Ask for a suggestion                        | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
+| Capture if none is waiting, then ask        | `Ctrl+Shift+F12`                | `⌃⌥F12`       |

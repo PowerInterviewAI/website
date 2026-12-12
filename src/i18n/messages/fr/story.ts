@@ -161,7 +161,7 @@ export const story: Story = {
       },
       {
         title: 'Word ou Markdown',
-        body: 'Proposé à l’arrêt de la session, ou exportable à tout moment depuis la barre d’outils.',
+        body: 'Proposé à l’arrêt de la session, et avant toute action qui la supprimerait.',
       },
     ],
     panel: 'Notes d’entretien',

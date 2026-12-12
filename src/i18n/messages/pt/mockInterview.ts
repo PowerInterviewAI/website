@@ -16,7 +16,7 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Você responde em voz alta',
-      body: 'Seu microfone é transcrito enquanto você fala, e você avança quando estiver pronto. As sugestões do assistente ao vivo ficam desligadas, a não ser que você ligue: a ideia é que você mesmo pense.',
+      body: 'Seu microfone é transcrito enquanto você fala, e você avança quando estiver pronto. Depois de cada pergunta aparece uma sugestão do assistente ao vivo para comparar com a sua resposta. Desligue as sugestões quando quiser pensar tudo por conta própria.',
     },
     {
       title: 'Você recebe uma avaliação',

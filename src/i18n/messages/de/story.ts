@@ -166,7 +166,7 @@ export const story: Story = {
       },
       {
         title: 'Word oder Markdown',
-        body: 'Wird beim Beenden der Sitzung angeboten, oder jederzeit über die Werkzeugleiste exportieren.',
+        body: 'Wird beim Beenden der Sitzung angeboten und immer, bevor sie verworfen würde.',
       },
     ],
     panel: 'Interview-Notizen',

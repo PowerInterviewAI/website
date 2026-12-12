@@ -18,19 +18,19 @@ The setup wizard a new account sees once, step by step, then the home screen and
 
 ## 3. The live interview: every control
 
-Start a live session, watch both sides of a conversation transcribed, read suggestions as they stream in, and use every control on the bar. (3 minutes)
+Start a live session, see each interviewer question appear as it is spoken, read suggestions as they stream in beside it, and use every control on the bar. (3 minutes)
 
 ![Tutorial 3: a live interview session and every control on the bar](/media/tutorials/03-live-interview.mp4)
 
 ## 4. Saving an interview
 
-Nothing is written to disk until you save it. Stop offers Word or Markdown, and the Word report holds a summary, the transcript and every suggestion. (2 minutes)
+Nothing is written to disk until you save it. Stop offers Word or Markdown, and the Word report holds a summary, the full transcript of both speakers and the suggested answers. (2 minutes)
 
 ![Tutorial 4: saving a live interview as a Word report](/media/tutorials/04-saving-an-interview.mp4)
 
 ## 5. Triggered suggestions: a coding round in stealth mode
 
-A LeetCode practice problem solved in stealth mode, one hotkey at a time: park and fade the window, capture the whole problem in several screenshots, ask, scroll the answer, type it in and run it. Use this in practice, and only in interviews that allow AI tools. (5 minutes)
+A sample coding problem solved in stealth mode, one hotkey at a time: park and fade the window, capture the whole problem in several screenshots, ask, scroll the answer, type it in and run it. Use this in practice, and only in interviews that allow AI tools. (5 minutes)
 
 ![Tutorial 5: a coding practice round in stealth mode with triggered suggestions](/media/tutorials/05-coding-round-stealth.mp4)
 
@@ -54,7 +54,7 @@ Change the interview language mid-call, switch the app's own language, and go th
 
 ## 9. Window control and stealth mode
 
-Every window shortcut, then stealth mode one hotkey at a time: opacity levels, scrolling suggestions, the suggestion style, the transcript, and stopping everything. (3 minutes)
+Every window shortcut, then stealth mode one hotkey at a time: opacity levels, scrolling suggestions, the suggestion style, and stopping the session. (3 minutes)
 
 ![Tutorial 9: window shortcuts and stealth mode hotkeys](/media/tutorials/09-window-and-stealth.mp4)
 

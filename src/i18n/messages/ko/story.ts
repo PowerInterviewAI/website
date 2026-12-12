@@ -149,7 +149,7 @@ export const story: Story = {
       },
       {
         title: 'Word 또는 Markdown',
-        body: '세션을 멈출 때 저장을 제안하며, 툴바에서 언제든 내보낼 수 있습니다.',
+        body: '세션을 멈출 때, 그리고 내용이 사라질 수 있는 작업 전에 저장을 제안합니다.',
       },
     ],
     panel: '면접 노트',

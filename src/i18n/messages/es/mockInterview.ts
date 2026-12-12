@@ -16,7 +16,7 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Respondes en voz alta',
-      body: 'Tu micrófono se transcribe mientras hablas y avanzas cuando estés listo. Las sugerencias del asistente en directo están desactivadas salvo que las actives: la idea es que seas tú quien piense.',
+      body: 'Tu micrófono se transcribe mientras hablas y avanzas cuando estés listo. Después de cada pregunta aparece una sugerencia del asistente en directo para compararla con tu respuesta. Desactiva las sugerencias cuando quieras pensarlo todo tú.',
     },
     {
       title: 'Recibes una evaluación',

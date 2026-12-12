@@ -53,7 +53,9 @@ open "$DMG"
 
 These commands download the latest installer and open it immediately.
 
-Release builds are ad-hoc signed but not notarized, so macOS may report the app as damaged or blocked on first launch. Drag it to Applications, then run `xattr -cr "/Applications/Power Interview AI.app"`, or right-click the app and choose Open.
+On macOS, drag the app to Applications and open it. Releases from v1.9.5 are signed and notarized by Apple, so they open normally. If macOS reports an older release as damaged or blocked, run `xattr -cr "/Applications/Power Interview AI.app"`.
+
+The Windows installer is not code-signed yet, so SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
 ---
 
@@ -66,8 +68,8 @@ Use the latest release binaries from GitHub:
 - [macOS installer - Intel (.dmg)]({{downloadMacIntel}})
 - [All release assets (latest)](https://github.com/PowerInterviewAI/client-app/releases/latest)
 
-| Windows                                                                     | macOS                                                                       |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Windows                                                           | macOS                                                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | ![Running the Windows installer](/media/docs/install/windows.png) | ![Dragging Power Interview AI into the Applications folder](/media/docs/install/macos.png) |
 
 Not sure which Mac you have? Run `uname -m` in Terminal: `arm64` is Apple Silicon, `x86_64` is Intel.
@@ -92,10 +94,10 @@ After installation, launch **Power Interview AI**, sign in, and proceed to first
 git clone https://github.com/PowerInterviewAI/client-app
 cd client-app
 pnpm install
-pnpm electron:dev-show
+pnpm electron:dev
 ```
 
-`pnpm start` also works, but it launches the window hidden (stealth-first default) - use `electron:dev-show` for a visible window on first run.
+`pnpm start` runs the same command. A development build talks to a backend on `http://localhost:8080`, not to the hosted service, so install a release if you only want to use the app.
 
 ---
 
@@ -106,8 +108,9 @@ pnpm electron:dev-show
 After launching the app for the first time:
 
 1. **Sign in** with your Power Interview AI account.
-2. **Follow the setup wizard**, or open **Account** from the navigation rail later.
-3. **Set up your profile** (name, CV/resume, interview context).
-4. **Select your microphone** in **Configuration**.
+2. **Follow the setup wizard.** Its eight steps are the app language, your profile (name and CV), the job context, the interview language, your microphone, the suggestion style, live suggestions in mock interviews, and the interface size.
+3. **Change anything later**: your profile and job context are in **Account**, the rest is in **Configuration**, which can also run the setup again.
+
+On macOS, the app needs microphone and screen recording permission to hear the call, and checks both when you start a live session.
 
 After setup, the home screen offers **Start mock interview** and **Start live assistant**.

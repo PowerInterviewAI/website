@@ -137,7 +137,10 @@ export const story: Story = {
       { title: 'AI 通话摘要', body: '讨论了什么、你的优势、需要改进的地方以及后续步骤。' },
       { title: '完整转写', body: '对话中的每一句话，都标注说话人和时间。' },
       { title: '保留所有建议', body: '你看到的要点，与各自回答的问题并列保存。' },
-      { title: 'Word 或 Markdown', body: '停止会话时会提示保存，也可以随时从工具栏导出。' },
+      {
+        title: 'Word 或 Markdown',
+        body: '停止会话时，以及任何会丢弃内容的操作之前，都会提示保存。',
+      },
     ],
     panel: '面试笔记',
     sample: {

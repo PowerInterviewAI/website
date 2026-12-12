@@ -171,7 +171,7 @@ export const story = {
       },
       {
         title: 'Word or Markdown',
-        body: 'Offered when you stop the session, or export at any time from the toolbar.',
+        body: 'Offered when you stop the session, and before anything that would discard it.',
       },
     ],
     panel: 'Interview notes',
