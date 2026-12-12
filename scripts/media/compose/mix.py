@@ -85,7 +85,7 @@ mixed.astype(np.float32).tofile(raw)
 target = f"loudnorm=I={job.get('lufs', -16)}:TP=-1.5:LRA=9"
 src = ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", raw]
 p = subprocess.run(["ffmpeg", "-hide_banner", *src, "-af", target + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
-j = json.loads(p[p.rindex("{"):])
+j = json.loads(p[p.rindex("{"):p.rindex("}") + 1])
 target += f":measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
 subprocess.run(["ffmpeg", "-y", "-v", "error", *src, "-af", target, "-ar", str(SR), job["out"]], check=True)
 import os

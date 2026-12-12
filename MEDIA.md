@@ -103,11 +103,18 @@ hero copy or the language count changes.
 
 ## People
 
-Everyone in the videos, the role clips and `media/lifestyle/*` is fictional. They were generated
-locally in ComfyUI: Qwen Image Edit 2511 for the still, a light Z-Image Turbo pass for camera-like
-skin and light, Wan 2.2 for motion and FILM for 30 fps. The people in different pictures are
-different people; only the two leads of the tour come back, as the presenters of the tutorials.
-Never caption anyone as a customer. The copy beside the tour says they are fictional.
+The stories are fictional, and so is everyone in the videos, the role clips and
+`media/lifestyle/*`. They were generated locally in ComfyUI: Qwen Image Edit 2511 for the still, a
+Z-Image Turbo pass for camera-like skin and light, Wan 2.2 for motion and FILM for 30 fps. A picture
+that does not pass for a photograph is thrown away. Different pictures show different people; only
+the two leads of the tour come back, as the presenters of the tutorials. Never caption anyone as a
+customer. The copy beside the tour says they are fictional.
+
+Behind the app the picture stays bright, so the dark window and its glow stand out. The app window
+is never narrow enough for its bottom bar to take a second row; the recorder refuses one that is.
+
+Stock footage may replace a generated clip only if its own page allows commercial use. On Mixkit
+most clips of people are under the Restricted licence, which does not.
 
 Each role has a 16:9 desktop video and a 4:5 phone video, both a 12-second loop.
 

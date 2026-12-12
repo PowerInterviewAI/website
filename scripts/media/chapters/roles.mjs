@@ -49,8 +49,8 @@ export function role(key) {
     id: `role-${key}`,
     title: key,
     silent: true,
-    zoom: 1.5,
-    window: { width: 840, height: 600, x: 0, y: 0 },
+    zoom: 1.3,
+    window: { width: 900, height: 640, x: 0, y: 0 },
     account: {
       interview_config: { full_name: name, profile_data: `${name}, ${key}`, context: '' },
     },

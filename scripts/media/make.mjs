@@ -199,6 +199,15 @@ execFileSync(
   ],
   { stdio: 'inherit' }
 );
+// The opening card, once everything on it has arrived, is the poster.
+execFileSync(
+  'ffmpeg',
+  `-y -v error -ss 3 -i`
+    .split(' ')
+    .concat(job.video, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '86')
+    .concat(path.join(work, 'out', `${name}.webp`)),
+  { stdio: 'inherit' }
+);
 console.log(
   name,
   sound.seconds.toFixed(1),

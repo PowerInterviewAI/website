@@ -59,6 +59,13 @@ export function createDirector(ctx) {
       await sleep(120);
     }
   }
+  /** A bottom bar that takes a second row looks broken in a film, so a window that narrow is refused. */
+  async function oneRow() {
+    const wraps = await js(
+      `[...document.querySelectorAll('.flex-wrap')].some((bar) => { const r = bar.getBoundingClientRect(); if (r.top < innerHeight * 0.6 || r.bottom < innerHeight - 60 || r.bottom > innerHeight + 2) return false; const mids = [...bar.children].map((c) => c.getBoundingClientRect()).filter((c) => c.width > 2).map((c) => c.top + c.height / 2); return Math.max(...mids) - Math.min(...mids) > 20; })`
+    ).catch(() => false);
+    if (wraps) throw new Error('window too narrow: the bottom bar wraps');
+  }
   const mouse = (type, extra = {}) =>
     page.sendInputEvent({ type, x: Math.round(at.x), y: Math.round(at.y), ...extra });
 
@@ -194,6 +201,7 @@ export function createDirector(ctx) {
       await js(`document.activeElement?.blur(); 0`);
       page.sendInputEvent({ type: 'mouseMove', x: view.width - 3, y: Math.round(view.height / 2) });
       await sleep(settle);
+      await oneRow();
       const { data } = await page.debugger.sendCommand('Page.captureScreenshot', { format: 'png' });
       fs.writeFileSync(path.join(ctx.out, `${name}.png`), Buffer.from(data, 'base64'));
     },
@@ -248,9 +256,7 @@ export function createDirector(ctx) {
         if (beat.section) log('section', { name: beat.section });
         if (beat.focus === null || beat.section) log('focus', { rect: null });
         if (beat.pre) await beat.pre(d);
-        // Below this width the app's control bar takes a second row, which looks broken in a film.
-        if (await js(`!!document.querySelector('#control-panel') && innerWidth <= 815`))
-          throw new Error('window too narrow: the control bar wraps');
+        await oneRow();
         const voice = beat.say ? await clip(beat.say, 'narrator', chapter.lang) : null;
         const t0 = performance.now();
         if (voice)

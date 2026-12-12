@@ -611,7 +611,8 @@ window.run = async function run(job) {
     const lw = e.label ? g.measureText(e.label).width : 0;
     const w = Math.max(inner, lw) + 76,
       h = e.label ? 188 : 136,
-      x = W / 2 - w / 2,
+      mid = aside(e.t + 1).x,
+      x = mid - w / 2,
       y = H - (job.desk.bar ? 226 : 178) - h + (1 - back(since / 0.35)) * 40;
     g.save();
     g.globalAlpha = a;
@@ -624,7 +625,7 @@ window.run = async function run(job) {
     g.lineWidth = 1.5;
     g.stroke(rr(x, y, w, h, 28));
     const press = t - e.t < 0.2 ? 5 : 0;
-    let cx = W / 2 - inner / 2;
+    let cx = mid - inner / 2;
     font(size, 700);
     g.textAlign = 'center';
     caps.forEach((c, n) => {
@@ -641,19 +642,33 @@ window.run = async function run(job) {
     if (e.label) {
       font(30, 600);
       g.fillStyle = PAPER;
-      g.fillText(e.label, W / 2, y + 158);
+      g.fillText(e.label, mid, y + 158);
     }
     g.textAlign = 'left';
     g.restore();
   }
+  /** Where a caption goes: beside the app when there is room, so it never covers the app's own words. */
+  function aside(t) {
+    const win = windowAt(t),
+      cam = camera(t, win),
+      x = (v) => W / 2 + (v * K - cam.x) * cam.z;
+    const left = x(win.x),
+      right = x(win.x + win.width),
+      middle = { x: W / 2, width: 1240 };
+    if (!job.desk.bar || cam.z > 1.1 || paperAt(t) || soloAt(t) || win.opacity < 0.1) return middle;
+    if (W - right > 640) return { x: (right + W) / 2, width: Math.min(1240, W - right - 130) };
+    if (left > 640) return { x: left / 2, width: Math.min(1240, left - 130) };
+    return middle;
+  }
   /** Two lines at most, replaced as the voice reaches the next ones. */
   function cues(s) {
     if (s.cues) return s.cues;
+    s.place = aside(s.t + s.seconds * 0.6);
     font(35, 600);
-    let lines = wrap(s.text, 1240);
+    let lines = wrap(s.text, s.place.width);
     // Narrower while it still fits, so a line never ends in one lonely word.
     if (lines.length % 2 === 0)
-      for (let m = 1200; m > 560; m -= 40) {
+      for (let m = s.place.width - 40; m > 460; m -= 40) {
         const next = wrap(s.text, m);
         if (next.length > lines.length) break;
         lines = next;
@@ -685,10 +700,10 @@ window.run = async function run(job) {
     g.save();
     g.globalAlpha = a;
     g.fillStyle = 'rgba(18,13,11,.86)';
-    g.fill(rr(W / 2 - w / 2, y, w, h, 20));
+    g.fill(rr(s.place.x - w / 2, y, w, h, 20));
     g.fillStyle = '#fff';
     g.textAlign = 'center';
-    c.part.forEach((l, i) => g.fillText(l, W / 2, y + 47 + i * 48));
+    c.part.forEach((l, i) => g.fillText(l, s.place.x, y + 47 + i * 48));
     g.textAlign = 'left';
     g.restore();
   }
