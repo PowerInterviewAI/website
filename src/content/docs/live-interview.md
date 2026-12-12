@@ -12,7 +12,7 @@ If the interview has not happened yet, start with the [Mock Interview](/docs/moc
 2. Review configuration and settings to ensure your profile is complete and devices are set up correctly.
 3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app asks you to confirm your headphones are on first: on speakers the microphone hears the interviewer too, and suggestions for that question can silently fail to appear.
 
-Once started, the app begins capturing audio from your configured microphone (your voice) and the system audio loopback (the interviewer's voice). Both channels are streamed for real-time transcription and displayed in the transcript panel.
+Once started, the app begins capturing audio from your configured microphone (your voice) and the system audio loopback (the interviewer's voice). Both channels are transcribed in real time. The interviewer's words appear as chat bubbles, with the suggested answer beside each question.
 
 To stop the session at any time, click **Stop** on the control bar or press `Ctrl+Shift+Q` from any window (this also exits stealth mode if active). The **Stop** button ends the session, offers to save the interview and returns to the home screen; the hotkey stops without a prompt, and the next start asks about the transcript it left behind.
 
@@ -27,8 +27,8 @@ To stop the session at any time, click **Stop** on the control bar or press `Ctr
 - Your voice is captured through your selected physical microphone.
 - The interviewer's voice is captured automatically via system audio loopback (whatever is playing through your speakers from the video call). No additional device configuration is needed.
 - Both streams are sent to the transcription service and returned as live transcription.
-- Each line is labeled by speaker name: your configured name or "Interviewer", with a timestamp.
-- Press `Ctrl+Shift+F8` to show or hide the transcription dock. This works in stealth mode too, where the control panel carrying the toggle button is hidden.
+- What the interviewer says appears on screen word by word, grouped into turns the way a chat groups messages. A question and its suggested answer stay together.
+- Your own words are not shown during the call. They are in the saved report, where every line carries the speaker's name and a timestamp.
 
 ---
 
@@ -85,11 +85,11 @@ Suggestions are triggered automatically when the interviewer says something that
 
 You can use the keyboard to scroll through reply suggestion content without leaving your video call window (use J/K for line‑by‑line movement or L to jump to the end):
 
-| Action        | Windows | macOS |
-| ------------- | --------------- | ----- |
-| Scroll up     | `Ctrl+Shift+K`  | `⌃⌥K` |
-| Scroll down   | `Ctrl+Shift+J`  | `⌃⌥J` |
-| Scroll to end | `Ctrl+Shift+L`  | `⌃⌥L` |
+| Action        | Windows        | macOS |
+| ------------- | -------------- | ----- |
+| Scroll up     | `Ctrl+Shift+K` | `⌃⌥K` |
+| Scroll down   | `Ctrl+Shift+J` | `⌃⌥J` |
+| Scroll to end | `Ctrl+Shift+L` | `⌃⌥L` |
 
 ---
 
@@ -113,11 +113,11 @@ For coding practice and technical interviews that allow AI tools, Power Intervie
 
 You can also jump to the end of the code panel using the third shortcut (O).
 
-| Action        | Windows | macOS |
-| ------------- | --------------- | ----- |
-| Scroll up     | `Ctrl+Shift+I`  | `⌃⌥I` |
-| Scroll down   | `Ctrl+Shift+U`  | `⌃⌥U` |
-| Scroll to end | `Ctrl+Shift+O`  | `⌃⌥O` |
+| Action        | Windows        | macOS |
+| ------------- | -------------- | ----- |
+| Scroll up     | `Ctrl+Shift+I` | `⌃⌥I` |
+| Scroll down   | `Ctrl+Shift+U` | `⌃⌥U` |
+| Scroll to end | `Ctrl+Shift+O` | `⌃⌥O` |
 
 ---
 
@@ -215,6 +215,8 @@ The transcript and suggestions are kept only in memory until you save them. When
 
 A save dialog appears so you can choose where to save the file.
 
+![Pressing Stop asks whether to save the interview as Word or Markdown](/media/docs/app/save-dialog.png)
+
 ![Example report generated in Word](/media/docs/export/example.png)
 
 [Export Example - generated interview report in Word](/media/docs/export/example.docx)
@@ -246,7 +248,6 @@ On macOS the base modifier is **Control+Option** (`⌃⌥`) rather than `Ctrl+Sh
 | Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
 | Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
-| Toggle transcription dock                   | `Ctrl+Shift+F8`                 | `⌃⌥F8`        |
 | Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
 | Position window (numpad)                    | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
 | Move window                                 | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |

@@ -80,7 +80,7 @@ export const story: Story = {
       },
     ],
     imageAlt:
-      'Power Interview AI en una sesión de ejemplo: puntos clave sugeridos sobre la transcripción en directo',
+      'Power Interview AI en una sesión de ejemplo: cada pregunta del entrevistador en una burbuja de chat, con una respuesta sugerida debajo',
     cta: 'Prueba gratis la ayuda en directo',
     note: 'Usa la ayuda en directo solo en entrevistas que permitan herramientas de IA. Sigue siempre las normas de cada empresa.',
   },

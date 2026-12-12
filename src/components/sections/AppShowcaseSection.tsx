@@ -35,7 +35,7 @@ const COLUMNS: readonly Shot[][] = [
   [
     doc('/media/docs/mock/report.png'),
     demo('/media/demos/live.webp'),
-    doc('/media/docs/app/export-menu.png'),
+    doc('/media/docs/app/save-dialog.png'),
   ],
   [
     demo('/media/demos/coding.webp'),

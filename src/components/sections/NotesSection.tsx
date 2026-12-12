@@ -26,7 +26,7 @@ const POINT_ICONS: LucideIcon[] = [ListChecks, MessagesSquare, FileText, FileDow
  * model's summary - discussion, strengths, gaps, improvements, next steps -
  * then the transcript labelled by speaker, then every suggestion, saved as
  * Word or Markdown. The panel is an example of that document, built from
- * the same scripted call as the export-menu screenshot in the docs.
+ * the same scripted call as the save-dialog screenshot in the docs.
  *
  * It closes the live story (live -> coding -> notes) because that is when a
  * candidate meets it: after the call. The mock interview's counterpart is its

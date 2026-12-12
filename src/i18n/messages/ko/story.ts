@@ -70,7 +70,8 @@ export const story: Story = {
         body: '요약, 받아쓰기, 모든 제안을 Word 또는 Markdown으로 저장하세요.',
       },
     ],
-    imageAlt: '샘플 실시간 세션 중인 Power Interview AI: 실시간 받아쓰기 위에 제안된 답변 포인트',
+    imageAlt:
+      '샘플 실시간 세션 중인 Power Interview AI: 면접관의 질문이 말풍선으로 표시되고 그 아래에 추천 답변이 나타남',
     cta: '실시간 도움 무료로 써 보기',
     note: '실시간 도움은 AI 도구가 허용된 면접에서만 사용하세요. 각 기업의 규칙을 항상 지켜 주세요.',
   },

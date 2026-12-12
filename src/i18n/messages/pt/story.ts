@@ -76,7 +76,7 @@ export const story: Story = {
       },
     ],
     imageAlt:
-      'Power Interview AI em uma sessão de exemplo: pontos-chave sugeridos acima da transcrição ao vivo',
+      'Power Interview AI em uma sessão de exemplo: cada pergunta do entrevistador em um balão de conversa, com uma resposta sugerida abaixo',
     cta: 'Teste a ajuda ao vivo grátis',
     note: 'Use a ajuda ao vivo só em entrevistas que permitam ferramentas de IA. Siga sempre as regras de cada empresa.',
   },

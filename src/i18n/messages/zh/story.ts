@@ -64,7 +64,8 @@ export const story: Story = {
         body: '将摘要、转写和所有建议保存为 Word 或 Markdown。',
       },
     ],
-    imageAlt: '示例实时会话中的 Power Interview AI：实时转写上方显示建议的回答要点',
+    imageAlt:
+      '示例实时会话中的 Power Interview AI：面试官的每个问题以聊天气泡显示，下方是建议的回答',
     cta: '免费试用实时帮助',
     note: '请仅在允许使用 AI 工具的面试中使用实时帮助。请始终遵守各雇主的规定。',
   },

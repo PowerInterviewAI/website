@@ -91,7 +91,6 @@ Every function in Power Interview AI is accessible from any window via keyboard 
 | Stop all & exit stealth                     | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
 | Toggle stealth mode                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
 | Cycle stealth opacity                       | `Ctrl+Shift+N`                  | `⌃⌥N`         |
-| Toggle transcription dock                   | `Ctrl+Shift+F8`                 | `⌃⌥F8`        |
 | Switch hint-only / full-sentence            | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
 | Place window (numpad layout)                | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
 | Move window                                 | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |

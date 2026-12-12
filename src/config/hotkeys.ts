@@ -2,7 +2,6 @@ export enum Hotkey {
   StopAll = 'StopAll',
   ToggleStealth = 'ToggleStealth',
   Opacity = 'Opacity',
-  ToggleTranscript = 'ToggleTranscript',
   ToggleProfessionalMode = 'ToggleProfessionalMode',
   PlaceWin = 'PlaceWin',
   MoveWin = 'MoveWin',
@@ -30,13 +29,7 @@ export type HotkeyGroup = {
 export const HOTKEY_GROUPS: HotkeyGroup[] = [
   {
     label: 'General',
-    keys: [
-      Hotkey.StopAll,
-      Hotkey.ToggleStealth,
-      Hotkey.Opacity,
-      Hotkey.ToggleTranscript,
-      Hotkey.ToggleProfessionalMode,
-    ],
+    keys: [Hotkey.StopAll, Hotkey.ToggleStealth, Hotkey.Opacity, Hotkey.ToggleProfessionalMode],
   },
   {
     label: 'Window Management',
@@ -79,11 +72,6 @@ export const HOTKEYS: Record<Hotkey, HotkeyInfo> = {
     combo: 'Ctrl+Shift+N',
     title: 'Stealth Opacity',
     description: 'Cycle the window opacity in stealth mode',
-  },
-  [Hotkey.ToggleTranscript]: {
-    combo: 'Ctrl+Shift+F8',
-    title: 'Toggle Transcription',
-    description: 'Show or hide the transcription dock - works in stealth mode too',
   },
   [Hotkey.ToggleProfessionalMode]: {
     combo: 'Ctrl+Shift+F7',

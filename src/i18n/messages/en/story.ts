@@ -80,7 +80,7 @@ export const story = {
       },
     ],
     imageAlt:
-      'Power Interview AI during a sample live session: suggested talking points above the live transcript',
+      'Power Interview AI during a sample live session: each interviewer question as a chat bubble, with a suggested answer under it',
     cta: 'Try live help free',
     note: 'Use live help only in interviews that allow AI tools. Always follow each employer’s rules.',
   },

@@ -80,7 +80,7 @@ export const story: Story = {
       },
     ],
     imageAlt:
-      'Power Interview AI in einer Beispielsitzung: vorgeschlagene Stichpunkte über dem Live-Transkript',
+      'Power Interview AI in einer Beispielsitzung: jede Frage des Interviewers als Sprechblase, darunter eine vorgeschlagene Antwort',
     cta: 'Live-Hilfe gratis testen',
     note: 'Nutze die Live-Hilfe nur in Interviews, die KI-Tools erlauben. Beachte immer die Regeln des Arbeitgebers.',
   },

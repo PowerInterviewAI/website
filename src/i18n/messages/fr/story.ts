@@ -76,7 +76,7 @@ export const story: Story = {
       },
     ],
     imageAlt:
-      'Power Interview AI pendant une session d’exemple : points clés suggérés au-dessus de la transcription en direct',
+      'Power Interview AI pendant une session d’exemple : chaque question du recruteur dans une bulle, avec une réponse suggérée en dessous',
     cta: 'Essayer l’aide en direct gratuitement',
     note: 'N’utilisez l’aide en direct que lors d’entretiens autorisant les outils d’IA. Respectez toujours les règles de l’employeur.',
   },
