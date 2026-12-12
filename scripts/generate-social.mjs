@@ -11,7 +11,7 @@ import { ROOT, dataUri, languageCount, openRenderer } from './lib/render-html.mj
 
 /**
  * safe: [x, y, width, height] in output pixels.
- * photo: which picture, how tall it is drawn, where its top is and how far it runs off the right.
+ * photo: how tall it is drawn, where its top is and how far it runs off the right.
  * app: width of the app window, and its right and bottom edges inside the safe area.
  * compact: drops the brand row and the language chips (very short banners).
  * subtitle: room for the one-line pitch under the headline (card-shaped images only).
@@ -24,7 +24,7 @@ const IMAGES = [
     width: 1200,
     height: 630,
     safe: [56, 44, 1104, 542],
-    photo: { src: 'card', h: 630, top: 0, off: 150 },
+    photo: { h: 630, top: 0, off: 150 },
     app: { w: 424, right: 156, bottom: -22 },
     subtitle: true,
   },
@@ -34,7 +34,7 @@ const IMAGES = [
     width: 1500,
     height: 500,
     safe: [430, 64, 1030, 372],
-    photo: { src: 'banner', h: 500, top: 0, off: 90 },
+    photo: { h: 500, top: 0, off: 90 },
     app: { w: 270, right: 300, bottom: -10 },
   },
   // Personal profile background 1584x396. The photo covers the left third, lower half.
@@ -43,7 +43,7 @@ const IMAGES = [
     width: 1584,
     height: 396,
     safe: [480, 34, 1064, 328],
-    photo: { src: 'banner', h: 430, top: 0, off: 60 },
+    photo: { h: 430, top: 0, off: 60 },
     app: { w: 250, right: 300, bottom: -10 },
   },
   // Company page cover 1128x191. The logo sits over the bottom-left.
@@ -52,7 +52,7 @@ const IMAGES = [
     width: 1128,
     height: 191,
     safe: [220, 16, 880, 159],
-    photo: { src: 'banner', h: 230, top: 0, off: 10 },
+    photo: { h: 230, top: 0, off: 10 },
     app: { w: 170, right: 190, bottom: 10 },
     compact: true,
   },
@@ -62,8 +62,8 @@ const IMAGES = [
     width: 1640,
     height: 624,
     safe: [300, 70, 1060, 460],
-    photo: { src: 'banner', h: 624, top: 0, off: -60 },
-    app: { w: 330, right: 250, bottom: -20 },
+    photo: { h: 624, top: 0, off: 0 },
+    app: { w: 330, right: 200, bottom: -20 },
   },
   // Channel banner 2560x1440. Only the centre 1546x423 shows on every device.
   {
@@ -71,8 +71,8 @@ const IMAGES = [
     width: 2560,
     height: 1440,
     safe: [507, 508, 1546, 423],
-    photo: { src: 'banner', h: 1040, top: 400, off: -40 },
-    app: { w: 400, right: 420, bottom: 0 },
+    photo: { h: 1010, top: 430, off: 40 },
+    app: { w: 350, right: 440, bottom: 10 },
   },
   // Repository social preview 1280x640.
   {
@@ -80,7 +80,7 @@ const IMAGES = [
     width: 1280,
     height: 640,
     safe: [60, 52, 1160, 536],
-    photo: { src: 'card', h: 640, top: 0, off: 130 },
+    photo: { h: 640, top: 0, off: 130 },
     app: { w: 440, right: 170, bottom: -24 },
     subtitle: true,
   },
@@ -90,7 +90,7 @@ const IMAGES = [
     width: 1270,
     height: 760,
     safe: [64, 72, 1142, 616],
-    photo: { src: 'card', h: 760, top: 0, off: 230 },
+    photo: { h: 760, top: 0, off: 230 },
     app: { w: 470, right: 100, bottom: -30 },
     subtitle: true,
   },
@@ -100,6 +100,7 @@ const IMAGES = [
 const LANGUAGES = ['English', 'Español', 'Deutsch', '日本語', '中文', 'العربية'];
 
 const LOGO = dataUri('public/brand/logo.png', 'image/png');
+const PHOTO = dataUri('brand/photos/card.jpg', 'image/jpeg');
 const APP = dataUri('public/media/docs/app/overview.jpg', 'image/jpeg');
 
 const page = ({ width, height, safe, photo, app, compact, subtitle }) => {
@@ -115,7 +116,9 @@ const page = ({ width, height, safe, photo, app, compact, subtitle }) => {
 html,body{width:${width}px;height:${height}px;overflow:hidden}
 body{position:relative;background:linear-gradient(100deg,#fff3e6,#f4efe9 46%,#dcdbd9);color:#17120f;font-family:Inter,'Segoe UI',sans-serif;--u:${u}px}
 .photo{position:absolute;left:${start}px;top:${photo.top}px;width:${wide}px;height:${photo.h}px;
-  -webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 46%)${photo.top ? ',linear-gradient(#0000 0,#000 18%)' : ''};-webkit-mask-composite:source-in}
+  -webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 46%)}
+/* The top rows of the photograph are bare wall, stretched to fill the space above it. */
+.wall{height:4px;top:${photo.top - 4}px;object-fit:cover;object-position:top;filter:url(#smooth);transform-origin:bottom;transform:scaleY(${photo.top / 4 + 0.5})}
 .sun{position:absolute;inset:0;background:radial-gradient(${sw * 0.5}px ${sh * 1.2}px at ${sx}px ${sy + sh}px,rgba(255,150,50,.3),transparent 72%)}
 .safe{position:absolute;left:${sx}px;top:${sy}px;width:${sw}px;height:${sh}px}
 .copy{width:${compact ? 50 : 47}%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*${compact ? 7 : 4.6});container-type:inline-size}
@@ -133,7 +136,7 @@ p{font-size:min(calc(var(--u)*5),4.1cqi);line-height:1.4;font-weight:500;color:#
 .app{position:absolute;right:${app.right}px;bottom:${app.bottom}px;width:${app.w}px;border-radius:${app.w * 0.026}px;overflow:hidden;
   box-shadow:0 0 0 ${app.w * 0.006}px #ffa550,0 0 ${app.w * 0.07}px ${app.w * 0.012}px rgba(255,135,35,.75),0 ${app.w * 0.07}px ${app.w * 0.17}px rgba(40,15,0,.5)}
 .app img{display:block;width:100%}
-</style></head><body><img class="photo" src="${dataUri(`brand/photos/${photo.src}.jpg`, 'image/jpeg')}" alt=""><div class="sun"></div>
+</style></head><body><img class="photo" src="${PHOTO}" alt="">${photo.top ? `<svg width="0" height="0" style="position:absolute"><filter id="smooth" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="14 0"/></filter></svg><img class="photo wall" src="${PHOTO}" alt="">` : ''}<div class="sun"></div>
 <div class="safe">
   <main class="copy">
     ${compact ? '' : `<div class="brand"><img src="${LOGO}" alt="">Power Interview AI</div>`}

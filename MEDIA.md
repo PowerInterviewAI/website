@@ -91,7 +91,7 @@ keeps that spot free of faces and text.
 link preview) and `brand/social/*.png` (outside `public/`, since the site never serves them): the
 banners for X, LinkedIn (profile and company page), Facebook and YouTube, the GitHub social preview
 and the Product Hunt gallery. Each platform's size and safe area is listed at the top of the script.
-The app window in them is `docs/app/overview.jpg`; the photographs are in `brand/photos/`. Re-run it
+The app window in them is `docs/app/overview.jpg`; the photograph is `brand/photos/card.jpg`. Re-run it
 when the hero copy, the language count or that screenshot changes. Platforms cache the link preview
 by URL, so a replacement may take time to appear on links that were already shared.
 
