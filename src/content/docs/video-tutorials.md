@@ -18,13 +18,13 @@ The setup wizard a new account sees once, step by step, then the home screen and
 
 ## 3. The live interview: every control
 
-Start a live session, see each interviewer question appear as it is spoken, read suggestions as they stream in beside it, and use every control on the bar. (3 minutes)
+Start a live session, see each interviewer question appear as it is spoken, read suggestions as they stream in beside it, and use every control on the bar. (2 minutes)
 
 ![Tutorial 3: a live interview session and every control on the bar](/media/tutorials/03-live-interview.mp4)
 
 ## 4. Saving an interview
 
-Nothing is written to disk until you save it. Stop offers Word or Markdown, and the Word report holds a summary, the full transcript of both speakers and the suggested answers. (2 minutes)
+Nothing is written to disk until you save it. Stop offers Word or Markdown, and the Word report holds a summary, the full transcript of both speakers and the suggested answers. (1 minute)
 
 ![Tutorial 4: saving a live interview as a Word report](/media/tutorials/04-saving-an-interview.mp4)
 
@@ -54,7 +54,7 @@ Change the interview language mid-call, switch the app's own language, and see t
 
 ## 9. Window control and stealth mode
 
-Every window shortcut, then stealth mode one hotkey at a time: opacity levels, scrolling suggestions, the suggestion style, and stopping the session. (3 minutes)
+Every window shortcut, then stealth mode one hotkey at a time: opacity levels, scrolling suggestions, the suggestion style, and stopping the session. (2 minutes)
 
 ![Tutorial 9: window shortcuts and stealth mode hotkeys](/media/tutorials/09-window-and-stealth.mp4)
 

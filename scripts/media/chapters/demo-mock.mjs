@@ -13,7 +13,7 @@ export default {
   window: { width: 900, height: 620, x: 36, y: 50 },
   before: async (d) => {
     await home(d);
-    d.scene('clip', { clip: 'h_practice', zoom: 1.35, fx: 0.06, fy: 0.3 });
+    d.scene('clip', { clip: 'h_practice_side', zoom: 1, fx: 0.5, fy: 0.5 });
     await d.click(named('/^Start mock interview/'));
     await d.sleep(1200);
     for (let i = 0; i < 4 && !live.includes(d.state().mockInterview?.state); i++) {
