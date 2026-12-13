@@ -23,7 +23,15 @@ export const AccountCta: React.FC<{ className?: string }> = ({ className }) => {
   const href = signedIn ? ROUTES.user : ROUTES.signUp;
 
   return (
-    <Button size="xl" asChild className={cn('max-w-full', className)}>
+    // The column is narrowest between lg and xl, where the longer languages would lose the label's end.
+    <Button
+      size="xl"
+      asChild
+      className={cn(
+        'max-w-full max-[399px]:px-5 lg:max-xl:px-4 lg:max-xl:text-[0.9375rem]',
+        className
+      )}
+    >
       <LocalizedLink
         href={href}
         prefetch={false}

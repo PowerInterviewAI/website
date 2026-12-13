@@ -37,8 +37,9 @@ import { LanguageChecker } from './LanguageChecker';
  * reader meets in the first minute of a mock session, so it is marked per
  * language here rather than mentioned once in prose underneath.
  *
- * Voiced languages are shown first and the rest sit behind a native
- * `<details>` toggle. Ninety-seven tiles are several screens of scrolling, and
+ * On /languages the voiced languages are shown first and the rest sit behind a native
+ * `<details>` toggle. On the home page the whole list does: the marquee above already shows the
+ * names, the checker answers for one language, and 44 tiles stood between a reader and the price. Ninety-seven tiles are several screens of scrolling, and
  * the voiced set holds the languages most readers interview in. A `<details>`
  * rather than a client toggle keeps this a Server Component, and the
  * collapsed tiles are still in the HTML, so Ctrl+F and search engines find
@@ -101,7 +102,7 @@ export const LanguagesSection: React.FC<{ locale: Locale; standalone?: boolean }
   locale,
   standalone = false,
 }) => {
-  const { languages: copy, story } = getMessages(locale);
+  const { languages: copy, story, hero } = getMessages(locale);
   const writtenCount = LANGUAGE_COUNT - VOICE_LANGUAGE_COUNT;
   const checkerLanguages = INTERVIEW_LANGUAGES.map((language) => ({
     ...language,
@@ -155,32 +156,40 @@ export const LanguagesSection: React.FC<{ locale: Locale; standalone?: boolean }
         the reader has started scanning the list for their language.
       */}
       <Reveal className="mx-auto mt-8 max-w-5xl">
-        <ul className="flex flex-wrap justify-center gap-2">{VOICE_LANGUAGES.map(tile)}</ul>
-        <details className="group mt-6">
+        {standalone && (
+          <ul className="mb-6 flex flex-wrap justify-center gap-2">{VOICE_LANGUAGES.map(tile)}</ul>
+        )}
+        <details className="group">
           <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/40 [&::-webkit-details-marker]:hidden">
             <ChevronDown
               className="size-4 transition-transform group-open:rotate-180"
               aria-hidden="true"
             />
-            {format(copy.showWritten, { written: writtenCount })}
+            {standalone
+              ? format(copy.showWritten, { written: writtenCount })
+              : format(hero.surface.allLanguages, { count: LANGUAGE_COUNT })}
           </summary>
           <ul className="mt-6 flex flex-wrap justify-center gap-2">
-            {WRITTEN_LANGUAGES.map(tile)}
+            {(standalone ? WRITTEN_LANGUAGES : [...VOICE_LANGUAGES, ...WRITTEN_LANGUAGES]).map(
+              tile
+            )}
           </ul>
         </details>
       </Reveal>
 
-      <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
-        {copy.note}
-        {LOCALE_META[locale].space}
-        <LocalizedLink
-          href={ROUTES.mockInterview}
-          className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
-        >
-          {copy.link}
-        </LocalizedLink>
-        {LOCALE_META[locale].period}
-      </p>
+      {standalone && (
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+          {copy.note}
+          {LOCALE_META[locale].space}
+          <LocalizedLink
+            href={ROUTES.mockInterview}
+            className="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+          >
+            {copy.link}
+          </LocalizedLink>
+          {LOCALE_META[locale].period}
+        </p>
+      )}
     </Section>
   );
 };

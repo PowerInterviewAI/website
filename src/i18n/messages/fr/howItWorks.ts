@@ -23,5 +23,13 @@ export const howItWorks: HowItWorks = {
       body: 'Lors du véritable entretien, la même application peut transcrire l’appel et suggérer des points clés à côté de Zoom, Google Meet ou Teams. N’utilisez l’aide en direct que si l’employeur autorise les outils d’IA.',
     },
   ],
+  homeDescription:
+    'Une seule application, de la première répétition au véritable appel. Sans extension de navigateur ni robot dans la réunion.',
+  brief: [
+    'Créez un compte gratuit et installez l’application sur Windows ou macOS. Vous avez 15 minutes, toutes fonctionnalités incluses.',
+    'Collez-les une seule fois. Ils guident les questions, la notation et les suggestions en direct.',
+    'Répondez à voix haute, affrontez les relances et recevez une note avec une meilleure version de chaque réponse.',
+    'Gardez vos points clés à côté de Zoom, Google Meet ou Teams, si l’employeur autorise les outils d’IA.',
+  ],
   cta: 'Télécharger et essayer',
 };

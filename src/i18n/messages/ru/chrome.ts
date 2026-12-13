@@ -20,6 +20,7 @@ export const chrome: Chrome = {
     githubAria: 'Power Interview AI на GitHub',
     github: 'GitHub',
     download: 'Скачать',
+    startFree: 'Начать бесплатно',
   },
   language: {
     label: 'Язык',

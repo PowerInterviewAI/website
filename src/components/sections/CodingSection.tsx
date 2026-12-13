@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Code2, type LucideIcon, MessageSquareText, ScanText } from 'lucide-react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Kbd } from '@/components/ui/kbd';
 import { Reveal } from '@/components/ui/reveal';
@@ -65,9 +65,9 @@ export const CodingSection: React.FC<{ locale: Locale }> = ({ locale }) => {
           </ol>
 
           <div className="flex flex-wrap items-center gap-4">
-            <DownloadCta size="lg" className="max-w-full" placement="coding">
+            <StartCta size="lg" variant="outline" className="max-w-full" placement="coding">
               {copy.cta}
-            </DownloadCta>
+            </StartCta>
             <Kbd combo={HOTKEYS[Hotkey.Capture].combo} />
           </div>
           <p className="text-xs leading-relaxed text-muted-foreground">{copy.note}</p>

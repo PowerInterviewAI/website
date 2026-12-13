@@ -23,5 +23,13 @@ export const howItWorks: HowItWorks = {
       body: 'Na entrevista real, o mesmo app pode transcrever a chamada e sugerir pontos de fala ao lado do Zoom, Google Meet ou Teams. Use a ajuda ao vivo apenas quando a empresa permitir ferramentas de IA.',
     },
   ],
+  homeDescription:
+    'Um só app, do primeiro ensaio à chamada real. Sem extensão de navegador e sem bot na reunião.',
+  brief: [
+    'Crie uma conta grátis e instale o app no Windows ou macOS. Você tem 15 minutos com todos os recursos.',
+    'Cole os dois uma única vez. Eles orientam as perguntas, as notas e as sugestões ao vivo.',
+    'Responda em voz alta, encare as perguntas de acompanhamento e receba uma nota com uma versão melhor de cada resposta.',
+    'Tenha pontos de fala ao lado do Zoom, Google Meet ou Teams, quando a empresa permitir ferramentas de IA.',
+  ],
   cta: 'Baixe e experimente',
 };

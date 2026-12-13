@@ -23,5 +23,13 @@ export const howItWorks: HowItWorks = {
       body: 'En la entrevista real, la misma app puede transcribir la llamada y sugerir ideas junto a Zoom, Google Meet o Teams. Usa la ayuda en directo solo si la empresa permite herramientas de IA.',
     },
   ],
+  homeDescription:
+    'Una sola app, del primer ensayo a la llamada real. Sin extensiones de navegador ni bots en la reunión.',
+  brief: [
+    'Crea una cuenta gratis e instala la app en Windows o macOS. Tienes 15 minutos con todas las funciones.',
+    'Pégalos una sola vez. Dan forma a las preguntas, la puntuación y las sugerencias en directo.',
+    'Responde en voz alta, afronta las repreguntas y recibe una puntuación con una versión mejor de cada respuesta.',
+    'Ten ideas a mano junto a Zoom, Google Meet o Teams, si la empresa permite herramientas de IA.',
+  ],
   cta: 'Descárgala y pruébala',
 };

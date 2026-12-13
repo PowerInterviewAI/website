@@ -21,6 +21,15 @@ export const howItWorks = {
       body: 'When the interview is real, the same app can transcribe the call and suggest talking points beside Zoom, Google Meet or Teams. Use live help only where the employer allows AI tools.',
     },
   ],
+  /** The home page's shorter copy; `brief` is in the order of `steps`. */
+  homeDescription:
+    'One app from the first rehearsal to the real call. No browser extension, and no bot joins the meeting.',
+  brief: [
+    'Create a free account and install the app on Windows or macOS. You get 15 minutes with every feature.',
+    'Paste both once. They shape the questions, the scoring and the live suggestions.',
+    'Answer out loud, take the follow-ups, and get a score with a stronger version of each answer.',
+    'Keep talking points beside Zoom, Google Meet or Teams, where the employer allows AI tools.',
+  ],
   cta: 'Download and try it',
 };
 

@@ -9,7 +9,7 @@ import {
   MessagesSquare,
 } from 'lucide-react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
@@ -68,9 +68,9 @@ export const NotesSection: React.FC<{ locale: Locale }> = ({ locale }) => {
             })}
           </ul>
 
-          <DownloadCta size="lg" className="w-fit max-w-full" placement="notes">
+          <StartCta size="lg" variant="outline" className="w-fit max-w-full" placement="notes">
             {copy.cta}
-          </DownloadCta>
+          </StartCta>
           <p className="text-xs leading-relaxed text-muted-foreground">{copy.note}</p>
         </div>
 

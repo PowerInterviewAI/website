@@ -3,7 +3,6 @@ import { type ReactNode } from 'react';
 import { SkipToContent } from '@/components/SkipToContent';
 import { StickyDownloadBar } from '@/components/StickyDownloadBar';
 import {
-  AppShowcaseSection,
   CodingSection,
   FAQSection,
   FooterSection,
@@ -27,13 +26,13 @@ interface HomeContentProps {
   contactSection: ReactNode;
 }
 
-// The order follows a visitor's questions. What is it: the hero, with the
-// 90-second tour beside the headline, then two modes of equal
-// weight, shown side by side, then one deep dive each - the mock interview
-// (before the call) and the live assistant (during it), with the coding helper
-// as part of live and the notes it leaves after the call. Then does it work in my language and for my job, how do I
-// start, what does it cost. Long reference material lives on /mock-interview,
-// /team and the docs.
+// The order follows a visitor's questions. What is it: the hero, with the 90-second tour, then two
+// modes of equal weight side by side, then one deep dive each - the mock interview (before the
+// call) and the live assistant (during it), with the coding helper and the notes it leaves as part
+// of live. Is it for me: my job, then my language. How do I start, what does it cost, what am I
+// still unsure of. Every section asks for the same next step, the free account (StartCta), and the
+// solid button is kept for the two modes, the steps and the plans. Long reference material lives
+// on /mock-interview, /languages, /how-it-works, /team and the docs.
 export function HomeContent({
   locale,
   howItWorksSection,
@@ -53,10 +52,9 @@ export function HomeContent({
         <LiveSection locale={locale} />
         <CodingSection locale={locale} />
         <NotesSection locale={locale} />
+        <RolesSection locale={locale} />
         <LanguageMarquee />
         <LanguagesSection locale={locale} />
-        <RolesSection locale={locale} />
-        <AppShowcaseSection locale={locale} />
         {howItWorksSection}
         {pricingSection}
         <FAQSection locale={locale} />

@@ -14,7 +14,7 @@ import {
   Volume2,
 } from 'lucide-react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Badge } from '@/components/ui/badge';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
@@ -130,10 +130,10 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
       </div>
 
       <div className="mt-12 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
-        <DownloadCta size="lg">
+        <StartCta size="lg" placement="mock_interview">
           {copy.cta}
           <ArrowRight />
-        </DownloadCta>
+        </StartCta>
         <LocalizedLink
           href={docPath('mock-interview')}
           prefetch={false}

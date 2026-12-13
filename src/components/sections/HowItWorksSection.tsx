@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Download, FileText, Radio, Volume2 } from 'lucide-react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
@@ -21,13 +21,8 @@ interface HowItWorksSectionProps {
 }
 
 /**
- * The full four-step walkthrough, on the home page
- * and /how-it-works alike - not condensed to one line per step with a link
- * across, the way this section used to work. With the header nav always
- * pointing at the home anchor (see NAV_LINKS in routes.ts), a reader landing
- * here via the nav is already where they're going. /how-it-works itself is
- * unchanged - still a real, indexable page for direct links and search
- * results.
+ * The four steps. The home page gives each one sentence (`brief`), since the sections above have
+ * already shown what the app does; /how-it-works carries the full text (`steps[].body`).
  *
  * The mock interview is step three and the live call is step four: the order
  * a candidate uses them in, not a ranking - the two are equal features (see
@@ -48,7 +43,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
         as={standalone ? 'h1' : 'h2'}
         eyebrow={copy.eyebrow}
         title={copy.title}
-        description={copy.description}
+        description={standalone ? copy.description : copy.homeDescription}
       />
 
       {/* On a wide screen the four steps hang off one glowing rail. */}
@@ -69,7 +64,9 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
                   </div>
 
                   <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{step.body}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {standalone ? step.body : copy.brief[index]}
+                  </p>
                 </div>
               </div>
             </Reveal>
@@ -78,7 +75,9 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
       </ol>
 
       <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-        <DownloadCta size="lg">{copy.cta}</DownloadCta>
+        <StartCta size="lg" placement="how_it_works" signedInLabel={copy.cta}>
+          {t.hero.account.create}
+        </StartCta>
       </div>
     </Section>
   );

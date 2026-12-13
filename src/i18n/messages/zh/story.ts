@@ -169,10 +169,4 @@ export const story: Story = {
     written: '文字问题',
     none: '未找到。请尝试英文名称或本地名称。',
   },
-  showcase: {
-    eyebrow: '走进应用',
-    title: '这里的每个界面都是真实应用',
-    body: '设置、个人资料、模拟面试、实时建议、评分报告和导出，均截取自桌面应用。',
-    link: '浏览文档',
-  },
 };

@@ -3,7 +3,7 @@ import React from 'react';
 import { AudioLines, FileDown, Languages, type LucideIcon, Sparkles } from 'lucide-react';
 import Image from 'next/image';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
@@ -56,9 +56,9 @@ export const LiveSection: React.FC<{ locale: Locale }> = ({ locale }) => {
             })}
           </ul>
 
-          <DownloadCta size="lg" className="w-fit max-w-full" placement="live">
+          <StartCta size="lg" className="w-fit max-w-full" placement="live">
             {copy.cta}
-          </DownloadCta>
+          </StartCta>
           <p className="text-xs leading-relaxed text-muted-foreground">{copy.note}</p>
         </div>
 

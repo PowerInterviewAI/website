@@ -23,5 +23,12 @@ export const howItWorks: HowItWorks = {
       body: '在真实面试中，同一款应用可在 Zoom、Google Meet 或 Teams 旁转录通话并建议表达要点。请仅在雇主允许使用 AI 工具时使用实时帮助。',
     },
   ],
+  homeDescription: '从第一次演练到真实通话，只需一个应用。无需浏览器扩展，也没有机器人加入会议。',
+  brief: [
+    '免费创建账户，并在 Windows 或 macOS 上安装应用。你可使用全部功能 15 分钟。',
+    '只需粘贴一次，提问、评分和实时建议都会以此为依据。',
+    '大声作答并应对追问，获得评分以及每个回答的更佳版本。',
+    '在雇主允许使用 AI 工具时，可在 Zoom、Google Meet 或 Teams 旁查看表达要点。',
+  ],
   cta: '下载试用',
 };
