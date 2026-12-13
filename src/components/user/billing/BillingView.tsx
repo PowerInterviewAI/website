@@ -141,6 +141,8 @@ export const BillingView: React.FC<{
         />
       </Panel>
 
+      <HowPayingWorks />
+
       <Panel title={t.billing.historyTitle}>
         {history.error ? (
           <LoadError error={history.error} onRetry={history.reload} />
@@ -169,6 +171,31 @@ export const BillingView: React.FC<{
         onSettled={onSettled}
       />
     </div>
+  );
+};
+
+/**
+ * The three things that happen after "Choose", said before it. Most readers have never bought a
+ * subscription with crypto, and the dialog is a late place to learn how it goes.
+ */
+const HowPayingWorks: React.FC = () => {
+  const t = useUserMessages().billing;
+  return (
+    <Panel title={t.howTitle}>
+      <ol className="grid gap-5 md:grid-cols-3 md:gap-6">
+        {t.howSteps.map((step, index) => (
+          <li key={step} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+            <span
+              aria-hidden="true"
+              className="flex size-7 shrink-0 items-center justify-center rounded-full border border-border-strong text-xs font-semibold text-foreground"
+            >
+              {index + 1}
+            </span>
+            <span className="pt-0.5">{step}</span>
+          </li>
+        ))}
+      </ol>
+    </Panel>
   );
 };
 

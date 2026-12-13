@@ -8,6 +8,9 @@ type UserCopy = Messages['user'];
 /** Credits the free trial spends per minute: backend `CREDITS_PER_MINUTE`. */
 export const CREDITS_PER_MINUTE = 10;
 
+/** What a new account starts with: backend `TRIAL_INITIAL_CREDITS`, 15 minutes. */
+export const TRIAL_CREDITS = 15 * CREDITS_PER_MINUTE;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function formatDate(locale: string, value: number | string | null | undefined): string {
@@ -82,6 +85,10 @@ export function planState(credits: Credits, now: number): PlanState {
   if (expiresAt !== null) return 'expired';
   return 'trial';
 }
+
+/** A trial nobody has used yet: no interview has run, so the app is likely not installed. */
+export const isUntouchedTrial = (credits: Credits, now: number): boolean =>
+  planState(credits, now) === 'trial' && credits.free_credits >= TRIAL_CREDITS;
 
 /** The free time left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
 export function freeTimeLabel(t: UserCopy, locale: Locale, freeCredits: number): string {

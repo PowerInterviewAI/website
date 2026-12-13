@@ -2,24 +2,36 @@
 
 import React, { useEffect, useId, useRef, useState } from 'react';
 
-import { Check, Download, Loader2, Pencil } from 'lucide-react';
+import {
+  AudioLines,
+  Check,
+  CirclePlay,
+  Download,
+  Loader2,
+  MessagesSquare,
+  Pencil,
+  Wrench,
+} from 'lucide-react';
 
 import { DownloadCta } from '@/components/DownloadCta';
 import { useLatestVersion } from '@/components/sections/hero/useLatestVersion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { docPath } from '@/config/routes';
 import { useApi } from '@/hooks/user/useApi';
 import { useSessionExpired } from '@/hooks/user/useSessionExpired';
 import { useLocale } from '@/i18n/LocaleProvider';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
 import { MAX_USERNAME_LENGTH, type Me } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
+import { GetStarted } from './GetStarted';
 import { PlanCard } from './PlanCard';
 import { errorMessage } from './errors';
-import { formatDate } from './format';
+import { formatDate, isUntouchedTrial } from './format';
 import { LoadError, PageHeader, Panel, Skeleton } from './states';
 
 export const OverviewView: React.FC = () => {
@@ -30,6 +42,7 @@ export const OverviewView: React.FC = () => {
   // and replace a successful rename with a load error.
   const [renamed, setRenamed] = useState<Me | null>(null);
   const account = renamed ?? me.data;
+  const fresh = !!credits.data && isUntouchedTrial(credits.data, Date.now());
 
   return (
     <div className="flex flex-col gap-6">
@@ -38,13 +51,17 @@ export const OverviewView: React.FC = () => {
       {credits.error ? (
         <LoadError error={credits.error} onRetry={credits.reload} />
       ) : credits.data ? (
-        <PlanCard credits={credits.data} showCta />
+        <>
+          {fresh && <GetStarted />}
+          <PlanCard credits={credits.data} showCta quietCta={fresh} />
+        </>
       ) : (
         <Skeleton className="h-44 rounded-2xl" />
       )}
 
       <div className="grid gap-6 md:grid-cols-2">
-        <DownloadCard />
+        {/* A new account has the download in its first steps already. */}
+        {fresh ? <LearnCard /> : <DownloadCard />}
         {account ? (
           <DetailsCard me={account} onRenamed={setRenamed} />
         ) : me.error ? (
@@ -53,6 +70,8 @@ export const OverviewView: React.FC = () => {
           <Skeleton className="h-40 rounded-2xl" />
         )}
       </div>
+
+      {!fresh && credits.data && <LearnCard wide />}
     </div>
   );
 };
@@ -73,6 +92,35 @@ const DownloadCard: React.FC = () => {
           </span>
         )}
       </div>
+    </Panel>
+  );
+};
+
+/** The guides an account holder comes back for, one click away. */
+const LearnCard: React.FC<{ wide?: boolean }> = ({ wide = false }) => {
+  const t = useUserMessages().overview.learn;
+  const links = [
+    { label: t.mock, slug: 'mock-interview', icon: MessagesSquare },
+    { label: t.live, slug: 'live-interview', icon: AudioLines },
+    { label: t.videos, slug: 'video-tutorials', icon: CirclePlay },
+    { label: t.fix, slug: 'troubleshooting', icon: Wrench },
+  ];
+  return (
+    <Panel title={t.title}>
+      <ul className={cn('-mx-3 grid gap-1 sm:grid-cols-2', wide && 'xl:grid-cols-4')}>
+        {links.map(({ label, slug, icon: Icon }) => (
+          <li key={slug}>
+            <LocalizedLink
+              href={docPath(slug)}
+              prefetch={false}
+              className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              {label}
+            </LocalizedLink>
+          </li>
+        ))}
+      </ul>
     </Panel>
   );
 };

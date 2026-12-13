@@ -164,6 +164,24 @@ export const user: User = {
     nameRequired: 'Escribe tu nombre.',
     nameTooLong: 'Usa un nombre de {max} caracteres como máximo.',
     nameHint: 'Hasta {max} caracteres. Tu correo de acceso no cambia.',
+    start: {
+      title: 'Tres pasos hasta tu primera entrevista',
+      done: 'Hecho',
+      account: 'Crea tu cuenta',
+      install: 'Instala la app de escritorio',
+      installBody: 'Descárgala para Windows o macOS e inicia sesión con esta cuenta.',
+      practice: 'Haz una entrevista de práctica',
+      practiceBody:
+        'Añade tu CV y la descripción del puesto, responde en voz alta y recibe un informe con puntuación.',
+      guide: 'Leer la guía',
+    },
+    learn: {
+      title: 'Ayuda y guías',
+      mock: 'Entrevista de práctica',
+      live: 'Entrevista en directo',
+      videos: 'Videotutoriales',
+      fix: 'Resolver un problema',
+    },
   },
   plans: {
     monthly: 'mensual',
@@ -194,6 +212,12 @@ export const user: User = {
     },
     pendingManyBody:
       'Continúa uno desde tu historial de pagos, más abajo. Un pago que no completes caduca solo.',
+    howTitle: 'Cómo funciona el pago',
+    howSteps: [
+      'Elige un pase y la criptomoneda con la que quieres pagar.',
+      'Envía el importe exacto a la dirección indicada, desde cualquier monedero o exchange.',
+      'Tu pase empieza cuando la red confirma el pago, normalmente en unos minutos.',
+    ],
     historyTitle: 'Historial de pagos',
     historyEmpty: 'Aún no hay pagos.',
     historyEmptyHint: 'Tus pases aparecerán aquí cuando compres uno.',

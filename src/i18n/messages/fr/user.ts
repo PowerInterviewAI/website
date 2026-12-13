@@ -164,6 +164,24 @@ export const user: User = {
     nameRequired: 'Saisissez votre nom.',
     nameTooLong: 'Votre nom doit compter {max} caractères maximum.',
     nameHint: '{max} caractères maximum. Votre e-mail de connexion ne change pas.',
+    start: {
+      title: 'Trois étapes avant votre premier entretien',
+      done: 'Terminé',
+      account: 'Créez votre compte',
+      install: "Installez l'application de bureau",
+      installBody: 'Téléchargez-la pour Windows ou macOS, puis connectez-vous avec ce compte.',
+      practice: 'Passez un entretien d’entraînement',
+      practiceBody:
+        'Ajoutez votre CV et l’offre d’emploi, répondez à voix haute et recevez un rapport noté.',
+      guide: 'Lire le guide',
+    },
+    learn: {
+      title: 'Aide et guides',
+      mock: 'Entretien d’entraînement',
+      live: 'Entretien en direct',
+      videos: 'Tutoriels vidéo',
+      fix: 'Régler un problème',
+    },
   },
   plans: {
     monthly: 'mensuel',
@@ -194,6 +212,12 @@ export const user: User = {
     },
     pendingManyBody:
       "Reprenez-en un depuis l'historique des paiements ci-dessous. Un paiement non terminé expire de lui-même.",
+    howTitle: 'Comment se passe le paiement',
+    howSteps: [
+      'Choisissez un pass et la cryptomonnaie avec laquelle payer.',
+      'Envoyez le montant exact à l’adresse affichée, depuis un portefeuille ou une plateforme.',
+      'Votre pass commence dès que le réseau confirme le paiement, en général en quelques minutes.',
+    ],
     historyTitle: 'Historique des paiements',
     historyEmpty: 'Aucun paiement pour le moment.',
     historyEmptyHint: 'Vos pass apparaîtront ici après votre premier achat.',

@@ -162,6 +162,23 @@ export const user: User = {
     nameRequired: '이름을 입력하세요.',
     nameTooLong: '이름은 최대 {max}자까지 입력할 수 있습니다.',
     nameHint: '최대 {max}자. 로그인 이메일은 그대로입니다.',
+    start: {
+      title: '첫 면접까지 3단계',
+      done: '완료',
+      account: '계정 만들기',
+      install: '데스크톱 앱 설치',
+      installBody: 'Windows 또는 macOS용 앱을 받아 이 계정으로 로그인하세요.',
+      practice: '모의 면접 진행',
+      practiceBody: '이력서와 채용 공고를 추가하고 소리 내어 답하면 채점 리포트를 받습니다.',
+      guide: '가이드 읽기',
+    },
+    learn: {
+      title: '도움말과 가이드',
+      mock: '모의 면접',
+      live: '실시간 면접',
+      videos: '동영상 튜토리얼',
+      fix: '문제 해결',
+    },
   },
   plans: {
     monthly: '월간',
@@ -192,6 +209,12 @@ export const user: User = {
     },
     pendingManyBody:
       '아래 결제 내역에서 하나를 계속할 수 있습니다. 완료하지 않은 결제는 자동으로 만료됩니다.',
+    howTitle: '결제 방법',
+    howSteps: [
+      '이용권과 결제할 암호화폐를 선택합니다.',
+      '표시된 주소로 지갑이나 거래소에서 정확한 금액을 보냅니다.',
+      '네트워크에서 결제가 확인되면 보통 몇 분 안에 이용권이 시작됩니다.',
+    ],
     historyTitle: '결제 내역',
     historyEmpty: '아직 결제 내역이 없습니다.',
     historyEmptyHint: '이용권을 구매하면 여기에 표시됩니다.',

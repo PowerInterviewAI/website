@@ -86,6 +86,17 @@ export const PasswordField = React.forwardRef<HTMLInputElement, Omit<FieldProps,
 );
 PasswordField.displayName = 'PasswordField';
 
+/** The password's one rule, ticked as soon as what is typed meets it. */
+export const PasswordRule: React.FC<{ met: boolean; children: React.ReactNode }> = ({
+  met,
+  children,
+}) => (
+  <span className={cn('inline-flex items-center gap-1.5 transition-colors', met && 'text-success')}>
+    {met && <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />}
+    {children}
+  </span>
+);
+
 /** A form-level message, announced when it appears. Empty renders nothing but the live region. */
 export const FormAlert: React.FC<{
   tone?: 'error' | 'success' | 'info';

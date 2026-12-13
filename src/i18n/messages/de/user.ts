@@ -163,6 +163,24 @@ export const user: User = {
     nameRequired: 'Bitte gib deinen Namen ein.',
     nameTooLong: 'Dein Name darf höchstens {max} Zeichen lang sein.',
     nameHint: 'Bis zu {max} Zeichen. Deine Anmelde-E-Mail bleibt gleich.',
+    start: {
+      title: 'In drei Schritten zum ersten Interview',
+      done: 'Erledigt',
+      account: 'Konto erstellen',
+      install: 'Desktop-App installieren',
+      installBody: 'Lade sie für Windows oder macOS und melde dich mit diesem Konto an.',
+      practice: 'Probeinterview führen',
+      practiceBody:
+        'Füge Lebenslauf und Stellenbeschreibung hinzu, antworte laut und erhalte einen bewerteten Bericht.',
+      guide: 'Anleitung lesen',
+    },
+    learn: {
+      title: 'Hilfe und Anleitungen',
+      mock: 'Probeinterview',
+      live: 'Live-Interview',
+      videos: 'Video-Tutorials',
+      fix: 'Problem lösen',
+    },
   },
   plans: {
     monthly: 'Monats',
@@ -190,6 +208,12 @@ export const user: User = {
     pendingManyTitle: { one: '{count} Zahlung läuft noch', other: '{count} Zahlungen laufen noch' },
     pendingManyBody:
       'Setze eine davon unten im Zahlungsverlauf fort. Eine nicht abgeschlossene Zahlung läuft von selbst ab.',
+    howTitle: 'So läuft die Zahlung ab',
+    howSteps: [
+      'Wähle einen Pass und die Kryptowährung, mit der du zahlen möchtest.',
+      'Sende den genauen Betrag an die angezeigte Adresse, von jeder Wallet oder Börse.',
+      'Dein Pass startet, sobald das Netzwerk die Zahlung bestätigt, meist nach wenigen Minuten.',
+    ],
     historyTitle: 'Zahlungsverlauf',
     historyEmpty: 'Noch keine Zahlungen.',
     historyEmptyHint: 'Gekaufte Pässe erscheinen hier.',

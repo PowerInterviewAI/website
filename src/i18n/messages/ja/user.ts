@@ -163,6 +163,23 @@ export const user: User = {
     nameRequired: '名前を入力してください。',
     nameTooLong: '名前は {max} 文字以内で入力してください。',
     nameHint: '{max} 文字以内。ログイン用のメールアドレスは変わりません。',
+    start: {
+      title: '最初の面接まで 3 ステップ',
+      done: '完了',
+      account: 'アカウントを作成',
+      install: 'デスクトップアプリをインストール',
+      installBody: 'Windows または macOS 版を入手し、このアカウントでサインインします。',
+      practice: '模擬面接を受ける',
+      practiceBody: '履歴書と求人票を追加し、声に出して答えると、採点レポートが届きます。',
+      guide: 'ガイドを読む',
+    },
+    learn: {
+      title: 'ヘルプとガイド',
+      mock: '模擬面接',
+      live: 'ライブ面接',
+      videos: '動画チュートリアル',
+      fix: '問題を解決する',
+    },
   },
   plans: {
     monthly: '月間',
@@ -193,6 +210,12 @@ export const user: User = {
     },
     pendingManyBody:
       '下の支払い履歴からいずれかを再開できます。完了しなかったお支払いは自動的に期限切れになります。',
+    howTitle: 'お支払いの流れ',
+    howSteps: [
+      'パスと、支払いに使う暗号資産を選びます。',
+      '表示されたアドレスへ、ウォレットや取引所から正確な金額を送ります。',
+      'ネットワークで支払いが確認されると、通常は数分でパスが始まります。',
+    ],
     historyTitle: 'お支払い履歴',
     historyEmpty: 'お支払いはまだありません。',
     historyEmptyHint: '購入したパスはここに表示されます。',
