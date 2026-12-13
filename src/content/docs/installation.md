@@ -1,10 +1,60 @@
 # Installation
 
-Install Power Interview AI on Windows or macOS with a one-line command, the setup installer or from source, then complete the first-run setup.
+Install Power Interview AI on Windows or macOS with the ready-made installer, then complete the first-run setup. The command line and source builds come last.
 
 ---
 
-## Option A - Install via Command Line
+## Download the Installer (Recommended)
+
+| Your computer                         | Needs                    | Download                                             |
+| ------------------------------------- | ------------------------ | ---------------------------------------------------- |
+| Windows                               | Windows 10 or 11, 64-bit | [Windows installer (.exe)]({{downloadWindows}})      |
+| Mac with Apple Silicon (M1 and later) | macOS 14.4 or later      | [Apple Silicon installer (.dmg)]({{downloadMacArm}}) |
+| Mac with an Intel processor           | macOS 14.4 or later      | [Intel installer (.dmg)]({{downloadMacIntel}})       |
+
+Not sure which Mac you have? Open the Apple menu and choose **About This Mac**. If it lists a **Chip**, such as Apple M2, it is Apple Silicon. If it lists an Intel **Processor**, take the Intel installer.
+
+### On Windows
+
+1. Open the downloaded `.exe` file.
+2. If you see **Windows protected your PC**, click **More info**, then **Run anyway**. The installer is not code-signed yet, so Windows does not recognize it.
+3. Follow the installer, then open **Power Interview AI**.
+
+![Running the Windows installer](/media/docs/install/windows.png)
+
+### On macOS
+
+1. Open the downloaded `.dmg` file.
+2. Drag **Power Interview AI** into **Applications**.
+3. Open it from **Applications**.
+
+![Dragging Power Interview AI into the Applications folder](/media/docs/install/macos.png)
+
+### Updates
+
+The app updates itself, so you only do this once. Older versions are on the [releases page](https://github.com/PowerInterviewAI/client-app/releases).
+
+---
+
+## First-Run Setup
+
+![First-run setup wizard - choose the app language](/media/docs/app/first-run-setup.png)
+
+After launching the app for the first time:
+
+1. **Sign in** with your Power Interview AI account.
+2. **Follow the setup wizard.** Its eight steps are the app language, your profile (name and CV), the job context, the interview language, your microphone, the suggestion style, live suggestions in mock interviews, and the interface size.
+3. **Change anything later**: your profile and job context are in **Account**, the rest is in **Configuration**, which can also run the setup again.
+
+On macOS, the app needs microphone and screen recording permission to hear the call, and checks both when you start a live session.
+
+After setup, the home screen offers **Start mock interview** and **Start live assistant**.
+
+---
+
+## Install from the Command Line
+
+These commands download the same installer and open it. Then follow the [Windows](#on-windows) or [macOS](#on-macos) steps above.
 
 ### Windows (PowerShell)
 
@@ -51,34 +101,13 @@ curl -L -o "$DMG" "https://github.com/PowerInterviewAI/client-app/releases/downl
 open "$DMG"
 ```
 
-These commands download the latest installer and open it immediately.
-
-On macOS, drag the app to Applications and open it. Releases from v1.9.5 are signed and notarized by Apple, so they open normally. If macOS reports an older release as damaged or blocked, run `xattr -cr "/Applications/Power Interview AI.app"`.
-
-The Windows installer is not code-signed yet, so SmartScreen may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+Releases from v1.9.5 are signed and notarized by Apple, so they open normally. If macOS reports an older release as damaged or blocked, run `xattr -cr "/Applications/Power Interview AI.app"`.
 
 ---
 
-## Option B - Prebuilt Installer Download
+## Run from Source
 
-Use the latest release binaries from GitHub:
-
-- [Windows installer (.exe)]({{downloadWindows}})
-- [macOS installer - Apple Silicon (.dmg)]({{downloadMacArm}})
-- [macOS installer - Intel (.dmg)]({{downloadMacIntel}})
-- [All release assets (latest)](https://github.com/PowerInterviewAI/client-app/releases/latest)
-
-| Windows                                                           | macOS                                                                                      |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| ![Running the Windows installer](/media/docs/install/windows.png) | ![Dragging Power Interview AI into the Applications folder](/media/docs/install/macos.png) |
-
-Not sure which Mac you have? Run `uname -m` in Terminal: `arm64` is Apple Silicon, `x86_64` is Intel.
-
-After installation, launch **Power Interview AI**, sign in, and proceed to first-run setup.
-
----
-
-## Option C - Run from Source
+For developers. A development build talks to a backend on `http://localhost:8080`, not to the hosted service, so use the installer if you only want the app.
 
 ### System Requirements
 
@@ -97,20 +126,4 @@ pnpm install
 pnpm electron:dev
 ```
 
-`pnpm start` runs the same command. A development build talks to a backend on `http://localhost:8080`, not to the hosted service, so install a release if you only want to use the app.
-
----
-
-## First-Run Setup
-
-![First-run setup wizard - choose the app language](/media/docs/app/first-run-setup.png)
-
-After launching the app for the first time:
-
-1. **Sign in** with your Power Interview AI account.
-2. **Follow the setup wizard.** Its eight steps are the app language, your profile (name and CV), the job context, the interview language, your microphone, the suggestion style, live suggestions in mock interviews, and the interface size.
-3. **Change anything later**: your profile and job context are in **Account**, the rest is in **Configuration**, which can also run the setup again.
-
-On macOS, the app needs microphone and screen recording permission to hear the call, and checks both when you start a live session.
-
-After setup, the home screen offers **Start mock interview** and **Start live assistant**.
+`pnpm start` runs the same command.

@@ -215,7 +215,7 @@ export const InstallPanel: React.FC<{ id?: string }> = ({ id = SECTIONS.install 
               <div className="rounded-lg border border-border bg-card p-6 text-center">
                 <p className="mb-4 text-sm text-muted-foreground">{t.sourceText}</p>
                 <Button variant="outline" asChild>
-                  <LocalizedLink href={`${ROUTES.docs}/installation#option-c---build-from-source`}>
+                  <LocalizedLink href={`${ROUTES.docs}/installation#run-from-source`}>
                     {t.viewBuild}
                   </LocalizedLink>
                 </Button>

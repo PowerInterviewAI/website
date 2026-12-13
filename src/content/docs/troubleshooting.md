@@ -6,6 +6,11 @@ Fixes for common Power Interview AI problems: launch and sign-in errors, missing
 
 ## Installation & Startup
 
+### Windows or macOS blocks the installer
+
+- **"Windows protected your PC"**: The Windows installer is not code-signed yet. Click **More info**, then **Run anyway**.
+- **"App is damaged" on macOS**: This affects releases older than v1.9.5. Download the [latest installer](/docs/installation) instead.
+
 ### The app does not launch after installation
 
 **Possible causes and fixes:**
@@ -19,8 +24,8 @@ Fixes for common Power Interview AI problems: launch and sign-in errors, missing
 This typically means the renderer process failed to load.
 
 - Restart the app.
-- If running from source, ensure the Vite dev server started correctly on port 15173 before Electron attempted to connect to it.
-- Check for Node.js version compatibility - Node.js 22.15 or higher is required.
+- Reinstall with the [latest installer](/docs/installation).
+- Only if you run from source: check that the Vite dev server started on port 15173 before Electron tried to connect to it, and that you have Node.js 22.15 or later.
 
 ---
 
