@@ -89,12 +89,13 @@ export const shots = [
   {
     t: 19.2,
     clip: 'h_report',
+    from: 5.5, // runs backwards from here, so her smile grows with the score
     back: true,
     app: { rec: '07-mock-interview', at: 'mockScore', side: 'right' },
-    score: [62, 91],
+    score: [62, 84],
   },
   { t: 24.2, clip: 'h_report', zoom: [1.04, 1.16] },
-  { t: DROP, clip: 'h_walk', zoom: [1.12, 1.0], big: 'Next morning' },
+  { t: DROP, clip: 'h_walk', zoom: [1.12, 1.0], big: 'Next\nmorning', at: [0.82, 0.3] },
   { t: b(8), clip: 'h_call', zoom: [1.0, 1.06], fx: 0.5 },
   {
     t: b(15.5),

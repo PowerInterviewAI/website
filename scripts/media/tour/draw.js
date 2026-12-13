@@ -295,14 +295,14 @@ window.runTour = async (job) => {
     const z = 1 + n * 0.02;
     g.save();
     g.globalAlpha = a;
-    g.translate(W / 2, s.black ? H / 2 + 50 : 250);
+    g.translate(W * (s.at?.[0] ?? 0.5), s.at ? H * s.at[1] : s.black ? H / 2 + 50 : 250);
     g.scale(z * (0.9 + 0.1 * back(n / 0.4)), z * (0.9 + 0.1 * back(n / 0.4)));
     font(s.black ? 170 : 132, 800);
     g.textAlign = 'center';
     g.shadowColor = 'rgba(0,0,0,.55)';
     g.shadowBlur = 50;
     g.fillStyle = '#fff';
-    g.fillText(s.big, 0, 0);
+    s.big.split('\n').forEach((line, i) => g.fillText(line, 0, i * 136));
     g.restore();
   }
   /** Captions come in word by word with the voice; *starred* words are the ones to remember. */

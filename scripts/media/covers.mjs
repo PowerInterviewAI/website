@@ -1,8 +1,8 @@
 // The stills: documentation pictures at 1560x1020, the tour's cover, the report demo and the
 // exported report as Word shows it. usage: MEDIA_WORK=<dir> node scripts/media/covers.mjs [name...]
-// Needs the docs-app and docs-setup recordings, the h_report clip and stage/report.png.
+// Needs the docs-app, docs-setup and demo-live recordings, the h_call clip and stage/report.png.
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { ROOT, openRenderer } from '../lib/render-html.mjs';
@@ -65,17 +65,23 @@ const jobs = {
       '88',
       join(media, 'demos/report.webp')
     ),
-  tour: () =>
-    page(
+  tour() {
+    const photo = uri(join(work, 'clip/h_call/0120.jpg'));
+    const frames = join(work, 'rec/demo-live/f');
+    const app = uri(join(frames, readdirSync(frames).sort().at(-1)));
+    // She is moved right, clear of the window, and the curtain behind her is carried on to the left.
+    return page(
       `<style>
-        .photo{position:absolute;inset:0;background:url(${uri(join(work, 'clip/h_report/0110.jpg'))}) 50% 40%/cover}
-        .hold{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,8,.82),rgba(10,6,8,.5) 46%,rgba(10,6,8,0) 66%)}
-        .app{position:absolute;left:84px;top:150px;width:1130px;border-radius:20px;overflow:hidden;${GLOW}}.app img{width:100%;opacity:.8}
-      </style><div class="photo"></div><div class="hold"></div><div class="app"><img src="${uri(rec('docs-app', 'overview'))}"></div>`,
+        .fill{position:absolute;inset:-60px auto -60px -60px;width:660px;background:url(${photo}) 0 0/38400px 100%;filter:blur(26px)}
+        .photo{position:absolute;left:520px;top:0;width:1920px;height:1080px;background:url(${photo}) 0 0/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 90px)}
+        .app{position:absolute;left:70px;top:146px;width:1130px;border-radius:20px;overflow:hidden;outline:3px solid #ffa550}.app img{width:100%;opacity:.78}
+        .glow{position:absolute;left:70px;top:146px;width:1130px;height:788px;border-radius:20px;${GLOW};clip-path:path(evenodd,'M-300 -300H1500V1200H-300ZM3 20a17 17 0 0 1 17 -17H1110a17 17 0 0 1 17 17V768a17 17 0 0 1 -17 17H20a17 17 0 0 1 -17 -17Z')}
+      </style><div class="fill"></div><div class="photo"></div><div class="glow"></div><div class="app"><img src="${app}"></div>`,
       1920,
       1080,
       join(media, 'demos/tour.webp')
-    ),
+    );
+  },
   example: () =>
     ffmpeg(
       '-i',
