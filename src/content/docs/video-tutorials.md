@@ -70,13 +70,13 @@ The live interview is also recorded with the app, the call, the narration and th
 
 ### 11. La entrevista en directo, en español
 
-The live interview in Spanish: the same session and every control as tutorial 3, narrated in Spanish with Spanish subtitles. (4 minutes)
+The live interview in Spanish: the same session and every control as tutorial 3, narrated in Spanish with Spanish subtitles. (2 minutes)
 
 ![Tutorial 11: the live interview in Spanish, narrated in Spanish](/media/tutorials/11-live-interview-es.mp4)
 
 ### 12. ライブ面接を日本語で
 
-The live interview in Japanese: the same session and every control as tutorial 3, narrated in Japanese with Japanese subtitles. (4 minutes)
+The live interview in Japanese: the same session and every control as tutorial 3, narrated in Japanese with Japanese subtitles. (2 minutes)
 
 ![Tutorial 12: the live interview in Japanese, narrated in Japanese](/media/tutorials/12-live-interview-ja.mp4)
 
