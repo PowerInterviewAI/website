@@ -130,17 +130,20 @@ window.runTour = async (job) => {
       g.restore();
     }
     if (s.tag) {
+      // They sit on the left of their pictures, so the name of the job goes to the right.
       const q = back(n / 0.35);
-      font(92, 800);
+      font(76, 800);
+      const w = g.measureText(s.tag).width + 96;
       g.save();
       g.globalAlpha = clamp(n / 0.12);
-      g.shadowColor = 'rgba(0,0,0,.55)';
-      g.shadowBlur = 34;
-      g.fillStyle = '#fff';
-      g.fillText(s.tag, 110 - (1 - q) * 60, 190);
+      g.translate(W - 100 - w + (1 - q) * 60, 96);
+      g.shadowColor = 'rgba(60,25,5,.35)';
+      g.shadowBlur = 40;
       g.fillStyle = ORANGE;
+      g.fill(rr(0, 0, w, 124, 62));
       g.shadowColor = 'transparent';
-      g.fillRect(114, 218, 120 * q, 9);
+      g.fillStyle = INK;
+      g.fillText(s.tag, 48, 89);
       g.restore();
     }
   }
@@ -274,12 +277,12 @@ window.runTour = async (job) => {
       const k = back((n - order * 1.5) / 0.4);
       if (n < order * 1.5) return;
       const row = Math.floor(i / cols);
-      font(58, 700);
+      font(52, 700);
       g.textAlign = 'center';
       g.globalAlpha = clamp((n - order * 1.5) / 0.15) * 0.92;
       g.fillStyle = i % 5 === 2 ? ORANGE : '#fff';
       g.save();
-      g.translate((W / cols) * cx + (row % 2 ? 1 : -1) * (n - 2) * 16, 110 + cy * 185);
+      g.translate(70 + ((W - 140) / cols) * cx + (row % 2 ? 1 : -1) * (n - 2) * 16, 110 + cy * 185);
       g.scale(k, k);
       g.fillText(w, 0, 0);
       g.restore();
@@ -392,7 +395,7 @@ window.runTour = async (job) => {
     font(112, 800);
     g.fillText('Walk in ready.', 136, 440 + o);
     o = step(0.8);
-    font(40, 500);
+    font(37, 500);
     g.fillStyle = '#5d4d42';
     g.fillText('Practise out loud. Get live help where it is allowed.', 140, 520 + o);
     o = step(1.4);
@@ -406,7 +409,7 @@ window.runTour = async (job) => {
     g.fill(rr(-300, -54, 600, 108, 54));
     g.shadowColor = 'transparent';
     g.fillStyle = INK;
-    font(46, 800);
+    font(41, 800);
     g.textAlign = 'center';
     g.fillText('Start with 15 free minutes', 0, 16);
     g.restore();
@@ -414,7 +417,7 @@ window.runTour = async (job) => {
     font(44, 700);
     g.fillStyle = INK;
     g.fillText(job.site, 140, 792 + o);
-    font(32, 500);
+    font(29, 500);
     g.fillStyle = '#7a685b';
     g.fillText('No credit card  |  Windows and macOS  |  97 interview languages', 140, 854 + o);
     g.globalAlpha = 1;
