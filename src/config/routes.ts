@@ -42,9 +42,9 @@ export const USER_AREA_PREFIX = ROUTES.user;
 /**
  * Ids of the home page's own sections.
  *
- * These are scroll targets, not routes. Nothing in the primary nav points at
- * one - see NAV_LINKS below - but the footer, the redirects and in-page CTAs
- * link to them as `/#id`, which is a real, shareable, crawlable URL.
+ * These are scroll targets, not routes. The header (see NavLinkDef.section),
+ * the footer, the redirects and in-page CTAs link to them as `/#id`, which is a
+ * real, shareable, crawlable URL.
  */
 export const SECTIONS = {
   hero: 'home',
@@ -59,7 +59,6 @@ export const SECTIONS = {
   benefits: 'benefits',
   whyChoose: 'why-choose',
   pricing: 'pricing',
-  testimonials: 'testimonials',
   install: 'install',
   faq: 'faq',
   contact: 'contact',

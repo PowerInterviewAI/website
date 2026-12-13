@@ -12,7 +12,6 @@ import { mockInterview } from './mockInterview';
 import { pricing } from './pricing';
 import { story } from './story';
 import { team } from './team';
-import { testimonials } from './testimonials';
 import { user } from './user';
 
 export const zh: Messages = {
@@ -29,6 +28,5 @@ export const zh: Messages = {
   pricing,
   story,
   team,
-  testimonials,
   user,
 };

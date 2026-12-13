@@ -14,7 +14,6 @@ public/
     tutorials/                        Narrated video tutorials and their posters
     lifestyle/                        Ambient practice loop
     roles/                            Role videos: generated person + real UI
-    testimonials/                     Testimonial avatars
     docs/
       app/                            App screenshots
       mock/                           Mock interview screenshots
@@ -76,7 +75,7 @@ was not said as written. **Music** was generated locally with ACE-Step 1.5.
 
 `media/tutorials/NN-<slug>.mp4` are the twelve narrated tutorials on `/docs/video-tutorials`: ten in
 English, then the live interview again in Spanish and Japanese, with the call, the narration and the
-subtitles in that language. Three are also embedded in the Live Interview and Mock Interview docs.
+subtitles in that language. Four are also embedded in the docs: 03, 05 and 06 in Live Interview, 07 in Mock Interview.
 1920x1080, 30 fps, burned-in subtitles. Each `.webp` is the opening card, used as the poster. Their
 order and titles are repeated in `hero/constants.ts` and `hero.demo.tutorials`.
 
@@ -123,11 +122,3 @@ Stock footage may replace a generated clip only if its own page allows commercia
 most clips of people are under the Restricted licence, which does not.
 
 Each role has a 16:9 desktop video and a 4:5 phone video, both a 12-second loop.
-
-## Testimonials
-
-`media/testimonials/*.jpg` are fictional 700x900 phone-style selfies generated
-locally in ComfyUI (Qwen Image Edit 2511, Lightning 4-step, text-to-image), with
-light grain added in ffmpeg. They pair with the fictional entries in `src/config/testimonials.ts`,
-are used for a school demo and must never reach `main`. They currently render with no
-"Fictional example" badge (the `sample` flag that drove it was removed), so they read as real quotes.

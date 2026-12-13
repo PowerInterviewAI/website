@@ -16,5 +16,4 @@ export * from './PricingSection';
 export * from './RolesSection';
 export * from './Skeletons';
 export * from './TeamSection';
-export * from './TestimonialsSection';
 export * from './hero';

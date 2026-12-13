@@ -24,7 +24,6 @@ interface HomeContentProps {
   locale: Locale;
   howItWorksSection: ReactNode;
   pricingSection: ReactNode;
-  testimonialsSection: ReactNode;
   contactSection: ReactNode;
 }
 
@@ -39,7 +38,6 @@ export function HomeContent({
   locale,
   howItWorksSection,
   pricingSection,
-  testimonialsSection,
   contactSection,
 }: HomeContentProps) {
   return (
@@ -61,7 +59,6 @@ export function HomeContent({
         <AppShowcaseSection locale={locale} />
         {howItWorksSection}
         {pricingSection}
-        {testimonialsSection}
         <FAQSection locale={locale} />
         <InstallPanel />
         {contactSection}
