@@ -15,8 +15,8 @@
  * display brightness neither white nor black text clears 4.5:1 against it, and
  * as `text-primary` it only manages ~2.8:1 on a white background. So the two
  * themes take the accent from opposite ends:
- *   light - a darkened burnt orange (36% L), white label, 4.8:1 as a fill and
- *           4.9:1 as text on the white background;
+ *   light - a darkened burnt orange (32.5% L), 5.8:1 against white either way, which leaves
+ *           it over 4.5:1 as text on its own tint (`bg-primary/10`: badges, the active link);
  *   dark  - the full-brightness orange, near-black label, 8.2:1 as a fill and
  *           8.7:1 as text.
  * Both stay on the brand hue. Do not lighten the light-mode --primary back to
@@ -40,7 +40,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 6% 10%;
 
-    --primary: 28 95% 36%;
+    --primary: 28 95% 32.5%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 4% 95.8%;
     --secondary-foreground: 240 6% 10%;
@@ -62,7 +62,7 @@
     --border-subtle: 240 6% 91%;
     --border-strong: 240 5% 78%;
     --input: 240 5% 82.6%;
-    --ring: 28 95% 36%;
+    --ring: 28 95% 32.5%;
 
     /* Hue used for the few ambient washes behind product surfaces */
     --glow: 28 96% 56%;

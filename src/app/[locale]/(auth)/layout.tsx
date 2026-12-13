@@ -38,7 +38,7 @@ export default async function AuthLayout({
             href={ROUTES.home}
             prefetch={false}
             className="flex items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={user.authLayout.backHome}
+            aria-label={`Power Interview AI, ${user.authLayout.backHome}`}
           >
             <Image
               src="/brand/logo.png"
