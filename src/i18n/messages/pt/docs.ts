@@ -13,6 +13,26 @@ export const docs: Docs = {
     menu: 'Menu da documentação',
     menuDialog: 'Menu da documentação',
     close: 'Fechar o menu da documentação',
+    groups: { start: 'Primeiros passos', use: 'Usar o app', reference: 'Referência e ajuda' },
+  },
+  search: {
+    open: 'Buscar na documentação',
+    placeholder: 'Busque um guia, atalho ou erro',
+    close: 'Fechar a busca',
+    all: 'Todos os guias',
+    results: 'Resultados da busca',
+    empty: 'Nenhum resultado para "{query}"',
+    emptyHint: 'Tente uma palavra mais curta em inglês ou fale direto com a gente.',
+    failed: 'Não foi possível carregar a busca. Verifique sua conexão e tente de novo.',
+  },
+  toc: 'Nesta página',
+  code: { copy: 'Copiar o código', copied: 'Copiado' },
+  help: {
+    updated: 'Última atualização: {date}',
+    title: 'Ainda com dúvidas?',
+    body: 'Conte o que aconteceu e qual versão você usa. Vamos ajudar a resolver.',
+    email: 'Escrever ao suporte',
+    discord: 'Perguntar no Discord',
   },
   pager: {
     label: 'Paginação da documentação',
@@ -23,9 +43,8 @@ export const docs: Docs = {
   index: {
     title: 'Documentação',
     description:
-      'Uma visão rápida dos guias e materiais de referência: clique em um cartão para ler mais.',
-    noPreview: 'Nenhuma prévia disponível.',
-    readMore: 'Ler mais →',
+      'Instale o app, faça uma entrevista simulada, use a ajuda ao vivo e resolva qualquer problema.',
+    popular: 'Problemas comuns',
   },
   notFound: {
     heading: 'Esta página não está na documentação',

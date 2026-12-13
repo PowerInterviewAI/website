@@ -13,6 +13,26 @@ export const docs: Docs = {
     menu: '文档菜单',
     menuDialog: '文档菜单',
     close: '关闭文档菜单',
+    groups: { start: '快速入门', use: '使用应用', reference: '参考与帮助' },
+  },
+  search: {
+    open: '搜索文档',
+    placeholder: '搜索指南、快捷键或错误',
+    close: '关闭搜索',
+    all: '全部指南',
+    results: '搜索结果',
+    empty: '没有找到“{query}”的结果',
+    emptyHint: '请尝试更短的英文词，或直接联系我们。',
+    failed: '搜索加载失败。请检查网络连接后重试。',
+  },
+  toc: '本页内容',
+  code: { copy: '复制代码', copied: '已复制' },
+  help: {
+    updated: '最后更新：{date}',
+    title: '仍未解决？',
+    body: '告诉我们发生了什么以及你使用的版本，我们会帮你解决。',
+    email: '发邮件给支持团队',
+    discord: '在 Discord 提问',
   },
   pager: {
     label: '文档分页',
@@ -22,9 +42,8 @@ export const docs: Docs = {
   },
   index: {
     title: '文档',
-    description: '指南和参考资料速览 - 点击任意卡片阅读详情。',
-    noPreview: '暂无预览。',
-    readMore: '阅读更多 →',
+    description: '安装应用、进行模拟面试、使用实时帮助，并解决遇到的问题。',
+    popular: '常见问题',
   },
   notFound: {
     heading: '文档中没有这个页面',

@@ -7,6 +7,7 @@ import { ROUTES, docPath } from '@/config/routes';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { stripLocale } from '@/i18n/config';
+import type { DocGroupKey } from '@/lib/docs';
 import { cn } from '@/lib/utils';
 
 export interface DocNavItem {
@@ -14,69 +15,73 @@ export interface DocNavItem {
   title: string;
 }
 
-interface DocsSidebarProps {
+export interface DocNavGroup {
+  key: DocGroupKey;
   docs: DocNavItem[];
+}
+
+interface DocsSidebarProps {
+  groups: DocNavGroup[];
   className?: string;
   onLinkClick?: () => void;
 }
 
-const LINK_CLASS =
-  'block rounded px-2 py-1 text-sm transition-colors hover:bg-muted-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+const linkClass = (active: boolean) =>
+  cn(
+    'flex min-h-10 items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-9 lg:py-1.5',
+    active
+      ? 'bg-primary/10 font-medium text-primary'
+      : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
+  );
 
-export const DocsSidebar: React.FC<DocsSidebarProps> = ({ docs, className = '', onLinkClick }) => {
+/** Every doc under its group, the same list in the desktop column and the phone's drawer. */
+export const DocsSidebar: React.FC<DocsSidebarProps> = ({ groups, className, onLinkClick }) => {
   const pathname = stripLocale(usePathname());
   const t = useMessages().docs.sidebar;
-  const atRoot = pathname === '/docs';
+  const atRoot = pathname === ROUTES.docs;
 
   return (
-    <aside className={cn('w-64 shrink-0 border-r p-4', className)}>
-      <nav aria-label={t.documentation}>
-        <h4 className="mb-2 text-sm font-semibold">{t.documentation}</h4>
+    <nav aria-label={t.documentation} className={cn('flex flex-col gap-6', className)}>
+      {/* The way back to the docs root. Without it a reader who lands on a doc page from search
+          has no route to the index short of the header's Docs link, which the phone's drawer
+          covers. */}
+      <LocalizedLink
+        href={ROUTES.docs}
+        prefetch={false}
+        onClick={onLinkClick}
+        aria-current={atRoot ? 'page' : undefined}
+        className={linkClass(atRoot)}
+      >
+        <LayoutGrid className="size-4 shrink-0" aria-hidden="true" />
+        {t.all}
+      </LocalizedLink>
 
-        <ul className="flex flex-col gap-2">
-          {/* The way back to the docs root. Without it a reader who lands on a
-              doc page from search has no route to the index short of the
-              header's Docs link, which the mobile sidebar overlay covers. */}
-          <li className="mb-1 border-b pb-2">
-            <LocalizedLink
-              href={ROUTES.docs}
-              prefetch={false}
-              onClick={onLinkClick}
-              aria-current={atRoot ? 'page' : undefined}
-              className={cn(
-                LINK_CLASS,
-                'flex items-center gap-2',
-                atRoot ? 'font-semibold text-primary' : 'text-muted-foreground'
-              )}
-            >
-              <LayoutGrid className="size-3.5 shrink-0" aria-hidden="true" />
-              {t.all}
-            </LocalizedLink>
-          </li>
-
-          {docs.map((d) => {
-            const active = pathname === `/docs/${d.slug}`;
-            return (
-              <li key={d.slug}>
-                <LocalizedLink
-                  href={docPath(d.slug)}
-                  prefetch={false}
-                  onClick={onLinkClick}
-                  aria-current={active ? 'page' : undefined}
-                  className={cn(
-                    LINK_CLASS,
-                    'capitalize',
-                    active ? 'font-semibold text-primary' : 'text-muted-foreground'
-                  )}
-                >
-                  {d.title}
-                </LocalizedLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </aside>
+      {groups.map((group) => (
+        <div key={group.key} className="flex flex-col gap-1">
+          <p id={`docs-group-${group.key}`} className="px-3 pb-1 text-sm font-semibold">
+            {t.groups[group.key]}
+          </p>
+          <ul aria-labelledby={`docs-group-${group.key}`} className="flex flex-col gap-0.5">
+            {group.docs.map((doc) => {
+              const active = pathname === docPath(doc.slug);
+              return (
+                <li key={doc.slug}>
+                  <LocalizedLink
+                    href={docPath(doc.slug)}
+                    prefetch={false}
+                    onClick={onLinkClick}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(linkClass(active), 'capitalize')}
+                  >
+                    {doc.title}
+                  </LocalizedLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
   );
 };
 

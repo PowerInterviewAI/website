@@ -1,12 +1,26 @@
+import {
+  AudioLines,
+  ChevronRight,
+  CirclePlay,
+  Compass,
+  Cpu,
+  Download,
+  FileText,
+  ListChecks,
+  type LucideIcon,
+  MessagesSquare,
+  Wrench,
+} from 'lucide-react';
 import type { Metadata } from 'next';
 
-import { DocsBreadcrumb } from '@/components/docs/DocsBreadcrumb';
+import { DocsHelp } from '@/components/docs/DocsHelp';
 import { DocsLayout } from '@/components/docs/DocsLayout';
+import { DocsSearchButton } from '@/components/docs/DocsSearch';
 import { docPath } from '@/config/routes';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { getMessages } from '@/i18n/messages';
 import { type LocaleParams, getLocale } from '@/i18n/server';
-import { getAllDocs, getDocNavItems } from '@/lib/docs';
+import { getAllDocs, getDocNavGroups, getPopularProblems, groupDocs } from '@/lib/docs';
 import { buildMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = buildMetadata({
@@ -17,44 +31,85 @@ export const metadata: Metadata = buildMetadata({
   translated: false,
 });
 
+const ICONS: Record<string, LucideIcon> = {
+  introduction: Compass,
+  'video-tutorials': CirclePlay,
+  installation: Download,
+  'mock-interview': MessagesSquare,
+  'live-interview': AudioLines,
+  'best-practices': ListChecks,
+  'how-it-works': Cpu,
+  troubleshooting: Wrench,
+};
+
 export default async function DocsIndexPage(props: LocaleParams) {
   const locale = await getLocale(props);
   const t = getMessages(locale).docs;
-  const list = getAllDocs();
-  const navItems = getDocNavItems();
 
   return (
-    <DocsLayout docs={navItems}>
-      <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4">
-        <DocsBreadcrumb />
+    <DocsLayout groups={getDocNavGroups()}>
+      <h1 className="mb-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">
+        {t.index.title}
+      </h1>
+      <p className="mb-6 max-w-2xl text-pretty leading-relaxed text-muted-foreground md:text-lg">
+        {t.index.description}
+      </p>
+      <DocsSearchButton size="lg" className="max-w-2xl" />
 
-        <h1 className="mb-3 font-display text-3xl font-semibold tracking-tight">{t.index.title}</h1>
-        <p className="mb-8 text-muted-foreground">{t.index.description}</p>
+      {groupDocs(getAllDocs()).map((group) => (
+        <section key={group.key} aria-labelledby={`guides-${group.key}`} className="mt-10">
+          <h2 id={`guides-${group.key}`} className="mb-4 text-lg font-semibold">
+            {t.sidebar.groups[group.key]}
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {group.docs.map((doc) => {
+              const Icon = ICONS[doc.slug] ?? FileText;
+              return (
+                <li key={doc.slug}>
+                  <LocalizedLink
+                    href={docPath(doc.slug)}
+                    prefetch={false}
+                    className="surface-card flex h-full gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+                    <span lang={locale === 'en' ? undefined : 'en'}>
+                      <span className="block font-semibold">{doc.title}</span>
+                      <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
+                        {doc.excerpt}
+                      </span>
+                    </span>
+                  </LocalizedLink>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {list.map((doc) => (
-            <li key={doc.slug}>
+      <section aria-labelledby="popular-problems" className="mt-12">
+        <h2 id="popular-problems" className="mb-2 text-lg font-semibold">
+          {t.index.popular}
+        </h2>
+        <ul className="grid sm:grid-cols-2 sm:gap-x-8" lang={locale === 'en' ? undefined : 'en'}>
+          {getPopularProblems().map((problem) => (
+            <li key={problem.id} className="border-b border-border">
               <LocalizedLink
-                href={docPath(doc.slug)}
+                href={`${docPath(problem.slug)}#${problem.id}`}
                 prefetch={false}
-                className="surface-card flex h-full flex-col rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex min-h-12 items-center justify-between gap-3 rounded py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <h2 className="text-lg font-semibold capitalize text-foreground">{doc.title}</h2>
-                {doc.excerpt ? (
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {doc.excerpt}
-                  </p>
-                ) : (
-                  <p className="mt-2 text-sm italic text-muted-foreground">{t.index.noPreview}</p>
-                )}
-                <span className="mt-auto pt-4 text-sm font-medium text-primary">
-                  {t.index.readMore}
-                </span>
+                {problem.title}
+                <ChevronRight
+                  className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </LocalizedLink>
             </li>
           ))}
         </ul>
-      </main>
+      </section>
+
+      <DocsHelp copy={t.help} />
     </DocsLayout>
   );
 }

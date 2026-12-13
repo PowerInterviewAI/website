@@ -15,6 +15,26 @@ export const docs = {
     menu: 'Docs menu',
     menuDialog: 'Documentation menu',
     close: 'Close documentation menu',
+    groups: { start: 'Get started', use: 'Use the app', reference: 'Reference and help' },
+  },
+  search: {
+    open: 'Search docs',
+    placeholder: 'Search guides, hotkeys or an error',
+    close: 'Close search',
+    all: 'All guides',
+    results: 'Search results',
+    empty: 'No results for "{query}"',
+    emptyHint: 'Try a shorter word in English, or ask us directly.',
+    failed: 'Search could not load. Check your connection and try again.',
+  },
+  toc: 'On this page',
+  code: { copy: 'Copy code', copied: 'Copied' },
+  help: {
+    updated: 'Last updated {date}',
+    title: 'Still stuck?',
+    body: 'Tell us what happened and which version you run. We will help you fix it.',
+    email: 'Email support',
+    discord: 'Ask on Discord',
   },
   pager: {
     label: 'Documentation pagination',
@@ -24,9 +44,9 @@ export const docs = {
   },
   index: {
     title: 'Documentation',
-    description: 'A quick overview of guides and reference material - click any card to read more.',
-    noPreview: 'No preview available.',
-    readMore: 'Read more →',
+    description:
+      'Install the app, run a mock interview, use live help, and fix anything that gets in the way.',
+    popular: 'Common problems',
   },
   notFound: {
     heading: "This page isn't in the docs",

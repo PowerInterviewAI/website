@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 import { DocsLayout } from '@/components/docs/DocsLayout';
 import { DocsNotFoundBody } from '@/components/docs/DocsNotFoundBody';
-import { getAllDocs, getDocNavItems } from '@/lib/docs';
+import { getAllDocs, getDocNavGroups } from '@/lib/docs';
 
 /**
  * 404 for an unknown /docs/<slug>.
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
 };
 
 export default function DocNotFound() {
-  const navItems = getDocNavItems();
+  const groups = getDocNavGroups();
   const suggestions = getAllDocs()
     .slice(0, 4)
     .map(({ slug, title }) => ({ slug, title }));
 
   return (
-    <DocsLayout docs={navItems}>
+    <DocsLayout groups={groups}>
       <DocsNotFoundBody suggestions={suggestions} />
     </DocsLayout>
   );

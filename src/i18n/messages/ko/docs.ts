@@ -13,6 +13,26 @@ export const docs: Docs = {
     menu: '문서 메뉴',
     menuDialog: '문서 메뉴',
     close: '문서 메뉴 닫기',
+    groups: { start: '시작하기', use: '앱 사용하기', reference: '참고 자료와 도움말' },
+  },
+  search: {
+    open: '문서 검색',
+    placeholder: '가이드, 단축키, 오류 검색',
+    close: '검색 닫기',
+    all: '모든 가이드',
+    results: '검색 결과',
+    empty: '"{query}"에 대한 결과가 없습니다',
+    emptyHint: '더 짧은 영어 단어로 검색하거나 직접 문의해 주세요.',
+    failed: '검색을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
+  },
+  toc: '이 페이지의 내용',
+  code: { copy: '코드 복사', copied: '복사됨' },
+  help: {
+    updated: '최종 업데이트: {date}',
+    title: '아직 해결되지 않았나요?',
+    body: '어떤 문제가 있었는지와 사용 중인 버전을 알려 주세요. 해결을 도와드리겠습니다.',
+    email: '지원팀에 이메일',
+    discord: 'Discord에서 질문',
   },
   pager: {
     label: '문서 페이지 이동',
@@ -22,9 +42,8 @@ export const docs: Docs = {
   },
   index: {
     title: '문서',
-    description: '가이드와 참고 자료를 한눈에 살펴보세요. 카드를 클릭하면 자세히 읽을 수 있습니다.',
-    noPreview: '미리 보기가 없습니다.',
-    readMore: '더 읽기 →',
+    description: '앱 설치, 모의 면접, 실시간 도움 사용법과 문제 해결 방법을 안내합니다.',
+    popular: '자주 발생하는 문제',
   },
   notFound: {
     heading: '문서에 없는 페이지입니다',

@@ -13,6 +13,30 @@ export const docs: Docs = {
     menu: 'Menu de l’aide',
     menuDialog: 'Menu de la documentation',
     close: 'Fermer le menu de la documentation',
+    groups: {
+      start: 'Premiers pas',
+      use: "Utiliser l'application",
+      reference: 'Référence et aide',
+    },
+  },
+  search: {
+    open: 'Rechercher dans la doc',
+    placeholder: 'Cherchez un guide, un raccourci ou une erreur',
+    close: 'Fermer la recherche',
+    all: 'Tous les guides',
+    results: 'Résultats de la recherche',
+    empty: 'Aucun résultat pour « {query} »',
+    emptyHint: 'Essayez un mot anglais plus court, ou écrivez-nous directement.',
+    failed: 'La recherche n’a pas pu se charger. Vérifiez votre connexion et réessayez.',
+  },
+  toc: 'Sur cette page',
+  code: { copy: 'Copier le code', copied: 'Copié' },
+  help: {
+    updated: 'Dernière mise à jour : {date}',
+    title: 'Toujours bloqué ?',
+    body: 'Dites-nous ce qui s’est passé et quelle version vous utilisez. Nous vous aiderons.',
+    email: "Écrire à l'assistance",
+    discord: 'Demander sur Discord',
   },
   pager: {
     label: 'Pagination de la documentation',
@@ -23,9 +47,8 @@ export const docs: Docs = {
   index: {
     title: 'Documentation',
     description:
-      'Un aperçu rapide des guides et du matériel de référence : cliquez sur une carte pour en savoir plus.',
-    noPreview: 'Aucun aperçu disponible.',
-    readMore: 'Lire la suite →',
+      'Installez l’application, passez un entretien d’entraînement, utilisez l’aide en direct et réglez les problèmes.',
+    popular: 'Problèmes courants',
   },
   notFound: {
     heading: 'Cette page ne fait pas partie de la documentation',

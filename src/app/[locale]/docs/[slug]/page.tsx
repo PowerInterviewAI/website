@@ -5,19 +5,25 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 import { JsonLd } from '@/components/JsonLd';
+import { CodeBlock } from '@/components/docs/CodeBlock';
 import { DocsBreadcrumb } from '@/components/docs/DocsBreadcrumb';
+import { DocsHelp } from '@/components/docs/DocsHelp';
 import { DocsLayout } from '@/components/docs/DocsLayout';
 import { DocsPager } from '@/components/docs/DocsPager';
+import { DocsToc, DocsTocInline } from '@/components/docs/DocsToc';
 import { MarkdownImage } from '@/components/docs/MarkdownImage';
 import { ROUTES, docPath } from '@/config/routes';
+import { format } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
 import { getLocale } from '@/i18n/server';
 import {
+  createHeadingIds,
   getDocContent,
   getDocDescription,
   getDocLastModified,
-  getDocNavItems,
+  getDocNavGroups,
   getDocNeighbours,
+  getDocSections,
   getDocSlugs,
   getDocTitle,
 } from '@/lib/docs';
@@ -55,41 +61,58 @@ export async function generateMetadata({ params }: DocPageProps): Promise<Metada
   });
 }
 
-// Convert heading text to a URL-friendly id
-const slugify = (text: React.ReactNode): string =>
-  String(text)
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
+// The slices of the markdown and HTML trees read here: enough to take a heading's text and to tell
+// an image-only paragraph from a real one.
+interface MarkdownNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  children?: MarkdownNode[];
+  data?: { hProperties?: Record<string, unknown> };
+}
+
+const nodeText = (node: MarkdownNode): string =>
+  node.value ?? (node.children ?? []).map(nodeText).join('');
+
+/**
+ * Gives every heading its id on the parsed document, before rendering: from its whole text (a
+ * heading holding inline code used to get the id "object-object"), and numbered in document order,
+ * the same ids `getDocSections` puts in the table of contents and the search index.
+ */
+const remarkHeadingIds = () => (tree: MarkdownNode) => {
+  const nextId = createHeadingIds();
+  for (const node of tree.children ?? []) {
+    if (node.type !== 'heading') continue;
+    node.data = {
+      ...node.data,
+      hProperties: { ...node.data?.hProperties, id: nextId(nodeText(node)) },
+    };
+  }
+};
 
 const heading =
   (Tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6', linkLabel: string) =>
-  ({ children }: React.HTMLAttributes<HTMLHeadingElement>) => {
-    const id = slugify(children);
-    return (
-      <Tag id={id} className="group relative">
-        {children}
+  ({ id, children }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <Tag id={id} className="group relative">
+      {children}
+      {Tag !== 'h1' && (
         <a
           href={`#${id}`}
-          className="ml-2 text-primary no-underline opacity-0 transition-opacity group-hover:opacity-60"
+          className="ml-2 text-primary no-underline opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-60"
           aria-label={linkLabel}
         >
           #
         </a>
-      </Tag>
-    );
-  };
+      )}
+    </Tag>
+  );
+
+// Inline code that names keys (`Ctrl+Shift+Q`, `⌃⌥M`) is set as a key to press, not as code.
+const KEY_COMBO = /^(?:(?:Ctrl|Control|Alt|Shift|Cmd|Win)\b|[⌃⌥⌘⇧])/;
 
 // Downloadable sample assets linked from the docs (the exported DOCX report).
 // A bare link to a binary gives no hint that clicking it starts a download.
 const DOWNLOAD_EXTENSIONS = ['.docx', '.pdf', '.zip', '.md'];
-
-// The slice of the hast node react-markdown hands each component that we
-// actually read - enough to tell an image-only paragraph from a real one.
-interface MarkdownNode {
-  children?: { type: string; tagName?: string; value?: string }[];
-}
 
 const buildMarkdownComponents = (linkLabel: string) => ({
   h1: heading('h1', linkLabel),
@@ -98,9 +121,22 @@ const buildMarkdownComponents = (linkLabel: string) => ({
   h4: heading('h4', linkLabel),
   h5: heading('h5', linkLabel),
   h6: heading('h6', linkLabel),
+  // The headings already separate the sections; a rule above each one says it twice.
+  hr: () => null,
+  pre: ({ children }: React.HTMLAttributes<HTMLPreElement>) => <CodeBlock>{children}</CodeBlock>,
+  code: ({ className, children }: React.HTMLAttributes<HTMLElement>) =>
+    !className && KEY_COMBO.test(String(children)) ? (
+      <kbd>{children}</kbd>
+    ) : (
+      <code className={className}>{children}</code>
+    ),
   table: ({ children }: React.HTMLAttributes<HTMLTableElement>) => (
     <div className="my-4 w-full overflow-x-auto">
-      <table className="w-full border-collapse text-sm">{children}</table>
+      {/* Focusable, so a wide one can be scrolled with the arrow keys: `.markdown-body` makes the
+          table its own scroll container. */}
+      <table tabIndex={0} className="w-full border-collapse text-sm">
+        {children}
+      </table>
     </div>
   ),
   thead: ({ children }: React.HTMLAttributes<HTMLTableSectionElement>) => (
@@ -178,7 +214,7 @@ export default async function DocPage({ params }: DocPageProps) {
   const locale = await getLocale({ params: Promise.resolve({ locale: localeParam }) });
   const t = getMessages(locale).docs;
   const content = getDocContent(slug);
-  const navItems = getDocNavItems();
+  const groups = getDocNavGroups();
 
   if (!content) {
     notFound();
@@ -190,10 +226,14 @@ export default async function DocPage({ params }: DocPageProps) {
 
   const { previous, next } = getDocNeighbours(slug);
   const title = getDocTitle(slug, content);
+  const updated = getDocLastModified(slug);
+  const toc = getDocSections(rendered).flatMap(({ id, title: name, depth }) =>
+    depth === 1 ? [] : [{ id, title: name, depth }]
+  );
   const crumbs = t.breadcrumb;
 
   return (
-    <DocsLayout docs={navItems}>
+    <DocsLayout groups={groups} toc={toc.length > 1 ? <DocsToc items={toc} /> : undefined}>
       {/* Mirrors the visible DocsBreadcrumb trail. */}
       <JsonLd
         data={buildBreadcrumbJsonLd(
@@ -210,25 +250,37 @@ export default async function DocPage({ params }: DocPageProps) {
           title,
           description: getDocDescription(slug),
           path: docPath(slug),
-          dateModified: getDocLastModified(slug),
+          dateModified: updated,
         })}
       />
-      <main className="mx-auto max-w-4xl px-2 py-4 sm:px-4">
+      <div className="mx-auto max-w-3xl">
         <DocsBreadcrumb current={title} />
+        {toc.length > 1 && <DocsTocInline items={toc} className="xl:hidden" />}
 
         {/* The docs are English under every locale; say so, so a /ru page's
             English body isn't read (or spoken) as Russian. */}
         <article className="markdown-body" lang={locale === 'en' ? undefined : 'en'}>
           <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
+            remarkPlugins={[remarkGfm, remarkHeadingIds]}
             components={buildMarkdownComponents(t.linkToSection)}
           >
             {rendered}
           </ReactMarkdown>
         </article>
 
+        {updated && (
+          <p className="mt-10 text-sm text-muted-foreground">
+            {format(t.help.updated, {
+              date: new Intl.DateTimeFormat(locale, {
+                dateStyle: 'medium',
+                timeZone: 'UTC',
+              }).format(updated),
+            })}
+          </p>
+        )}
+        <DocsHelp copy={t.help} />
         <DocsPager previous={previous} next={next} />
-      </main>
+      </div>
     </DocsLayout>
   );
 }
