@@ -2,7 +2,7 @@
 
 Power Interview AI is a privacy-first AI interview coach that works in two stages: you rehearse against a spoken mock interview it runs itself, then it sits the real interview with you. It is a desktop application on your machine, combining an AI interviewer with a scored report, real-time transcription, intelligent AI suggestions, and smart meeting export for Google Meet, Zoom, Microsoft Teams, and more - all designed to keep your data under your control.
 
-![Power Interview AI during a sample live session](/media/docs/app/overview.jpg)
+![Power Interview AI during a sample live session](/media/demos/live-call.webp)
 
 ---
 

@@ -65,6 +65,9 @@ Re-record when the app's interface changes.
 | `demos/tour.mp4`                                        | `tour/make.mjs`, from chapters 03, 05 and 07 |
 | `demos/tour.webp`, `docs/export/example.png`            | `covers.mjs`                                 |
 
+`demos/live-call.webp` is the same picture as `docs/images/live-interview.jpg` in the app's repository: the
+app at 75% over a video call in a real browser window.
+
 **Voices** are Deepgram Flux, chosen per role and language in `studio/clips.mjs`. Every line is
 transcribed back by Deepgram, which gives the word times for the subtitles and reports a line that
 was not said as written. **Music** was generated locally with ACE-Step 1.5.

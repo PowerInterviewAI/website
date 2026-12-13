@@ -65,10 +65,10 @@ export const LiveSection: React.FC<{ locale: Locale }> = ({ locale }) => {
         <Reveal className="min-w-0 lg:order-first">
           <figure className="surface-card tilt-media tilt-media-right overflow-hidden rounded-2xl">
             <Image
-              src="/media/docs/app/overview.jpg"
+              src="/media/demos/live-call.webp"
               alt={copy.imageAlt}
-              width={1560}
-              height={1020}
+              width={1600}
+              height={900}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="h-auto w-full"
             />
