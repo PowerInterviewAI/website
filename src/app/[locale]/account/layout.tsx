@@ -23,7 +23,7 @@ export default async function UserLayout({
       <PageChrome showFooterCta={false} showStickyBar={false}>
         <Container className="py-8 md:py-12">
           <div className="grid gap-6 lg:grid-cols-[13rem_1fr] lg:gap-10">
-            <aside className="lg:sticky lg:top-24 lg:self-start">
+            <aside className="min-w-0 lg:sticky lg:top-24 lg:self-start">
               <UserNav />
             </aside>
             <div className="min-w-0">{children}</div>
