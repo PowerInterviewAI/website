@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Privacy Policy
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 10, 2026</p>
+            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 13, 2026</p>
           </div>
 
           <div className="mt-10 flex flex-col">
@@ -129,11 +129,11 @@ export default function PrivacyPolicyPage() {
                 <li>Opt-out of marketing communications</li>
               </ul>
               <p className="mb-4 text-muted-foreground">
-                You can correct your name and interview profile at any time in the app or on your
-                account page. There is no self-service account deletion: to have your account and
-                data deleted, or to request a copy of your data, email {SUPPORT_EMAIL} from the
-                address on the account. We respond within 30 days. Payment records may be kept where
-                the law requires it.
+                You can correct your name in the app or on your account page, and your interview
+                profile in the app, at any time. There is no self-service account deletion: to have
+                your account and data deleted, or to request a copy of your data, email{' '}
+                {SUPPORT_EMAIL} from the address on the account. We respond within 30 days. Payment
+                records may be kept where the law requires it.
               </p>
             </section>
 

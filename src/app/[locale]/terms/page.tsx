@@ -26,7 +26,7 @@ export default function TermsOfServicePage() {
             <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
               Terms of Service
             </h1>
-            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 10, 2026</p>
+            <p className="mt-2 text-sm text-muted-foreground">Last Updated: December 13, 2026</p>
           </div>
 
           <div className="mt-10 flex flex-col">
@@ -249,9 +249,10 @@ export default function TermsOfServicePage() {
             <section className="mb-8">
               <h2 className="mb-4 text-xl font-semibold">15. Governing Law</h2>
               <p className="mb-4 text-muted-foreground">
-                These Terms shall be governed by and construed in accordance with applicable laws,
-                without regard to conflict of law provisions. You agree to submit to the exclusive
-                jurisdiction of the courts in our location.
+                These Terms shall be governed by and construed in accordance with the laws of
+                England and Wales, without regard to conflict of law provisions. Subject to Section
+                16 (Dispute Resolution), you agree to submit to the exclusive jurisdiction of the
+                courts of England and Wales.
               </p>
             </section>
 
