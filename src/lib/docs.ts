@@ -78,15 +78,22 @@ export function getDocTitle(slug: string, raw: string): string {
 // off them first - best-practices.md opens with a blockquote and was printing a
 // literal `> **Be Careful:** > >` onto its card.
 function stripMarkdown(text: string): string {
-  return text
-    .replace(/^\s*>\s?/gm, '') // blockquote markers
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links keep their text
-    .replace(/(\*\*|__)(.*?)\1/g, '$2') // bold
-    .replace(/(\*|_)(.*?)\1/g, '$2') // italic
-    .replace(/`([^`]*)`/g, '$1') // inline code
-    .replace(/\s+/g, ' ')
-    .trim();
+  // Inline code is set aside first: what is in it is literal, not markup.
+  const code: string[] = [];
+  return (
+    text
+      .replace(/`([^`]*)`/g, (_, literal: string) => `\uE000${code.push(literal) - 1}\uE000`)
+      .replace(/^\s*>\s?/gm, '') // blockquote markers
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links keep their text
+      .replace(/\*\*(.*?)\*\*/g, '$1') // bold
+      .replace(/\*(.*?)\*/g, '$1') // italic
+      // Underscores only around whole words, as in markdown: `t.me/power_interview_ai` keeps its own.
+      .replace(/(?<![\p{L}\p{N}_])(__?)(?=\S)(.*?\S)\1(?![\p{L}\p{N}_])/gu, '$2')
+      .replace(/\uE000(\d+)\uE000/g, (_, index: string) => code[Number(index)])
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 function getDocExcerpt(raw: string, title: string, titleMatched: boolean): string {
@@ -197,7 +204,14 @@ export interface DocSection {
  */
 export function getDocSections(raw: string): DocSection[] {
   const nextId = createHeadingIds();
-  const sections: (Omit<DocSection, 'text'> & { lines: string[] })[] = [];
+  // Fenced code keeps its characters; only the prose around it is markdown to strip.
+  const sections: (Omit<DocSection, 'text'> & { runs: { code: boolean; text: string }[] })[] = [];
+  const add = (code: boolean, line: string) => {
+    const runs = sections.at(-1)?.runs;
+    const last = runs?.at(-1);
+    if (last?.code === code) last.text += `\n${line}`;
+    else runs?.push({ code, text: line });
+  };
   let inFence = false;
 
   for (const line of raw.split(/\r?\n/)) {
@@ -211,20 +225,27 @@ export function getDocSections(raw: string): DocSection[] {
       const id = nextId(title);
       const depth = match[1].length;
       if (depth === 1 || depth === 2 || depth === 3) {
-        sections.push({ depth, id, title, lines: [] });
+        sections.push({ depth, id, title, runs: [] });
         continue;
       }
-      sections.at(-1)?.lines.push(title);
+      add(false, title);
+      continue;
+    }
+    if (inFence) {
+      add(true, line);
       continue;
     }
     // Table rules and horizontal rules are layout, not words anyone searches for.
     if (/^\s*\|?[\s:|-]+\|?\s*$/.test(line)) continue;
-    sections.at(-1)?.lines.push(line.replace(/\|/g, ' '));
+    add(false, line.replace(/\|/g, ' '));
   }
 
-  return sections.map(({ lines, ...section }) => ({
+  return sections.map(({ runs, ...section }) => ({
     ...section,
-    text: stripMarkdown(lines.join('\n')),
+    text: runs
+      .map(({ code, text }) => (code ? text.replace(/\s+/g, ' ').trim() : stripMarkdown(text)))
+      .filter(Boolean)
+      .join(' '),
   }));
 }
 

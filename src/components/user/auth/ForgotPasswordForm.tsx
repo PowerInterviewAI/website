@@ -11,7 +11,7 @@ import { ApiError, api } from '@/lib/api/client';
 import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 import { isMalformedEmail } from '@/lib/email';
 
-import { UserFacingError, errorMessage } from '../errors';
+import { UserFacingError, errorMessage, isWrongPassword } from '../errors';
 import { Field, FormAlert, PasswordField, PasswordRule, SubmitButton } from '../form';
 import { AuthCard } from './AuthCard';
 import { CodeStep } from './CodeStep';
@@ -190,8 +190,14 @@ const PasswordStep: React.FC<{
           try {
             await api.login(email, password);
             return onDone();
-          } catch {
-            // It did not: the code really has run out.
+          } catch (signInErr) {
+            // Only a refused password says the reset never happened. Any other failure leaves it
+            // open, so say that one and let the reader try again.
+            if (!isWrongPassword(signInErr)) {
+              setError(errorMessage(t, signInErr));
+              setPending(false);
+              return;
+            }
           }
         }
         return onCodeExpired();

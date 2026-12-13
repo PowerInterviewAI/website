@@ -13,7 +13,7 @@ import { ApiError, api } from '@/lib/api/client';
 import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
 import { isMalformedEmail } from '@/lib/email';
 
-import { UserFacingError, errorMessage } from '../errors';
+import { UserFacingError, errorMessage, isWrongPassword } from '../errors';
 import { Field, FormAlert, PasswordField, PasswordRule, SubmitButton } from '../form';
 import { formatNodes } from '../formatNodes';
 import { AuthCard } from './AuthCard';
@@ -213,8 +213,14 @@ const DetailsStep: React.FC<{
         try {
           await api.login(email, password);
           return onDone();
-        } catch {
-          // Someone else's, or an older account: the message below says it exists.
+        } catch (signInErr) {
+          // A refused password means someone else's, or an older account: the message below says it
+          // exists. Any other failure settles nothing, so say that one and let the reader try again.
+          if (!isWrongPassword(signInErr)) {
+            setError(errorMessage(t, signInErr));
+            setPending(false);
+            return;
+          }
         }
       }
       setError(errorMessage(t, err));

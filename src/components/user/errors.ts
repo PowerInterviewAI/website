@@ -55,5 +55,9 @@ function validationMessage(t: Messages['user'], err: ApiError): string {
   return message;
 }
 
+/** The sign-in was answered, and the answer was that the password (or the account) is wrong. */
+export const isWrongPassword = (err: unknown): boolean =>
+  err instanceof ApiError && err.code === 'INVALID_CREDENTIALS';
+
 /** An error whose message is already translated copy, thrown by a step for its form to show. */
 export class UserFacingError extends Error {}
