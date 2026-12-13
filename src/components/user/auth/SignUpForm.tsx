@@ -204,18 +204,19 @@ const DetailsStep: React.FC<{
     try {
       await api.signup(name.trim(), email, password, code);
     } catch (err) {
-      if (err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE')
-        return onCodeExpired();
+      const reason = err instanceof ApiError ? err.code : null;
+      const codeExpired = reason === 'INVALID_VERIFICATION_CODE';
       if (err instanceof ApiError && err.isAmbiguous) maybeCreated.current = true;
-      // "Already registered" after a lost answer is most likely this very sign-up. The password
-      // settles it: if it signs in, the account is theirs and there is nothing to report.
-      if (maybeCreated.current && err instanceof ApiError && err.code === 'CONFLICT') {
+      // "Already registered" after a lost answer is most likely this very sign-up, and so is an
+      // expired code, which the backend checks first. The password settles it: if it signs in, the
+      // account is theirs and there is nothing to report.
+      if (maybeCreated.current && (codeExpired || reason === 'CONFLICT')) {
         try {
           await api.login(email, password);
           return onDone();
         } catch (signInErr) {
-          // A refused password means someone else's, or an older account: the message below says it
-          // exists. Any other failure settles nothing, so say that one and let the reader try again.
+          // A refused password means it is not this sign-up's account: what the backend said stands.
+          // Any other failure settles nothing, so say that one and let the reader try again.
           if (!isWrongPassword(signInErr)) {
             setError(errorMessage(t, signInErr));
             setPending(false);
@@ -223,6 +224,7 @@ const DetailsStep: React.FC<{
           }
         }
       }
+      if (codeExpired) return onCodeExpired();
       setError(errorMessage(t, err));
       setPending(false);
       return;

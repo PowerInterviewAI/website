@@ -3,11 +3,16 @@ import type { DocSearchEntry } from '@/app/docs-search.json/route';
 const MAX_RESULTS = 12;
 const SNIPPET_LENGTH = 150;
 
-/** The query as lowercase words. `+` separates too, so "ctrl+shift+q" and "ctrl shift q" agree. */
+/**
+ * The query as lowercase words. `+` separates too, so "ctrl+shift+q" and "ctrl shift q" agree, and
+ * the curly quotes phones type become the straight ones the docs are written with.
+ */
 export const searchTerms = (query: string): string[] => [
   ...new Set(
     query
       .toLowerCase()
+      .replace(/[\u2018\u2019\u02bc]/g, "'")
+      .replace(/[\u201c\u201d]/g, '"')
       .split(/[\s+]+/)
       .filter(Boolean)
   ),

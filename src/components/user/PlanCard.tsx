@@ -14,7 +14,7 @@ import { format, pluralize } from '@/i18n/format';
 import type { Credits } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
-import { TRIAL_CREDITS, daysLeft, formatDate, freeTimeLabel, planName, planState } from './format';
+import { daysLeft, formatDate, freeTimeLabel, planName, planState, trialGrant } from './format';
 import { Panel } from './states';
 
 /** Days left at or below which the end date reads as a warning. */
@@ -117,7 +117,7 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean; quietCta?
 
 /** The free time left as a bar, so "how much is that" needs no arithmetic. */
 const TrialMeter: React.FC<{ credits: number; label: string }> = ({ credits, label }) => {
-  const percent = Math.min(100, Math.max(0, (credits / TRIAL_CREDITS) * 100));
+  const percent = Math.min(100, Math.max(0, (credits / trialGrant(credits)) * 100));
   return (
     <div
       role="meter"
