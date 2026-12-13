@@ -289,7 +289,8 @@ window.run = async function run(job) {
       }
       g.restore();
     };
-    const k = s ? smooth((t - s.t) / (s.fade ?? 0.6)) : 1;
+    // A silent loop starts on its scene: a fade from the backdrop would flash at every repeat.
+    const k = s && (prev || !job.silent) ? smooth((t - s.t) / (s.fade ?? 0.6)) : 1;
     if (k < 1) await draw(prev, 1);
     await draw(s, k);
   }
