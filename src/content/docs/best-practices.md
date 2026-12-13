@@ -1,11 +1,9 @@
 # Best Practices
 
-> **Be Careful:**
->
-> Always start the Power Interview AI assistant **before** joining the call so transcription and suggestions are ready from the first question.
->
-> Getting the most from Power Interview AI requires more than just turning it on. The following practices will help you achieve accurate transcription, relevant AI suggestions, and a seamless interview experience.
->
+Get accurate transcription, relevant suggestions and a calmer interview: how to write your profile, set up audio, place the window and practice the hotkeys.
+
+> **Start the assistant before you join the call**, so transcription and suggestions are ready from the first question.
+
 > Shortcuts below are written in their Windows form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
 
 ---
@@ -25,7 +23,7 @@ The quality of AI reply suggestions depends directly on the detail in your profi
 
 **Avoid:**
 
-- Pasting a raw PDF-extracted text with garbled formatting
+- Pasting text extracted from a PDF with garbled formatting
 - Leaving the profile field empty or with placeholder text
 
 ### Tailor the Context to Each Interview
@@ -34,7 +32,7 @@ The **Context** field (job description / role requirements) directly shapes the 
 
 1. Open **Account** from the navigation rail.
 2. Replace the previous job description with the one from the current role.
-3. Highlight the key skills the role requires - the AI will weight those more heavily.
+3. Keep the key skills and requirements in; cut the boilerplate about the company and its benefits.
 
 ![Account page - name, CV, and job context fields](/media/docs/app/account.png)
 
@@ -98,7 +96,7 @@ By default, the app window is excluded from screen capture to protect the person
 
 ### Set Up Your Window Position Before the Interview
 
-Decide where the Power Interview AI window will sit on your screen before the interview begins. Use `Ctrl+Shift+1` to `Ctrl+Shift+9` to snap it to your preferred screen zone. The bottom-right or top-right corners are often least intrusive.
+Decide where the Power Interview AI window will sit on your screen before the interview begins. Use `Ctrl+Shift+1` to `Ctrl+Shift+9` to snap it to your preferred screen zone. The top-right and bottom-right corners are usually the least intrusive.
 
 Position it so it is:
 
@@ -111,17 +109,17 @@ Turn on stealth mode (`Ctrl+Shift+M`) during a live session whenever you need to
 
 ### Use a Dual-Monitor Setup
 
-If you have two monitors, run your video call on one screen and Power Interview AI on the other for maximum comfort - the assistant is always on a separate display.
+If you have two monitors, keep your video call on the one with the camera and Power Interview AI on the other, so it never covers the interviewer.
 
-### Practice Hotkeys Beforehand
+### Practice the Hotkeys Beforehand
 
-The hotkey shortcuts are the core interface during an interview. Practice them before your interview so they feel natural:
+During an interview you control the app mostly from the keyboard. Practice until you can:
 
 - Scroll through suggestions without looking at the keyboard
 - Capture and submit a screenshot from memory
 - Toggle stealth mode and opacity without hesitation
 
-Any fumbling with shortcuts during an interview will be distracting and costly.
+Looking for a shortcut mid-question costs you the attention the interviewer should have.
 
 ---
 

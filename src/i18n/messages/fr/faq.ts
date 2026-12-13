@@ -30,7 +30,7 @@ export const faq: Faq = {
       question: 'Comment fonctionne la protection de la vie privée ?',
       category: 'privacy',
       answer:
-        'La configuration de votre entretien (nom complet, profil/CV et contexte) est enregistrée sur votre compte pour vous suivre d’un appareil à l’autre. Les transcriptions et captures sont envoyées à nos services d’IA quand vous demandez une suggestion, et les transcriptions ne sont jamais conservées sur nos serveurs : elles n’existent que le temps de votre séance. Votre jeton de session et les réglages de l’appareil restent sur votre machine. Nous ne vendons ni ne partageons jamais vos informations personnelles.',
+        'La configuration de votre entretien (nom complet, profil/CV et contexte) est enregistrée sur votre compte pour vous suivre d’un appareil à l’autre. Pendant une séance, le son est transmis à nos services pour être transcrit, et la transcription et votre profil servent à rédiger chaque suggestion. Les captures sont envoyées au moment où vous les prenez et supprimées dans les six heures. Le son et les transcriptions ne sont jamais conservés sur nos serveurs. Votre jeton de session et les réglages de l’appareil restent sur votre machine. Nous ne vendons jamais vos informations personnelles.',
     },
     {
       question: 'Quel modèle d’IA génère les suggestions ?',
@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: 'Faut-il un matériel particulier pour utiliser Power Interview AI ?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI fonctionne sur la plupart des ordinateurs Windows et Mac récents sans matériel particulier. Une connexion stable améliore la qualité du streaming.',
+        'Non. Power Interview AI fonctionne sur la plupart des ordinateurs Windows et Mac récents. Il vous faut un micro en état de marche et une connexion internet stable, ainsi qu’un casque pour que le micro ne capte pas le recruteur.',
     },
     {
       question: 'Quelle est la précision de la transcription IA ?',
       category: 'product',
       answer:
-        'Notre transcription en temps réel utilise une reconnaissance automatique de la parole (ASR) avancée, sur deux canaux et avec détection de l’interlocuteur. La précision dépend de la qualité audio, mais elle est excellente dans les situations d’entretien habituelles avec un son clair.',
+        'Cela dépend surtout de la qualité audio : un micro clair, un casque et une connexion stable donnent les meilleurs résultats. Votre micro et le son de l’appel sont transcrits sur deux canaux séparés, chaque ligne est donc attribuée au bon interlocuteur.',
     },
     {
       question: 'Puis-je l’utiliser pour des entretiens de code ?',
@@ -90,13 +90,13 @@ export const faq: Faq = {
       question: 'Quels moyens de paiement acceptez-vous ?',
       category: 'billing',
       answer:
-        'Nous acceptons uniquement les cryptomonnaies. Aucune carte bancaire, aucun PayPal ni aucun virement classique n’est nécessaire. Cela garantit une confidentialité et une sécurité maximales pour vos transactions. Achetez simplement des cryptomonnaies et utilisez-les pour payer un pass mensuel, trimestriel ou annuel dans votre compte sur notre site, que l’application ouvre pour vous.',
+        'Uniquement les cryptomonnaies. Il n’y a pas de paiement par carte, PayPal ou banque, nous ne demandons donc jamais de coordonnées bancaires. Vous payez une seule fois un pass mensuel, trimestriel ou annuel dans votre compte sur notre site, que l’application ouvre pour vous.',
     },
     {
       question: 'Existe-t-il un essai gratuit ?',
       category: 'billing',
       answer:
-        'Oui ! Les nouveaux utilisateurs disposent de 15 minutes offertes avec notre modèle Lite, sans limite d’usage en pratique et sans interruption. Elles incluent toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle Max avec un temps d’entretien illimité.',
+        'Oui ! Les nouveaux utilisateurs disposent de 15 minutes offertes avec notre modèle Lite, sans limite d’usage en pratique. Elles incluent toutes les fonctionnalités : suggestions en direct, suggestions à la demande et entretiens d’entraînement. Un abonnement vous fait passer au modèle Max avec un temps d’entretien illimité.',
     },
     {
       question: 'Puis-je utiliser mon compte sur plusieurs ordinateurs ?',

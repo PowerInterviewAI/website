@@ -64,7 +64,7 @@ export const story = {
     points: [
       {
         title: 'Both voices, transcribed',
-        body: 'Your microphone and the call audio, labelled by speaker as the conversation happens.',
+        body: 'Your microphone and the call audio, labeled by speaker as the conversation happens.',
       },
       {
         title: 'Suggestions from your experience',
@@ -76,7 +76,7 @@ export const story = {
       },
       {
         title: 'Export the session',
-        body: 'Save a summary, the transcript and every suggestion as Word or Markdown.',
+        body: 'Save a summary, the transcript and your live suggestions as Word or Markdown.',
       },
     ],
     imageAlt:
@@ -163,10 +163,10 @@ export const story = {
       },
       {
         title: 'The full transcript',
-        body: 'Every line of the conversation, labelled by speaker and time.',
+        body: 'Every line of the conversation, labeled by speaker and time.',
       },
       {
-        title: 'Every suggestion kept',
+        title: 'Your live suggestions',
         body: 'The talking points you saw, beside the question each one answered.',
       },
       {

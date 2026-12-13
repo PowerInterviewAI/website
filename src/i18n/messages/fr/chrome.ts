@@ -35,7 +35,7 @@ export const chrome: Chrome = {
     ctaBody: 'Commencez avec 15 minutes offertes sur Windows ou macOS. Sans carte bancaire.',
     ctaButton: 'Télécharger Power Interview AI',
     tagline:
-      'Entraînez-vous aux entretiens à voix haute dans votre langue, en toute confidentialité.',
+      'Répétez à voix haute, puis soyez aidé en direct pendant le vrai appel, dans votre langue.',
     product: 'Produit',
     resources: 'Ressources',
     legal: 'Mentions légales',

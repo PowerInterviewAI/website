@@ -1,6 +1,6 @@
 # How It Works
 
-This page explains the high-level architecture of Power Interview AI: what runs on your machine, what runs in the cloud, and how core features are delivered in real time.
+How Power Interview AI works under the hood: what runs on your machine, what runs in the cloud, and how audio becomes transcripts, suggestions and reports.
 
 ---
 

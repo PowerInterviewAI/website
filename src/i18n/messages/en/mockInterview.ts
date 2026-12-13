@@ -1,6 +1,6 @@
 export const mockInterview = {
   eyebrow: 'Mock interview',
-  title: 'Rehearse the interview before you sit it',
+  title: 'Rehearse before the real interview',
   description:
     'A spoken mock interview inside the same desktop app. It asks, you answer out loud, and it hands back a scored report on what you actually said.',
   /** Same order as the icons in MockInterviewSection. */
@@ -11,7 +11,7 @@ export const mockInterview = {
     },
     {
       title: 'The interviewer speaks',
-      body: 'Behavioural, technical, situational and closing questions, asked out loud in your interview language. A thin answer draws up to two follow-ups on the same question, the way a real interviewer presses.',
+      body: 'Behavioral, technical, situational and closing questions, asked out loud in your interview language. A thin answer draws up to two follow-ups on the same question, the way a real interviewer presses.',
     },
     {
       title: 'You answer out loud',

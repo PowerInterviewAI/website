@@ -4,7 +4,7 @@ A mock interview is a full practice session inside the app: an AI interviewer sp
 
 It uses the same profile and job context your live sessions do, so the questions are about the role you are actually interviewing for and the scoring is about the experience you actually have.
 
-This is the half of the app to reach for first: you can run a session tonight, whereas the [live assistant](/docs/live-interview) only earns its keep once a real interview is booked.
+Start here if your interview is still ahead: you can run a session tonight, and the [live assistant](/docs/live-interview) takes over when the real call comes.
 
 ![Video tutorial: a mock interview from setup to the scored report](/media/tutorials/07-mock-interview.mp4)
 
@@ -30,19 +30,19 @@ If your name or profile is missing, the app says so and sends you to **Account**
 
 Choose **Start mock interview** on the home screen. The setup dialog asks for three things:
 
-| Setting        | Options                           | Notes                                                                                  |
-| -------------- | --------------------------------- | -------------------------------------------------------------------------------------- |
-| **Seniority**  | Junior, Mid-level, Senior, Staff+ | Sets how deep the questions go and how much the answers are expected to carry.         |
-| **Difficulty** | Warm-up, Standard, Hard           | Independent of seniority - a hard junior interview is a real thing.                    |
-| **Questions**  | 3, 5, 8 or 12                     | Each length shows roughly how long it runs; the dialog says how far your balance goes. |
+![Mock interview setup dialog](/media/docs/mock/setup.png)
+
+| Setting        | Options                           | Notes                                                                                 |
+| -------------- | --------------------------------- | ------------------------------------------------------------------------------------- |
+| **Seniority**  | Junior, Mid-level, Senior, Staff+ | Sets how deep the questions go and how much the answers are expected to carry.        |
+| **Difficulty** | Warm-up, Standard, Hard           | Independent of seniority - a hard junior interview is a real thing.                   |
+| **Questions**  | 3, 5, 8 or 12                     | Each length shows roughly how long it runs, and how much of it your free time covers. |
 
 The interview language is the same setting the live assistant uses, edited in the same place - change it here and the live assistant follows, and the other way round.
 
 The role is deliberately not asked for. Your account's job context already names it, and a second copy collected here would be one more thing to keep in sync.
 
 ---
-
-![Mock interview setup dialog](/media/docs/mock/setup.png)
 
 ## How a Session Runs
 
@@ -55,7 +55,7 @@ Every question follows the same loop:
 3. **You answer out loud.** The level ring tracks your voice and your words appear as you speak. Press **Done answering** when you have finished, or simply stop talking - a pause of about eight seconds submits the answer for you, and the status line counts down before it does.
 4. **It scores the turn and decides.** Either the next question, or a follow-up on this one.
 
-Questions come in four kinds - **behavioural**, **technical**, **situational** and a **closing** question that ends the interview - and a question whose answer left something open can draw up to **two follow-ups**. That is the part worth practising: a follow-up is the interviewer telling you the first answer was not finished.
+Questions come in four kinds - **behavioral**, **technical**, **situational** and a **closing** question that ends the interview - and a question whose answer left something open can draw up to **two follow-ups**. That is the part worth practicing: a follow-up is the interviewer telling you the first answer was not finished.
 
 ### Controls during a session
 
@@ -100,9 +100,9 @@ From the report, **Practise again** starts another round with the same setup, an
 
 ## What a Session Costs
 
-With a subscription ($25 a month, $60 a quarter, or $180 a year), mock interviews are **unlimited** - run as many and as long as you like.
+With a subscription ($25 a month, $60 a quarter, or $180 a year), mock interviews are **unlimited** - run as many as you like.
 
-On the free trial, a mock interview spends it by the minute like a live one, from the first question to the report:
+On the free trial, a mock interview spends free time by the minute, like a live session, from the first question to the report:
 
 | Length       | Usually runs |
 | ------------ | ------------ |
@@ -135,13 +135,13 @@ A language marked **text only** in the setup dialog has no voice available. The 
 
 ---
 
-## Practising Without a Session
+## Practicing Without a Session
 
 If you would rather rehearse without spending your free time, a general-purpose voice assistant will hold a passable interview. It has no access to your CV, no scoring and no report, but it is free and it makes you talk.
 
-1. **Enter ChatGPT voice mode**
+1. Open a voice assistant, for example ChatGPT in voice mode.
 
-2. **Submit the following prompt**:
+2. Submit the following prompt:
 
 ```
 You are a senior technical interviewer hiring for a Senior FastAPI Backend Developer role.
@@ -157,6 +157,6 @@ Be professional, conversational, and ask insightful follow-up questions.
 Begin the interview by asking your first question.
 ```
 
-3. It begins the interview simulation in voice mode.
+3. Answer out loud when it asks its first question.
 
-Customise the prompt for the role or the skills you want to drill.
+Customize the prompt for the role or the skills you want to drill.

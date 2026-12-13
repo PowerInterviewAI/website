@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     twitterTitle: 'Power Interview AI - AI 모의 면접과 실시간 면접 도우미',
     twitterDescription:
-      '새 사용자는 Lite 모델로 15분 무료 체험 - 모든 기능 포함, 사실상 사용 제한도 끊김도 없습니다. Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치. 실시간 전사, AI 제안, 모의 면접, 스마트 내보내기.',
+      '새 사용자는 Lite 모델로 15분 무료 체험 - 모든 기능 포함, 사실상 사용 제한이 없습니다. Zoom, Google Meet, Teams를 위한 개인정보 보호 우선 AI 면접 코치. 실시간 전사, AI 제안, 모의 면접, 스마트 내보내기.',
     keywords: [
       'AI 면접 어시스턴트',
       '면접 코치',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       '인성 면접 연습',
       'Zoom 회의록',
       'Google Meet 전사',
-      'Microsoft Teams 녹화',
+      'Microsoft Teams 전사',
       '면접 전사',
       '개인정보 보호',
       '암호화폐 결제',
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: '자주 묻는 질문: 모의 면접, 실시간 도움, 요금',
     description:
-      'Power Interview AI 작동 방식: 지원 플랫폼, 언어, 개인정보와 로컬 데이터, 모의 면접, 결제와 구독에 대한 답변입니다.',
+      'Power Interview AI 작동 방식: 지원 플랫폼, 언어, 개인정보와 데이터, 모의 면접, 실시간 도움, 결제와 구독에 대한 답변입니다.',
   },
   team: {
     title: '팀 소개',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       '모의 면접: 질문을 소리 내어 읽고 꼬리 질문도 하는 AI 면접관',
       '모의 면접: 모든 답변을 채점하고 더 나은 답변을 제시, DOCX 또는 Markdown으로 내보내기',
-      '실시간 면접: 화자를 구분하는 2채널 전사',
+      '실시간 면접: 화자를 표시하는 2채널 전사',
       '실시간 면접: 이력서와 채용 공고에 근거한 AI 답변 제안',
       '실시간 면접: 기술 면접을 위한 스크린샷 기반 코딩 지원(선택)',
       '소프트웨어 엔지니어만이 아니라 모든 직무 지원 - 질문과 채점은 붙여 넣은 채용 공고에서 나옵니다',
       'Zoom, Google Meet, Microsoft Teams용 AI 회의록, AI 요약과 할 일 목록 포함',
       '모의 면접과 실시간 통화에서 {languages}개 면접 언어 지원, 그중 {voices}개는 모의 면접관이 음성으로 질문',
-      'Lite 모델로 모든 기능을 15분 무료 체험 - 사실상 사용 제한도 끊김도 없음',
+      'Lite 모델로 모든 기능을 15분 무료 체험 - 사실상 사용 제한 없음',
       '개인정보 보호 우선: 전사 기록은 세션 후 보관되지 않음',
     ],
   },

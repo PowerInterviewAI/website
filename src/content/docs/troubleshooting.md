@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Fixes for common Power Interview AI problems: the app not launching, sign-in errors, missing or delayed transcription, empty suggestions, blank screenshots and hotkeys.
+Fixes for common Power Interview AI problems: launch and sign-in errors, missing or delayed transcription, empty suggestions, blank screenshots and hotkeys.
 
 ---
 

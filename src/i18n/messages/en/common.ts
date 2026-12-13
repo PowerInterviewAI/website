@@ -4,10 +4,6 @@ import type { PluralForms } from '@/i18n/format';
 export const common = {
   step: 'Step {n}',
   languageNoun: { one: 'interview language', other: 'interview languages' } as PluralForms,
-  /** Titles of the hotkeys the marketing copy names; the combos themselves are data. */
-  hotkeys: {
-    toggleProfessionalMode: 'Toggle Professional Mode',
-  },
 };
 
 export type Common = typeof common;

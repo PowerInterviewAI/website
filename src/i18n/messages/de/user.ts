@@ -142,7 +142,7 @@ export const user: User = {
     extend: 'Pass verlängern',
     getPass: 'Unbegrenzt nutzen',
     renew: 'Pass erneuern',
-    trialHint: 'Mit einem Pass sind Interviews unbegrenzt und nutzen das stärkste Modell.',
+    trialHint: 'Mit einem Pass bekommst du unbegrenzte Interviews mit dem Max-Modell.',
     expiredHint:
       'Erneuere den Pass für unbegrenzte Interviews. Ungenutzte Gratiszeit bleibt erhalten.',
     downloadTitle: 'Hol dir die Desktop-App',

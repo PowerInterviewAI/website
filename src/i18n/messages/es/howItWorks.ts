@@ -16,10 +16,10 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: 'Ensáyala como entrevista de práctica',
-      body: 'La primera de las dos funciones. Un entrevistador de IA hace sus preguntas en voz alta, insiste ante una respuesta pobre como lo haría uno real y te devuelve un informe con la puntuación de cada respuesta. Hazlo en los días previos a la llamada, no en el análisis posterior.',
+      body: 'Un entrevistador de IA hace sus preguntas en voz alta, insiste ante una respuesta pobre como lo haría uno real y te devuelve un informe con la puntuación de cada respuesta. Hazlo en los días previos a la llamada, cuando aún hay tiempo de mejorar.',
     },
     {
-      title: 'Y después, la entrevista en directo',
+      title: 'Y después, la entrevista real',
       body: 'En la entrevista real, la misma app puede transcribir la llamada y sugerir ideas junto a Zoom, Google Meet o Teams. Usa la ayuda en directo solo si la empresa permite herramientas de IA.',
     },
   ],

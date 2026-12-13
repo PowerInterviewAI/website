@@ -32,7 +32,7 @@ export interface InterviewLanguage {
   code: string;
   /** English name, for a reader scanning for their language in a script they read. */
   name: string;
-  /** Endonym. Someone who does not read English recognises this one first. */
+  /** Endonym. Someone who does not read English recognizes this one first. */
   nativeName: string;
   /** Whether the mock interviewer can speak this language aloud. */
   hasVoice: boolean;

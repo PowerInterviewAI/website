@@ -8,7 +8,4 @@ export const common: Common = {
     many: 'языков собеседования',
     other: 'языка собеседования',
   },
-  hotkeys: {
-    toggleProfessionalMode: 'Профессиональный режим вкл/выкл',
-  },
 };

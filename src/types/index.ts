@@ -23,7 +23,7 @@ export interface Plan {
   price_usd: number;
   /** For display: $180 a year is $15 a month. */
   price_per_month_usd: number;
-  /** Calendar months the pass adds; null for the free tier, which is 30 minutes, once. */
+  /** Calendar months the pass adds; null for the free tier, which is 15 minutes, once. */
   months: number | null;
   popular: boolean;
 }

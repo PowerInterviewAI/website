@@ -72,7 +72,7 @@ export const story: Story = {
       },
       {
         title: 'Exporte a sessão',
-        body: 'Salve um resumo, a transcrição e cada sugestão em Word ou Markdown.',
+        body: 'Salve um resumo, a transcrição e suas sugestões ao vivo em Word ou Markdown.',
       },
     ],
     imageAlt:
@@ -156,7 +156,7 @@ export const story: Story = {
         body: 'Cada fala da conversa, identificada por quem falou e o horário.',
       },
       {
-        title: 'Todas as sugestões guardadas',
+        title: 'Suas sugestões ao vivo',
         body: 'Os pontos que você viu, ao lado da pergunta que cada um respondia.',
       },
       {

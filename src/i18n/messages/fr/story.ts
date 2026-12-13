@@ -72,7 +72,7 @@ export const story: Story = {
       },
       {
         title: 'Exportez la session',
-        body: 'Enregistrez un résumé, la transcription et chaque suggestion en Word ou Markdown.',
+        body: 'Enregistrez un résumé, la transcription et vos suggestions en direct en Word ou Markdown.',
       },
     ],
     imageAlt:
@@ -156,7 +156,7 @@ export const story: Story = {
         body: 'Chaque réplique de la conversation, avec l’intervenant et l’heure.',
       },
       {
-        title: 'Toutes les suggestions conservées',
+        title: 'Vos suggestions en direct',
         body: 'Les points clés que vous avez vus, à côté de la question à laquelle chacun répondait.',
       },
       {

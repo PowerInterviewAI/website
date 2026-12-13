@@ -142,8 +142,7 @@ export const user: User = {
     extend: 'Prolonger votre pass',
     getPass: 'Passer en illimité',
     renew: 'Renouveler votre pass',
-    trialHint:
-      'Avec un pass, les entretiens sont illimités et utilisent le modèle le plus puissant.',
+    trialHint: 'Avec un pass, vos entretiens sont illimités, avec le modèle Max.',
     expiredHint:
       'Renouvelez pour retrouver les entretiens illimités. Le temps gratuit restant est conservé.',
     downloadTitle: "Téléchargez l'application",

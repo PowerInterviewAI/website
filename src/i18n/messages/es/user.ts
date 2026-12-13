@@ -143,7 +143,7 @@ export const user: User = {
     extend: 'Ampliar tu pase',
     getPass: 'Ilimitado',
     renew: 'Renovar tu pase',
-    trialHint: 'Con un pase las entrevistas son ilimitadas y usan el modelo más potente.',
+    trialHint: 'Con un pase tienes entrevistas ilimitadas con el modelo Max.',
     expiredHint:
       'Renueva para volver a tener entrevistas ilimitadas. El tiempo gratis sin usar se conserva.',
     downloadTitle: 'Descarga la app de escritorio',

@@ -1,6 +1,8 @@
 # Introduction
 
-Power Interview AI is a privacy-first AI interview coach that works in two stages: you rehearse against a spoken mock interview it runs itself, then it sits the real interview with you. It is a desktop application on your machine, combining an AI interviewer with a scored report, real-time transcription, intelligent AI suggestions, and smart meeting export for Google Meet, Zoom, Microsoft Teams, and more - all designed to keep your data under your control.
+Power Interview AI is a desktop AI interview coach: spoken mock interviews with a scored report, then live transcription and suggestions on the real call.
+
+It runs on Windows and macOS beside Google Meet, Zoom, Microsoft Teams and other meeting apps, needs no browser extension or meeting bot, and saves structured notes when the call ends.
 
 ![Power Interview AI during a sample live session](/media/demos/live-call.webp)
 
@@ -8,11 +10,11 @@ Power Interview AI is a privacy-first AI interview coach that works in two stage
 
 ## What It Does
 
-**Before the interview**, it runs a mock one. An AI interviewer speaks its questions out loud, listens while you answer into your microphone, presses with a follow-up when an answer leaves something open, and hands back a scored report on every answer you gave - including a stronger version of each one.
+**Before the interview**, it runs a mock one. An AI interviewer speaks its questions out loud, listens while you answer into your microphone, follows up when an answer leaves something open, and hands back a scored report on every answer you gave, with a stronger version of each.
 
-**During the interview**, it listens to the conversation, transcribes it in real time, and surfaces contextual suggestions so you can respond with clarity. For technical roles, it can analyze coding problems on your screen and generate a solution. For behavioral rounds, it draws on your profile - your name, CV, and the job description - to generate personalized, natural-sounding responses.
+**During the interview**, it listens to the conversation, transcribes it in real time, and suggests short talking points drawn from your profile - your name, CV, and the job description. For technical rounds that allow AI tools, it can also read a coding problem from a screenshot and suggest a solution.
 
-Both stages read the same profile, so the questions you rehearse against and the answers you are prompted with are about the role you are actually interviewing for.
+Both stages read the same profile, so both the questions you practice and the suggestions you see on the call are about the role you are actually interviewing for.
 
 The model is provided for you - there is nothing to connect or configure. New accounts start on the Lite model for their free 15 minutes, and a subscription moves you to the Max model with unlimited interview time and no practical rate limit.
 
@@ -24,7 +26,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 
 - A full practice interview inside the app: the AI interviewer **speaks its questions**, listens to your spoken answers, and scores them
 - Choose a seniority (junior to staff), a difficulty and a length of 3, 5, 8 or 12 questions; the role comes from the job context already on your account
-- Behavioural, technical, situational and closing questions, with up to two follow-ups on an answer that leaves something open
+- Behavioral, technical, situational and closing questions, with up to two follow-ups on an answer that leaves something open
 - Ends in a scored report: an overall score with strengths and gaps, then every question scored on its own with a justification and a stronger version of your answer, exportable to `.docx` or Markdown
 - Runs in all 97 interview languages, and speaks its questions in 44 of them; where a language has no voice the interviewer writes its questions instead
 - See the [Mock Interview](/docs/mock-interview) guide for the full walkthrough
@@ -32,7 +34,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 ### Real-Time Transcription
 
 - **Dual-Channel**: Your microphone captures your voice; system audio loopback captures the interviewer automatically
-- Streams transcription live via WebSocket with low latency
+- Streams the transcript live, as people speak
 - The interviewer's words appear on screen as chat bubbles, with the suggested answer beside each question
 - Both sides are kept for the saved report, where each line carries the speaker (your name or "Interviewer") and a timestamp
 - The view follows new answers until you scroll up, and a button takes you back to the newest
@@ -50,7 +52,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - Generates interview answers personalized to your CV and job description
 - Streams suggestions in real time as the conversation progresses
 - Considers the full conversation context, not just the last question
-- Produces human-like responses based on your profile
+- Draws its examples from your own profile, not generic advice
 - **Hint-only** by default: a headline plus keyword bullets for a quick glance mid-interview, switchable to full sentences at any time
 
 ### AI Code Suggestions
@@ -58,7 +60,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - Captures one or multiple screenshots of your screen (up to 6 per request) to read the problem; earlier screenshots from the session go along too, up to 12 images in all
 - Sends the screenshots to an AI model that generates a suggested solution
 - Displays the result with syntax highlighting inside the app
-- All triggered without ever switching focus away from your interview window
+- Works from the keyboard, without switching focus away from your interview window
 
 ### Stealth Mode
 
@@ -72,8 +74,8 @@ The model is provided for you - there is nothing to connect or configure. New ac
 ### Smart Meeting Notes & Export
 
 - When you stop a session, save a complete AI-generated report as a Word document (`.docx`) or Markdown
-- Report includes a summary, key strengths and weaknesses, areas for improvement, recommended post-interview actions, the timestamped transcript with speaker labels, and the reply suggestions
-- Works across Google Meet, Zoom, Microsoft Teams, and other meeting platforms, so you can capture notes for both individuals and enterprise workflows
+- Report includes a summary, key strengths and weaknesses, areas for improvement, recommended post-interview actions, the timestamped transcript with speaker labels, and your live reply suggestions (triggered suggestions are not included)
+- Works across Google Meet, Zoom, Microsoft Teams, and other meeting platforms, for job interviews and work calls alike
 
 ### Plans & Payments
 
@@ -116,9 +118,9 @@ Power Interview AI consists of three layers, two on your machine and one in the 
 | ---------------- | ----------------------------- | ----------------------------------------------- |
 | Desktop UI       | Electron + React + TypeScript | User interface and configuration                |
 | Desktop Runtime  | Electron                      | UI, local audio capture, and system integration |
-| Backend Services | Cloud (separate)              | AI/LLM inference and ASR processing             |
+| Backend Services | Cloud (separate)              | Transcription and AI suggestions                |
 
-The desktop client communicates with the cloud services over secure channels. While a session runs, audio is streamed to the backend for transcription, the transcript goes with each suggestion request, and screenshots are sent only when you trigger a code suggestion. Audio and transcripts are not stored on our servers; screenshots are held temporarily and deleted automatically within six hours. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
+The desktop client communicates with the cloud services over secure channels. While a session runs, audio is streamed to the backend for transcription, the transcript goes with each suggestion request, and screenshots are uploaded when you capture them. Audio and transcripts are not stored on our servers; screenshots are held temporarily and deleted automatically within six hours. Your interview configuration (full name, profile/CV, context) is stored with your account so it is available on every device you sign in to.
 
 ---
 

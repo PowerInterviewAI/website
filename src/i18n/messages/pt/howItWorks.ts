@@ -16,10 +16,10 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: 'Ensaie numa entrevista simulada',
-      body: 'O primeiro dos dois recursos. Um entrevistador de IA faz as perguntas em voz alta, insiste quando a resposta é rasa como um de verdade faria e devolve um relatório com nota para cada resposta. Faça isso nos dias antes da chamada, não na análise depois dela.',
+      body: 'Um entrevistador de IA faz as perguntas em voz alta, insiste quando a resposta é rasa como um de verdade faria e devolve um relatório com nota para cada resposta. Faça isso nos dias antes da chamada, enquanto ainda dá tempo de melhorar.',
     },
     {
-      title: 'Depois, faça a entrevista ao vivo',
+      title: 'Depois, faça a entrevista real',
       body: 'Na entrevista real, o mesmo app pode transcrever a chamada e sugerir pontos de fala ao lado do Zoom, Google Meet ou Teams. Use a ajuda ao vivo apenas quando a empresa permitir ferramentas de IA.',
     },
   ],

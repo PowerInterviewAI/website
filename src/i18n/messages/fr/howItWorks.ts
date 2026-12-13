@@ -16,10 +16,10 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: 'Répétez-le en entretien d’entraînement',
-      body: 'La première des deux fonctionnalités. Un recruteur IA pose ses questions à voix haute, insiste face à une réponse mince comme le ferait un vrai, et vous rend un rapport noté sur chacune de vos réponses. Faites-le dans les jours qui précèdent l’appel, pas dans le bilan d’après.',
+      body: 'Un recruteur IA pose ses questions à voix haute, insiste face à une réponse mince comme le ferait un vrai, et vous rend un rapport noté sur chacune de vos réponses. Faites-le dans les jours qui précèdent l’appel, quand il est encore temps de progresser.',
     },
     {
-      title: 'Puis passez l’entretien en direct',
+      title: 'Puis passez le vrai entretien',
       body: 'Lors du véritable entretien, la même application peut transcrire l’appel et suggérer des points clés à côté de Zoom, Google Meet ou Teams. N’utilisez l’aide en direct que si l’employeur autorise les outils d’IA.',
     },
   ],

@@ -9,7 +9,7 @@ export const faq: Faq = {
     gettingStarted: 'Erste Schritte',
     product: 'Produkt',
     privacy: 'Datenschutz & Daten',
-    billing: 'Tarife & Abrechnung',
+    billing: 'Pläne & Abrechnung',
   },
   stillQuestions: 'Noch Fragen?',
   contact: 'Kontakt aufnehmen',
@@ -30,7 +30,7 @@ export const faq: Faq = {
       question: 'Wie funktioniert der Datenschutz?',
       category: 'privacy',
       answer:
-        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dich auf alle Geräte begleitet. Transkripte und Screenshots werden an unsere KI-Dienste gesendet, wenn du einen Vorschlag anforderst, und Transkripte werden nie auf unseren Servern gespeichert: Sie existieren nur für die Dauer deiner Sitzung. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen oder teilen deine persönlichen Daten niemals.',
+        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dich auf alle Geräte begleitet. Während einer Sitzung wird der Ton zur Transkription an unsere Dienste gestreamt, und aus Transkript und Profil entsteht jeder Vorschlag. Screenshots werden bei der Aufnahme hochgeladen und innerhalb von sechs Stunden gelöscht. Ton und Transkripte werden nie auf unseren Servern gespeichert. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen deine persönlichen Daten niemals.',
     },
     {
       question: 'Welches KI-Modell steckt hinter den Vorschlägen?',
@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: 'Brauche ich spezielle Hardware für Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI läuft auf den meisten modernen Windows- und Mac-Computern ohne besondere Hardware. Eine stabile Internetverbindung verbessert die Streaming-Qualität.',
+        'Nein. Power Interview AI läuft auf den meisten modernen Windows- und Mac-Computern. Du brauchst ein funktionierendes Mikrofon, eine stabile Internetverbindung und Kopfhörer, damit das Mikrofon die Stimme der interviewenden Person nicht aufnimmt.',
     },
     {
       question: 'Wie genau ist die KI-Transkription?',
       category: 'product',
       answer:
-        'Unsere Echtzeit-Transkription nutzt fortschrittliche Spracherkennung (ASR) mit Zweikanal-Unterstützung und Sprechererkennung. Die Genauigkeit hängt von der Audioqualität ab, ist in typischen Interviewsituationen mit klarem Ton aber ausgezeichnet.',
+        'Das hängt vor allem von der Audioqualität ab: Ein klares Mikrofon, Kopfhörer und eine stabile Verbindung liefern die besten Ergebnisse. Dein Mikrofon und der Ton des Anrufs werden als zwei getrennte Kanäle transkribiert, sodass jede Zeile der richtigen Person zugeordnet ist.',
     },
     {
       question: 'Kann ich das für Programmierinterviews nutzen?',
@@ -78,7 +78,7 @@ export const faq: Faq = {
       question: 'Was kostet ein Probeinterview?',
       category: 'billing',
       answer:
-        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
+        'Nichts zusätzlich zu deinem Plan. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
     },
     {
       question: 'Wie funktioniert das Abonnement?',
@@ -90,13 +90,13 @@ export const faq: Faq = {
       question: 'Welche Zahlungsmethoden akzeptiert ihr?',
       category: 'billing',
       answer:
-        'Wir akzeptieren ausschließlich Kryptowährungen. Keine Kreditkarte, kein PayPal und keine klassische Banküberweisung nötig. Das sorgt für maximale Privatsphäre und Sicherheit deiner Transaktionen. Kauf einfach Coins und bezahle damit einen Monats-, Quartals- oder Jahrespass in deinem Konto auf unserer Website, das die App für dich öffnet.',
+        'Ausschließlich Kryptowährungen. Zahlungen per Karte, PayPal oder Bank gibt es nicht, deshalb fragen wir nie nach Karten- oder Bankdaten. Du bezahlst einmalig einen Monats-, Quartals- oder Jahrespass in deinem Konto auf unserer Website, das die App für dich öffnet.',
     },
     {
       question: 'Gibt es eine kostenlose Testphase?',
       category: 'billing',
       answer:
-        'Ja! Neue Nutzer:innen bekommen 15 Gratisminuten mit unserem Lite-Modell - praktisch ohne Ratenlimit und ohne Unterbrechungen. Sie enthalten alle Funktionen: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
+        'Ja! Neue Nutzer:innen bekommen 15 Gratisminuten mit unserem Lite-Modell, praktisch ohne Ratenlimit. Alle Funktionen sind enthalten: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
     },
     {
       question: 'Kann ich mein Konto auf mehreren Computern nutzen?',

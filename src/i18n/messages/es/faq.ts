@@ -30,7 +30,7 @@ export const faq: Faq = {
       question: '¿Cómo funciona la protección de la privacidad?',
       category: 'privacy',
       answer:
-        'La configuración de tu entrevista (nombre completo, perfil/CV y contexto) se guarda en tu cuenta para que te acompañe en todos tus dispositivos. Las transcripciones y capturas se envían a nuestros servicios de IA cuando pides una sugerencia, y las transcripciones nunca se guardan en nuestros servidores: solo existen mientras dura tu sesión. Tu token de sesión y los ajustes del dispositivo se quedan en tu equipo. Nunca vendemos ni compartimos tu información personal.',
+        'La configuración de tu entrevista (nombre completo, perfil/CV y contexto) se guarda en tu cuenta para que te acompañe en todos tus dispositivos. Durante una sesión, el audio se transmite a nuestros servicios para transcribirlo, y la transcripción y tu perfil se usan para redactar cada sugerencia. Las capturas se suben al hacerlas y se eliminan en un plazo de seis horas. El audio y las transcripciones nunca se guardan en nuestros servidores. Tu token de sesión y los ajustes del dispositivo se quedan en tu equipo. Nunca vendemos tu información personal.',
     },
     {
       question: '¿Qué modelo de IA genera las sugerencias?',
@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: '¿Necesito un hardware especial para usar Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI funciona en la mayoría de los ordenadores Windows y Mac modernos sin hardware especial. Una conexión estable mejora la calidad de la transmisión.',
+        'No. Power Interview AI funciona en la mayoría de los ordenadores Windows y Mac modernos. Necesitas un micrófono que funcione y una conexión a internet estable, además de auriculares para que el micrófono no capte al entrevistador.',
     },
     {
       question: '¿Qué precisión tiene la transcripción con IA?',
       category: 'product',
       answer:
-        'Nuestra transcripción en tiempo real usa reconocimiento automático del habla (ASR) avanzado con soporte de doble canal y detección del hablante. La precisión depende de la calidad del audio, pero funciona de maravilla en entrevistas típicas con un audio claro.',
+        'Depende sobre todo de la calidad del audio: un micrófono claro, auriculares y una conexión estable dan los mejores resultados. Tu micrófono y el audio de la llamada se transcriben como dos canales separados, así que cada línea lleva el hablante correcto.',
     },
     {
       question: '¿Puedo usarlo en entrevistas de programación?',
@@ -90,13 +90,13 @@ export const faq: Faq = {
       question: '¿Qué métodos de pago aceptáis?',
       category: 'billing',
       answer:
-        'Solo aceptamos criptomonedas. No hace falta tarjeta de crédito, PayPal ni pagos bancarios tradicionales. Así garantizamos la máxima privacidad y seguridad en tus transacciones. Compra monedas y úsalas para pagar un pase mensual, trimestral o anual en tu cuenta de nuestro sitio web, que la aplicación abre por ti.',
+        'Solo criptomonedas. No hay pago con tarjeta, PayPal ni banco, así que nunca te pedimos datos bancarios ni de tarjeta. Pagas una sola vez un pase mensual, trimestral o anual en tu cuenta de nuestro sitio web, que la app abre por ti.',
     },
     {
       question: '¿Hay una prueba gratis?',
       category: 'billing',
       answer:
-        '¡Sí! Los usuarios nuevos tienen 15 minutos gratis con nuestro modelo Lite, sin límite de uso en la práctica y sin interrupciones. Incluyen todas las funciones: sugerencias en directo, sugerencias a petición y entrevistas de práctica. Una suscripción te pasa al modelo Max con tiempo de entrevista ilimitado.',
+        '¡Sí! Los usuarios nuevos tienen 15 minutos gratis con nuestro modelo Lite, sin límite de uso en la práctica. Incluyen todas las funciones: sugerencias en directo, sugerencias a petición y entrevistas de práctica. Una suscripción te pasa al modelo Max con tiempo de entrevista ilimitado.',
     },
     {
       question: '¿Puedo usar mi cuenta en más de un ordenador?',

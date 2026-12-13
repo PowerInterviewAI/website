@@ -2,52 +2,61 @@
 
 ## Overview
 
-Power Interview AI's marketing site: a Next.js App Router app with no database, deployed to Vercel with normal server rendering.
+Power Interview AI's marketing site, documentation and web account area: a Next.js App Router app with no database of its own, deployed to Vercel with normal server rendering.
 
-- **Name / version**: `power-interview-hero` — app version tracked in `src/config/constants.ts` (`APP_CONFIG.version`)
+- **Package name**: `power-interview-hero` (`package.json`); the desktop app's version is tracked in the `client-app` repository, not here
 - **Stack**: React 18 + TypeScript + Next.js 16 (App Router) + Tailwind CSS 3
-- **Deployment**: Vercel, auto-detected Next.js build (no custom `vercel.json` framework overrides needed)
+- **Languages**: nine (`en`, `de`, `es`, `fr`, `pt`, `ru`, `ja`, `ko`, `zh`); English URLs carry no prefix
+- **Deployment**: Vercel, standard Next.js build; `vercel.json` sets the framework and limits automatic deployments to `main`
+
+`CLAUDE.md` holds the detailed rules and the reasons behind them. This file is the short version.
 
 ## Goals
 
-- Present Power Interview AI's product (an AI interview coaching tool) through a marketing site: hero, features, pricing, FAQ, benefits, why-choose, contact.
-- Host user-facing product documentation (`/docs`) rendered from Markdown at build time.
+- Present the product's two equal halves, the mock interview before the call and live help during it, through a marketing site: hero, features, languages, roles, pricing, FAQ, install and contact.
+- Host user-facing product documentation (`/docs`) rendered from Markdown on the server.
+- Let users sign in, buy a pass and manage their account. The desktop app links here for checkout, payment history and the password.
 - Give every route real, server-rendered per-page metadata (title, description, canonical, Open Graph, Twitter) so crawlers and social previews see the right content per page — not just the homepage's.
 
 ## Routes
 
-Defined by `src/app/`'s file-based routing:
+Every page lives under `src/app/[locale]/`. `src/config/routes.ts` is the single source of truth for paths, section ids, nav links, the sitemap and redirects.
 
-| Path | Route file | Notes |
+| Path | Route file (under `src/app/`) | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | renders `HomeContent`, composed from `src/components/sections/*` |
-| `/features` | `src/app/features/page.tsx` | |
-| `/pricing` | `src/app/pricing/page.tsx` | |
-| `/faq` | `src/app/faq/page.tsx` | |
-| `/contact` | `src/app/contact/page.tsx` | |
-| `/why-choose` | `src/app/why-choose/page.tsx` | |
-| `/benefits` | `src/app/benefits/page.tsx` | |
-| `/privacy` | `src/app/privacy/page.tsx` | |
-| `/terms` | `src/app/terms/page.tsx` | |
-| `/docs` | `src/app/docs/page.tsx` | listing, built from `src/lib/docs.ts` reading `src/content/docs/*.md` |
-| `/docs/[slug]` | `src/app/docs/[slug]/page.tsx` | individual doc; `generateStaticParams` prerenders all slugs |
-| `/sitemap.xml` | `src/app/sitemap.ts` | generated from the real route list + doc slugs |
-| `/robots.txt` | `src/app/robots.ts` | |
-| unmatched paths | `src/app/not-found.tsx` | real 404 page (previously a silent redirect to `/`) |
+| `/` | `[locale]/page.tsx` | renders `HomeContent`, composed from `src/components/sections/*` |
+| `/how-it-works` | `[locale]/how-it-works/page.tsx` | |
+| `/mock-interview` | `[locale]/mock-interview/page.tsx` | |
+| `/languages` | `[locale]/languages/page.tsx` | |
+| `/pricing` | `[locale]/pricing/page.tsx` | |
+| `/faq` | `[locale]/faq/page.tsx` | the complete FAQ; carries the `FAQPage` JSON-LD |
+| `/team` | `[locale]/team/page.tsx` | GitHub profiles, revalidated hourly |
+| `/privacy`, `/terms` | `[locale]/privacy/page.tsx`, `[locale]/terms/page.tsx` | English only |
+| `/docs` | `[locale]/docs/page.tsx` | listing, built from `src/lib/docs.ts` reading `src/content/docs/*.md`; English only |
+| `/docs/[slug]` | `[locale]/docs/[slug]/page.tsx` | individual doc; `generateStaticParams` prerenders all slugs |
+| `/sign-in`, `/sign-up`, `/forgot-password`, `/app-sign-in` | `[locale]/(auth)/*/page.tsx` | `noindex` |
+| `/account`, `/account/billing`, `/account/security` | `[locale]/account/**/page.tsx` | signed-in area, `noindex` |
+| `/sitemap.xml` | `sitemap.ts` | generated from `SITEMAP_ROUTES` + doc slugs |
+| `/robots.txt` | `robots.ts` | |
+| `/llms-full.txt` | `llms-full.txt/route.ts` | the whole English reference in one file, generated |
+| unmatched paths | `[locale]/[...rest]/page.tsx` → `[locale]/not-found.tsx` | real 404 page |
+
+`/features`, `/benefits`, `/why-choose` and `/contact` are not pages: `next.config.ts` permanently redirects them to home-page sections, and `/docs/usage` to `/docs/live-interview`.
 
 ## Home page composition
 
-`src/components/HomeContent.tsx` (client component) assembles, in order, the section components under `src/components/sections/`: `Header`, `HeroSection`, `InterviewCountBanner`, `BenefitsSection`, `FeaturesSection`, `WhyChooseSection`, `PricingSection`, `CoFoundersSection`, `FAQSection`, `ContactSection`, `FooterSection`.
+`src/components/HomeContent.tsx` (Server Component) assembles, in order: `Header`, `HeroSection`, `ModesSection`, `PracticeSection`, `LiveSection`, `CodingSection`, `NotesSection`, `LanguageMarquee`, `LanguagesSection`, `RolesSection`, `AppShowcaseSection`, `HowItWorksSection`, `PricingSection`, `FAQSection`, `InstallPanel`, `ContactSection`, `FooterSection`.
 
 ## Documentation content
 
 Markdown docs live in `src/content/docs/`:
 
 - `introduction.md`
+- `video-tutorials.md`
 - `installation.md`
-- `how-it-works.md`
-- `live-interview.md`
 - `mock-interview.md`
+- `live-interview.md`
+- `how-it-works.md`
 - `best-practices.md`
 - `troubleshooting.md`
 
@@ -55,13 +64,16 @@ Rendered server-side with `react-markdown` + `remark-gfm`. Adding a doc requires
 
 ## Configuration surface
 
-- `src/config/constants.ts` — `APP_CONFIG` (name/description/version/author/repo), `ENV` (reads `NEXT_PUBLIC_*` vars, currently only `NEXT_PUBLIC_API_BASE_URL`); routing itself is file-based under `src/app/` (see route table above)
+- `src/config/routes.ts` — every internal route, section id, nav link and redirect
+- `src/config/constants.ts` — `ENV` (reads `NEXT_PUBLIC_*` vars, currently only `NEXT_PUBLIC_API_BASE_URL`)
+- `src/config/languages.ts`, `src/lib/plans.ts` — the interview languages and the plans, mirrored by hand from the backend
+- `src/i18n/messages/<locale>/` — all site copy; English is the source type
 - `src/types/index.ts` — shared types: `Status`, `ApiResponse<T>`, `User`, `Plan`, `Theme`
-- Env vars must be prefixed `NEXT_PUBLIC_` to reach client code; copy `.env.example` → `.env.local`
+- Env vars must be prefixed `NEXT_PUBLIC_` to reach client code; copy `.env.example` → `.env.local`. `GITHUB_TOKEN` is optional and server-only
 
 ## Theming
 
-`src/hooks/useTheme.ts` manages light/dark/system via `localStorage` (read only inside `useEffect`, never during render), toggling Tailwind's `dark` class on `<html>` (`darkMode: 'class'` in `tailwind.config.js`). An inline script in `src/app/layout.tsx` sets the class before hydration to avoid a flash of the wrong theme.
+`src/hooks/useTheme.ts` manages light/dark/system via `localStorage` (read only inside `useEffect`, never during render), toggling Tailwind's `dark` class on `<html>` (`darkMode: 'class'` in `tailwind.config.js`). An inline script in `src/app/[locale]/layout.tsx` sets the class before hydration to avoid a flash of the wrong theme.
 
 ## Styling
 
@@ -69,18 +81,18 @@ Tailwind CSS with HSL CSS variable theming in `src/styles/index.css` (imported g
 
 ## SEO
 
-Every page exports `metadata` or `generateMetadata` via the shared `buildMetadata()` helper in `src/lib/metadata.ts`. The root layout (`src/app/layout.tsx`) holds sitewide defaults, three JSON-LD `<script>` blocks (`SoftwareApplication`, `Organization`, `FAQPage`), and Google Analytics via `next/script`. `src/app/sitemap.ts` and `src/app/robots.ts` are generated, not hand-maintained; `public/llms.txt` is a plain-text product summary for AI systems.
+Every page exports `metadata` or `generateMetadata` via the shared `buildMetadata()` helper in `src/lib/metadata.ts`. The root layout (`src/app/[locale]/layout.tsx`) holds sitewide defaults, the `Organization` JSON-LD and Google Analytics via `next/script`. Other JSON-LD sits on the page it describes: `WebSite` and `SoftwareApplication` on the home page, `FAQPage` on `/faq`, `BreadcrumbList` and `TechArticle` on each doc. `src/app/sitemap.ts` and `src/app/robots.ts` are generated; `public/llms.txt` is a hand-written product summary for AI systems and must be updated when routes, prices or languages change.
 
 ## Model naming
 
-Power Interview AI's own included/default models are referred to by tier name in all marketing copy as **"Lite model"** (the free 15 minutes) and **"Max model"** (subscribers), not by a specific underlying model name. Lite and Max stay in Latin script in every locale, and free-trial copy says every feature is included — those change over time and the copy shouldn't need to chase them.
+Power Interview AI's own included models are referred to by tier name in all marketing copy as **"Lite model"** (the free 15 minutes) and **"Max model"** (subscribers), not by the underlying model name, which changes over time. Lite and Max stay in Latin script in every locale, and free-trial copy says every feature is included.
 
-Bring-your-own-key is not a product feature and must not appear in the copy. The model is always the provided one, so there are no LLM-vendor names (OpenAI, Anthropic, Groq, Google) presented as something the user connects, and no BYOK row in the pricing or comparison tables.
+Bring-your-own-key is not a product feature and must not appear in the copy. The model is always the provided one, so there are no LLM-vendor names (OpenAI, Anthropic, Groq, Google) presented as something the user connects, and no BYOK row in the pricing tables.
 
 ## Non-goals
 
-- No API routes, database, or auth — anything requiring persistence is out of scope for this repo. Server rendering is used for metadata/SEO correctness, not for dynamic data.
-- No CMS integration for docs — Markdown files are static and ship with the build.
+- No database or authentication server here: accounts, payments and interviews belong to the backend, which the account pages call from the browser.
+- No CMS integration for docs — Markdown files are static and deployed with the site.
 
 ## Tooling / quality gates
 

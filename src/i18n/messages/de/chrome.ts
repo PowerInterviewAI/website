@@ -34,7 +34,7 @@ export const chrome: Chrome = {
     ctaTitle: 'Dein nächstes Interview ist das, auf das es ankommt',
     ctaBody: 'Starte mit 15 Gratisminuten unter Windows oder macOS. Keine Kreditkarte nötig.',
     ctaButton: 'Power Interview AI herunterladen',
-    tagline: 'Übe Interviews laut in deiner Sprache, mit Datenschutz von Anfang an.',
+    tagline: 'Übe laut und hol dir im echten Gespräch Live-Hilfe, in deiner Sprache.',
     product: 'Produkt',
     resources: 'Ressourcen',
     legal: 'Rechtliches',

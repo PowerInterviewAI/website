@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - Entrevistas de práctica con IA y ayuda en directo',
     twitterTitle: 'Power Interview AI - Entrevista simulada y ayuda en directo',
     twitterDescription:
-      'Los usuarios nuevos tienen 15 minutos de prueba gratis con nuestro modelo Lite, con todas las funciones, sin límite de uso en la práctica y sin interrupciones. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
+      'Los usuarios nuevos tienen 15 minutos de prueba gratis con nuestro modelo Lite, con todas las funciones y sin límite de uso en la práctica. Coach de entrevistas con IA y privacidad ante todo para Zoom, Google Meet y Teams. Transcripción en tiempo real, sugerencias con IA, entrevistas de práctica y exportación inteligente.',
     keywords: [
       'asistente de entrevistas con IA',
       'coach de entrevistas',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       'práctica de entrevista por competencias',
       'notas de Zoom',
       'transcripción de Google Meet',
-      'grabación de Microsoft Teams',
+      'transcripción de Microsoft Teams',
       'transcripción de entrevistas',
       'privacidad',
       'pago con criptomonedas',
@@ -48,7 +48,7 @@ export const meta: Meta = {
       'Dos funciones, todo empleo: una entrevista de práctica hablada que puntúa cada respuesta y ayuda en directo en tu llamada de Zoom, Meet o Teams. 15 min gratis.',
   },
   howItWorks: {
-    title: 'Cómo funciona: práctica y ayuda en vivo',
+    title: 'Cómo funciona: práctica y en directo',
     description:
       'Instala la aplicación, añade tu CV y la descripción del puesto, ensaya con el entrevistador de IA y entra en la llamada real de Zoom, Meet o Teams.',
   },
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: 'Preguntas frecuentes: práctica, precios',
     description:
-      'Respuestas sobre Power Interview AI: plataformas, idiomas, privacidad y datos locales, entrevistas simuladas, facturación y suscripciones.',
+      'Respuestas sobre Power Interview AI: plataformas, idiomas, privacidad y datos, entrevistas simuladas, ayuda en directo, facturación y suscripciones.',
   },
   team: {
     title: 'Conoce al equipo',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       'Entrevista de práctica: un entrevistador de IA que formula sus preguntas en voz alta y repregunta',
       'Entrevista de práctica: cada respuesta puntuada, con una versión más sólida y exportable como DOCX o Markdown',
-      'Entrevista en directo: transcripción de doble canal con detección del hablante',
+      'Entrevista en directo: transcripción de doble canal con el hablante indicado',
       'Entrevista en directo: sugerencias de respuesta con IA basadas en tu CV y la descripción del puesto',
       'Entrevista en directo: ayuda opcional con código a partir de capturas para rondas técnicas',
       'Sirve para cualquier puesto, no solo ingeniería de software: las preguntas y la puntuación salen de la descripción del puesto que pegas',
       'Toma de notas con IA para Zoom, Google Meet y Microsoft Teams, con resúmenes y tareas generados por IA',
       '{languages} idiomas de entrevista en la práctica y en la llamada en directo, {voices} de ellos dichos en voz alta por el entrevistador de práctica',
-      'Prueba gratis de 15 minutos con nuestro modelo Lite y todas las funciones, sin límite de uso en la práctica y sin interrupciones',
+      'Prueba gratis de 15 minutos con nuestro modelo Lite y todas las funciones, sin límite de uso en la práctica',
       'Privacidad ante todo: las transcripciones nunca se conservan después de la sesión',
     ],
   },

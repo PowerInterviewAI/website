@@ -72,7 +72,7 @@ export const story: Story = {
       },
       {
         title: 'セッションをエクスポート',
-        body: '要約、文字起こし、すべての提案を Word か Markdown で保存。',
+        body: '要約、文字起こし、ライブ提案を Word か Markdown で保存。',
       },
     ],
     imageAlt:
@@ -148,7 +148,7 @@ export const story: Story = {
       { title: 'AI による通話の要約', body: '話した内容、強み、改善点、次のステップ。' },
       { title: '完全な文字起こし', body: '会話のすべての発言を、話者と時刻つきで記録します。' },
       {
-        title: 'すべての提案を保存',
+        title: 'ライブ提案',
         body: '表示された要点を、それぞれが答えた質問と並べて残します。',
       },
       {

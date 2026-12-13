@@ -1,6 +1,6 @@
 # Installation
 
-How to install Power Interview AI on Windows or macOS: a one-line PowerShell, Command Prompt or Terminal install, the prebuilt setup installer, or running from source, then first-run setup.
+Install Power Interview AI on Windows or macOS with a one-line command, the setup installer or from source, then complete the first-run setup.
 
 ---
 

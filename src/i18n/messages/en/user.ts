@@ -146,7 +146,7 @@ export const user = {
     extend: 'Extend your pass',
     getPass: 'Get unlimited',
     renew: 'Renew your pass',
-    trialHint: 'A pass makes interviews unlimited and uses the strongest model.',
+    trialHint: 'A pass gives you unlimited interviews on the Max model.',
     expiredHint: 'Renew to get unlimited interviews back. Unused free time is kept.',
     downloadTitle: 'Get the desktop app',
     downloadBody: 'Interviews run in the Power Interview AI app on Windows and macOS.',

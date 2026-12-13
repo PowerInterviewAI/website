@@ -30,7 +30,7 @@ export const faq: Faq = {
       question: 'Como funciona a proteção da privacidade?',
       category: 'privacy',
       answer:
-        'A configuração da sua entrevista (nome completo, perfil/currículo e contexto) fica salva na sua conta para acompanhar você em todos os dispositivos. Transcrições e capturas são enviadas aos nossos serviços de IA quando você pede uma sugestão, e as transcrições nunca são guardadas nos nossos servidores: elas só existem enquanto dura a sua sessão. Seu token de sessão e as configurações do dispositivo ficam na sua máquina. Nunca vendemos nem compartilhamos suas informações pessoais.',
+        'A configuração da sua entrevista (nome completo, perfil/currículo e contexto) fica salva na sua conta para acompanhar você em todos os dispositivos. Durante uma sessão, o áudio é transmitido aos nossos serviços para transcrição, e a transcrição e o seu perfil são usados para escrever cada sugestão. As capturas são enviadas quando você as faz e excluídas em até seis horas. O áudio e as transcrições nunca são guardados nos nossos servidores. Seu token de sessão e as configurações do dispositivo ficam na sua máquina. Nunca vendemos suas informações pessoais.',
     },
     {
       question: 'Qual modelo de IA gera as sugestões?',
@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: 'Preciso de um hardware especial para usar o Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'O Power Interview AI funciona na maioria dos computadores Windows e Mac modernos, sem hardware especial. Uma conexão estável melhora a qualidade do streaming.',
+        'Não. O Power Interview AI funciona na maioria dos computadores Windows e Mac modernos. Você precisa de um microfone funcionando e de uma conexão estável com a internet, além de fones para que o microfone não capte o entrevistador.',
     },
     {
       question: 'Qual é a precisão da transcrição com IA?',
       category: 'product',
       answer:
-        'Nossa transcrição em tempo real usa reconhecimento automático de fala (ASR) avançado, com suporte a dois canais e detecção de quem fala. A precisão depende da qualidade do áudio, mas ela funciona muito bem em entrevistas típicas com áudio claro.',
+        'Depende principalmente da qualidade do áudio: um microfone limpo, fones e uma conexão estável dão os melhores resultados. Seu microfone e o áudio da chamada são transcritos em dois canais separados, então cada linha traz quem realmente falou.',
     },
     {
       question: 'Posso usar em entrevistas de programação?',
@@ -90,13 +90,13 @@ export const faq: Faq = {
       question: 'Quais formas de pagamento vocês aceitam?',
       category: 'billing',
       answer:
-        'Aceitamos apenas criptomoedas. Não é preciso cartão de crédito, PayPal nem pagamento bancário tradicional. Isso garante o máximo de privacidade e segurança nas suas transações. Basta comprar criptomoedas e usá-las para pagar um passe mensal, trimestral ou anual na sua conta em nosso site, que o app abre para você.',
+        'Apenas criptomoedas. Não há pagamento por cartão, PayPal ou banco, então nunca pedimos dados de cartão nem bancários. Você paga uma única vez por um passe mensal, trimestral ou anual na sua conta em nosso site, que o app abre para você.',
     },
     {
       question: 'Tem teste grátis?',
       category: 'billing',
       answer:
-        'Sim! Novos usuários ganham 15 minutos grátis com nosso modelo Lite, sem limite de uso na prática e sem interrupções. Eles incluem todos os recursos: sugestões ao vivo, sugestões sob demanda e treino com entrevista simulada. Uma assinatura leva você ao modelo Max com tempo de entrevista ilimitado.',
+        'Sim! Novos usuários ganham 15 minutos grátis com nosso modelo Lite, sem limite de uso na prática. Eles incluem todos os recursos: sugestões ao vivo, sugestões sob demanda e entrevistas simuladas. Uma assinatura leva você ao modelo Max com tempo de entrevista ilimitado.',
     },
     {
       question: 'Posso usar minha conta em mais de um computador?',

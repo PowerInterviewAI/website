@@ -1,18 +1,6 @@
 import { SITE_DOMAIN } from '@/config/site';
 
 /**
- * Application Configuration
- */
-
-export const APP_CONFIG = {
-  name: 'Power Interview AI',
-  description: 'Your ultimate interview coaching companion',
-  version: '0.10.0',
-  author: 'Alpha Dev',
-  repository: 'https://github.com/PowerInterviewAI/hero.git',
-} as const;
-
-/**
  * Environment Variables
  */
 export const ENV = {

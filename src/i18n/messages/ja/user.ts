@@ -143,7 +143,7 @@ export const user: User = {
     extend: 'パスを延長',
     getPass: '無制限にする',
     renew: 'パスを更新',
-    trialHint: 'パスがあれば面接は無制限になり、最も高性能なモデルを使えます。',
+    trialHint: 'パスがあれば、Max モデルで面接が無制限になります。',
     expiredHint: '更新すると再び無制限で使えます。使い残した無料時間はそのまま残ります。',
     downloadTitle: 'デスクトップアプリを入手',
     downloadBody: '面接は Windows と macOS 向けの Power Interview AI アプリで行います。',

@@ -14,7 +14,7 @@ export const hero = {
     rolesLabel: 'Roles',
     roles: 'Any role, not just tech',
     privacyLabel: 'Privacy',
-    privacy: 'Transcripts never persisted',
+    privacy: 'Transcripts never stored',
   },
 
   // The hero's primary action (account first) and the quiet download link beneath it.

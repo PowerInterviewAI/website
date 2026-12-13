@@ -23,7 +23,7 @@ export const pricing: Pricing = {
     quarterly: '适合积极求职',
     yearly: '适合长期求职',
   },
-  included: { every: '所有方案均包含', paid: '付费方案额外包含' },
+  included: { every: '所有套餐均包含', paid: '付费套餐额外包含' },
   popular: '推荐',
   save: '节省 {percent}%',
   planNames: { free: '免费', monthly: '月度', quarterly: '季度', yearly: '年度' },

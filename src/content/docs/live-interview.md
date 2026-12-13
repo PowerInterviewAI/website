@@ -1,8 +1,8 @@
 # Live Interview
 
-This page describes how to use Power Interview AI during a live interview session, including transcription, AI suggestions, code assistance, stealth mode, and window management.
+How to use Power Interview AI during a live interview: transcription, AI suggestions, coding help, stealth mode, window controls and saving your notes.
 
-If the interview has not happened yet, start with the [Mock Interview](/docs/mock-interview) guide instead: the app runs a spoken practice session of its own, and rehearsing in it is the step before this one.
+If the interview has not happened yet, start with the [Mock Interview](/docs/mock-interview) guide instead: rehearsing out loud is the step before this one.
 
 ---
 
@@ -25,7 +25,7 @@ To stop the session at any time, click **Stop** on the control bar or press `Ctr
 ### How It Works
 
 - Your voice is captured through your selected physical microphone.
-- The interviewer's voice is captured automatically via system audio loopback (whatever is playing through your speakers from the video call). No additional device configuration is needed.
+- The interviewer's voice is captured automatically via system audio loopback (whatever this computer is playing, through headphones or speakers). No additional device configuration is needed.
 - Both streams are sent to the transcription service and returned as live transcription.
 - What the interviewer says appears on screen word by word, grouped into turns the way a chat groups messages. A question and its suggested answer stay together.
 - Your own words are not shown during the call. They are in the saved report, where every line carries the speaker's name and a timestamp.
@@ -46,7 +46,7 @@ One setting decides three things:
 
 ### Available Languages
 
-Ninety-seven languages: every language the speech model transcribes, including Cantonese and Traditional Chinese as separate entries. The full list is in the Languages section on the home page.
+Ninety-seven languages: every language the speech model transcribes, including Cantonese and Traditional Chinese as separate entries. See the [full list of languages](/languages).
 
 The language menu opens with a search box. Type part of the English name, the language's own name, or its code - "kurd", "粵語" and "ja" all work. Each entry shows its own name alongside the English one.
 

@@ -34,7 +34,7 @@ export const chrome: Chrome = {
     ctaTitle: '次の面接こそ、決めるべき面接です',
     ctaBody: 'Windows や macOS で 15 分無料で始められます。クレジットカードは不要です。',
     ctaButton: 'Power Interview AI をダウンロード',
-    tagline: 'あなたの言語で、声に出して面接練習。プライバシーにも配慮しています。',
+    tagline: '声に出して練習し、本番の通話ではライブサポートを。あなたの言語で。',
     product: '製品',
     resources: 'リソース',
     legal: '法務',
