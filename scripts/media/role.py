@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 work, out, *names = sys.argv[1:]
 FPS, N, SCORE = 30, 360, 8.6
 # Where the face is across and down the generated frame; the phone crop is built around it.
-FACE = {"developer": (0.34, 0.28), "sales": (0.37, 0.27), "nurse": (0.35, 0.3), "teacher": (0.24, 0.25), "finance": (0.36, 0.27)}
+FACE = {"developer": (0.34, 0.28), "sales": (0.37, 0.27), "nurse": (0.345, 0.29), "teacher": (0.34, 0.4), "finance": (0.3, 0.36)}
 ease = lambda k: 1 - (1 - min(1, max(0, k))) ** 3
 
 def window(path, width):

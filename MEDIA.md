@@ -104,6 +104,15 @@ that does not pass for a photograph is thrown away. Different pictures show diff
 every tutorial has its own presenter; only the tour's lead comes back, as the candidate in the
 recorded calls. Never caption anyone as a customer. The copy beside the tour says they are fictional.
 
+The women are 22 and the men European, all good-looking, with clean skin that keeps its natural
+texture. Anything that looks airbrushed, or has a third-party logo in it, is shot again.
+
+Over a call, a coding page or a whiteboard, the app window is recorded at a real opacity setting
+(75%, or 85% over the whiteboard's lines), so what is behind it shows through and the number on its
+control bar is true. `scripts/media/stage/` draws those pages inside a browser window with a taskbar
+below it, and `compose/desktop.js` puts the moving call into it. Never draw a panel behind the app
+window in the composition: it hides the opacity. Mock interviews are opaque, as they are in the app.
+
 Behind the app the picture stays bright, so the dark window and its glow stand out. The app window
 is never narrow enough for its bottom bar to take a second row; the recorder refuses one that is.
 
