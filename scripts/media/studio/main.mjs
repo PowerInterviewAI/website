@@ -40,6 +40,7 @@ fs.writeFileSync(
     window: {
       bounds: { x: -9000, y: 0, width: size.width, height: size.height },
       zoomFactor: chapter.zoom ?? (chapter.window ? 1 : 1.14),
+      stealthOpacity: chapter.stealthOpacity,
     },
     runtime: {
       sessionToken: chapter.signedOut ? '' : 'sample',

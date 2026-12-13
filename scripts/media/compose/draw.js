@@ -1,4 +1,4 @@
-/* global document, Image, createImageBitmap, Blob, Path2D */
+/* global document, createDesktop, Image, createImageBitmap, Blob, Path2D */
 // Draws a finished chapter: staged background, app window, cursor, zooms, keycaps, subtitles and
 // the opening and closing cards. Units are the 1920x1080 picture; the app's desktop is 1280x720.
 const fs = require('node:fs');
@@ -268,12 +268,9 @@ window.run = async function run(job) {
         g.fillStyle = 'rgba(20,10,8,.18)';
         g.fillRect(0, 0, W, H);
       } else if (scene?.name === 'still') {
-        g.drawImage(await still(scene.file), 0, 0, W, H);
-        if (job.desk.bar) {
-          g.fillStyle = '#20232a';
-          g.fillRect(0, H - job.desk.bar * K, W, job.desk.bar * K);
-          taskbar(t, H - job.desk.bar * K, job.desk.bar * K);
-        }
+        const page = await still(scene.file);
+        g.drawImage(page, 0, 0, W, (W * page.height) / page.width);
+        if (bar) await desktop.taskbar({ y: H - bar, h: bar, app: windowAt(t).taskbar, clock });
       } else {
         g.drawImage(backdropCache, 0, 0);
         for (const [a, b, r, sp] of [
@@ -338,135 +335,27 @@ window.run = async function run(job) {
     const v = voices.find((v) => t >= v.t && t < v.t + v.seconds + 0.2);
     return v?.who;
   };
-  async function call(t, T, s) {
-    g.fillStyle = '#15171c';
-    g.fillRect(0, 0, W, H);
-    const bar = job.desk.bar * K;
-    const bottom = H - bar - 86;
-    const who = speaking(t);
-    const video = clip(s.clip);
-    cover(await video.at(T), 18, 18, W - 36, bottom - 30, 1.02, 0.5, 0.35);
-    if (who === 'interviewer') {
-      g.strokeStyle = '#7bd88f';
-      g.lineWidth = 5;
-      g.stroke(rr(18, 18, W - 36, bottom - 30, 14));
-    }
-    tag(40, bottom - 62, s.person ?? 'Interviewer');
-    if (s.self) {
-      const x = W - 372,
-        y = bottom - 232,
-        w = 336,
-        h = 202;
-      g.save();
-      g.shadowColor = 'rgba(0,0,0,.45)';
-      g.shadowBlur = 26;
-      g.fillStyle = '#000';
-      g.fill(rr(x, y, w, h, 14));
-      g.restore();
-      g.save();
-      g.clip(rr(x, y, w, h, 14));
-      cover(await clip(s.self).at(T + 1.3), x, y, w, h, 1, 0.5, 0.3);
-      g.restore();
-      g.strokeStyle = who === 'candidate' ? '#7bd88f' : 'rgba(255,255,255,.25)';
-      g.lineWidth = who === 'candidate' ? 4 : 1.5;
-      g.stroke(rr(x, y, w, h, 14));
-      tag(x + 12, y + h - 42, s.selfName ?? 'You', 18);
-    }
-    const y = H - bar - 78;
-    font(22, 600);
-    g.fillStyle = 'rgba(255,255,255,.72)';
-    g.textAlign = 'left';
-    g.fillText(`${job.clock ?? '10:04 AM'}   |   ${s.title ?? 'Interview'}`, 40, y + 42);
-    ['mic', 'cam', 'hand', 'screen', 'end'].forEach((n, i) => {
-      const x = W / 2 - 190 + i * 84;
-      g.fillStyle = n === 'end' ? '#e5484d' : '#2d3038';
-      g.fill(rr(x, y + 6, n === 'end' ? 78 : 58, 54, 27));
-      icon(n, x + (n === 'end' ? 39 : 29), y + 33);
+  const clock = job.clock ?? '10:04 AM';
+  const desktop = createDesktop({
+    g,
+    stage: job.stage,
+    still,
+    cover,
+    logo: job.logo && (await still(job.logo)),
+  });
+  const bar = job.desk.bar * K;
+  const call = async (t, T, s) =>
+    desktop.call({
+      them: await clip(s.clip).at(T),
+      self: s.self && (await clip(s.self).at(T + 1.3)),
+      person: s.person ?? 'Interviewer',
+      selfName: s.selfName ?? 'You',
+      title: s.title ?? 'Interview',
+      clock,
+      who: speaking(t),
+      bar,
+      app: windowAt(t).taskbar,
     });
-    if (bar) {
-      g.fillStyle = '#20232a';
-      g.fillRect(0, H - bar, W, bar);
-      taskbar(t, H - bar, bar);
-    }
-  }
-  function taskbar(t, y, h) {
-    const on = windowAt(t).taskbar;
-    const names = ['#4f8df5', '#e9b949', '#6cc08b', ...(on ? ['app'] : [])];
-    const w = 52;
-    names.forEach((c, i) => {
-      const x = W / 2 - (names.length * w) / 2 + i * w;
-      if (c === 'app') {
-        if (job.logoImage) g.drawImage(job.logoImage, x + 9, y + h / 2 - 17, 34, 34);
-        g.fillStyle = ORANGE;
-        g.fill(rr(x + 15, y + h - 6, 22, 3, 2));
-      } else {
-        g.fillStyle = c;
-        g.fill(rr(x + 11, y + h / 2 - 15, 30, 30, 7));
-      }
-    });
-    font(18, 500);
-    g.fillStyle = 'rgba(255,255,255,.8)';
-    g.textAlign = 'right';
-    g.fillText(job.clock ?? '10:04 AM', W - 26, y + h / 2 + 7);
-    g.textAlign = 'left';
-  }
-  function icon(n, x, y) {
-    g.save();
-    g.translate(x, y);
-    g.strokeStyle = '#fff';
-    g.fillStyle = '#fff';
-    g.lineWidth = 2.6;
-    g.lineCap = 'round';
-    g.lineJoin = 'round';
-    g.beginPath();
-    if (n === 'mic') {
-      g.roundRect(-5, -13, 10, 17, 5);
-      g.moveTo(-10, -1);
-      g.arc(0, -1, 10, Math.PI, 0, true);
-      g.moveTo(0, 9);
-      g.lineTo(0, 13);
-    }
-    if (n === 'cam') {
-      g.roundRect(-14, -9, 19, 18, 4);
-      g.moveTo(5, -2);
-      g.lineTo(14, -8);
-      g.lineTo(14, 8);
-      g.lineTo(5, 2);
-    }
-    if (n === 'hand') {
-      g.arc(0, -3, 10, 0, Math.PI * 2);
-      g.moveTo(-4, -5);
-      g.lineTo(-4, -4.6);
-      g.moveTo(4, -5);
-      g.lineTo(4, -4.6);
-      g.moveTo(-4, 0);
-      g.quadraticCurveTo(0, 4, 4, 0);
-    }
-    if (n === 'screen') {
-      g.roundRect(-14, -10, 28, 19, 3);
-      g.moveTo(0, 5);
-      g.lineTo(0, -5);
-      g.moveTo(-4, -1);
-      g.lineTo(0, -5);
-      g.lineTo(4, -1);
-    }
-    if (n === 'end') {
-      g.lineWidth = 6;
-      g.moveTo(-13, 4);
-      g.quadraticCurveTo(0, -8, 13, 4);
-    }
-    g.stroke();
-    g.restore();
-  }
-  function tag(x, y, text, size = 22) {
-    font(size, 600);
-    const w = g.measureText(text).width;
-    g.fillStyle = 'rgba(15,16,20,.66)';
-    g.fill(rr(x, y, w + 28, size * 1.75, 9));
-    g.fillStyle = '#fff';
-    g.textAlign = 'left';
-    g.fillText(text, x + 14, y + size * 1.24);
-  }
   /** Over a call or somebody's screen the app is an overlay: lit, with what is behind it held back. */
   const overlayAt = (t) => {
     const i = before(scenes, t);
@@ -496,6 +385,7 @@ window.run = async function run(job) {
     const over = overlayAt(t),
       glow = over * (0.82 + 0.18 * Math.sin(t * 2.1));
     g.save();
+    desktop.around(p);
     g.globalAlpha = win.opacity;
     g.fillStyle = '#0c0c0e';
     g.shadowColor = 'rgba(12,5,10,.78)';
@@ -777,7 +667,6 @@ window.run = async function run(job) {
     if (!job.silent) progress(t);
   }
   const logo = job.logo ? await still(job.logo) : null;
-  job.logoImage = logo;
   async function brandline(x, y, color = INK) {
     if (logo) g.drawImage(logo, x, y, 58, 58);
     font(31, 700);

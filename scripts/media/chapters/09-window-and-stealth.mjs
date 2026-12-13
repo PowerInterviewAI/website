@@ -9,6 +9,8 @@ export default {
   desk: { width: 1600, height: 900 },
   taskbar: true,
   zoom: 1.1,
+  config: { liveOpacity: 0.75 },
+  stealthOpacity: 0.75,
   window: { width: 1100, height: 680, x: 250, y: 80 },
   card: {
     label: 'Tutorial 9',

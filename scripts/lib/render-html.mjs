@@ -21,7 +21,7 @@ export const languageCount =
 /**
  * Starts one browser for a batch of renders.
  * @returns {Promise<{ render: (job: { html: string, width: number, height: number,
- *   output: string }) => Promise<void>, close: () => Promise<void> }>}
+ *   output: string, to?: [number, number] }) => Promise<void>, close: () => Promise<void> }>}
  */
 export async function openRenderer() {
   const work = mkdtempSync(join(tmpdir(), 'render-html-'));
@@ -67,7 +67,7 @@ export async function openRenderer() {
   await send('Runtime.enable');
 
   let n = 0;
-  const render = async ({ html, width, height, output }) => {
+  const render = async ({ html, width, height, output, to = [width, height] }) => {
     const page = join(work, `page-${++n}.html`);
     const raw = join(work, `page-${n}.png`);
     writeFileSync(page, html);
@@ -95,13 +95,13 @@ export async function openRenderer() {
       '-i',
       raw,
       '-vf',
-      `scale=${width}:${height}:flags=lanczos`,
+      `scale=${to.join(':')}:flags=lanczos`,
       '-frames:v',
       '1',
       ...(output.endsWith('.jpg') ? ['-q:v', '2'] : []),
       output,
     ]);
-    console.log(`${output.replace(ROOT, '').replaceAll('\\', '/')}  ${width}x${height}`);
+    console.log(`${output.replace(ROOT, '').replaceAll('\\', '/')}  ${to.join('x')}`);
   };
 
   const close = async () => {

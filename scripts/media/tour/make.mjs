@@ -33,6 +33,7 @@ const job = {
   drop: story.DROP,
   site: 'powerinterviewai.com',
   clips: path.join(work, 'clip'),
+  stage: path.join(work, 'stage'),
   logo: path.join(site, 'public/brand/logo.png'),
   fonts: {
     Inter: path.resolve(

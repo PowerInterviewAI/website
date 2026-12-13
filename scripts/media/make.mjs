@@ -52,6 +52,7 @@ const job = {
   out,
   tone: chapter.tone,
   clips: path.join(work, 'clip'),
+  stage: path.join(work, 'stage'),
   logo: path.join(site, 'public/brand/logo.png'),
   fonts: { Inter: font },
   clock: chapter.clock,

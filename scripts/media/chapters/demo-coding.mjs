@@ -12,6 +12,7 @@ export default {
   ...coding,
   id: 'demo-coding',
   silent: true,
+  stealthOpacity: 0.75,
   intro: undefined,
   outro: undefined,
   before: async (d) => {

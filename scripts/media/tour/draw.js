@@ -1,4 +1,4 @@
-/* global document, Path2D, W, H, FPS, FONT, ORANGE, INK, PAPER, clamp, smooth, out, back, mix, bitmap, Clip, Frames, fs, path, spawn */
+/* global document, createDesktop, Path2D, W, H, FPS, FONT, ORANGE, INK, PAPER, clamp, smooth, out, back, mix, bitmap, Clip, Frames, fs, path, spawn */
 // Draws the tour from tour/story.mjs. Loaded after compose/draw.js, whose helpers it uses.
 window.runTour = async (job) => {
   const canvas = document.querySelector('#c');
@@ -62,6 +62,10 @@ window.runTour = async (job) => {
       sh = h / s;
     g.drawImage(img, (img.width - sw) * fx, (img.height - sh) * fy, sw, sh, x, y, w, h);
   };
+  const stills = {};
+  const still = async (file) => (stills[file] ??= await bitmap(file));
+  const desktop = createDesktop({ g, stage: job.stage, still, cover, logo });
+  const clock = '10:04 AM';
   const { shots, lines } = job.story;
   shots.forEach((s, i) => (s.end_ = shots[i + 1]?.t ?? job.length));
 
@@ -75,7 +79,15 @@ window.runTour = async (job) => {
     const n = t - s.t,
       k = clamp(n / (s.end_ - s.t));
     const [za, zb] = s.zoom ?? [1.02, 1.08];
-    const img = await clip(s.call ? 'iv_man' : s.clip).at(n + (s.from ?? 0.2));
+    if (s.call || s.desk) {
+      if (s.call) await callFrame(t, n);
+      else {
+        g.drawImage(await desktop.page(s.desk), 0, 0);
+        await desktop.taskbar({ y: H - 53, h: 53, app: false, clock });
+      }
+      return appWindow(s, t, n);
+    }
+    const img = await clip(s.clip).at(n + (s.from ?? 0.2));
     const z = mix(za, zb, k);
     if (s.back) {
       // the person stays in view beside the app, softened behind it
@@ -103,7 +115,6 @@ window.runTour = async (job) => {
       g.fillStyle = 'rgba(18,28,64,.16)';
       g.fillRect(0, 0, W, H);
     }
-    if (s.call) callFrame(t, n);
     if (s.app) await appWindow(s, t, n);
     if (s.score) score(s, n);
     if (s.clock) {
@@ -133,23 +144,22 @@ window.runTour = async (job) => {
       g.restore();
     }
   }
-  function callFrame(t, n) {
-    // The eye goes to the face while the question is asked, then to the answer.
+  async function callFrame(t, n) {
     const asked = lines.find((l) => l.who === 'interviewer');
-    const held = 0.05 + 0.12 * smooth((t - asked.t - asked.seconds + 0.3) / 0.8);
+    const asking = t > asked.t && t < asked.t + asked.seconds;
+    await desktop.call({
+      them: await clip('iv_man').at(n + 0.2),
+      self: await clip('h_call').at(n + 1.5),
+      person: 'Daniel, Hiring Manager',
+      selfName: 'Emma',
+      title: 'Product interview',
+      clock,
+      who: asking ? 'interviewer' : undefined,
+    });
+    // The eye goes to the face while the question is asked, then to the answer.
+    const held = 0.04 + 0.1 * smooth((t - asked.t - asked.seconds + 0.3) / 0.8);
     g.fillStyle = `rgba(9,6,10,${held * smooth(n / 0.6)})`;
     g.fillRect(0, 0, W, H);
-    const g2 = g.createLinearGradient(0, H - 120, 0, H);
-    g2.addColorStop(0, 'rgba(10,10,14,0)');
-    g2.addColorStop(1, 'rgba(10,10,14,.75)');
-    g.fillStyle = g2;
-    g.fillRect(0, H - 120, W, 120);
-    const l = lines.find((l) => l.who === 'interviewer');
-    if (t > l.t && t < l.t + l.seconds) {
-      g.strokeStyle = '#7bd88f';
-      g.lineWidth = 8;
-      g.stroke(rr(8, 8, W - 16, H - 16, 18));
-    }
   }
   async function appWindow(s, t, n) {
     const r = rec(s.app.rec),
@@ -169,19 +179,20 @@ window.runTour = async (job) => {
     const crop = cue.crop ?? [0, 0, 1, 1];
     const sw = img.width * crop[2],
       sh = img.height * crop[3];
-    const w = s.app.width ?? (s.call ? 1180 : 1090),
+    const w = s.app.width ?? 1090,
       h = (w * sh) / sw;
-    const x0 = s.app.side === 'right' ? W - w - 60 : 60,
-      y = s.call ? 70 : (H - h) / 2 - 20;
+    const x0 = s.app.x ?? (s.app.side === 'right' ? W - w - 60 : 60),
+      y = s.app.y ?? (H - h) / 2 - 20;
     const x = x0 + (s.app.side === 'right' ? 1 : -1) * (1 - k) * 260;
     const glow = 0.82 + 0.18 * Math.sin(t * 2.1);
+    const p = rr(x, y, w, h, 20);
     g.save();
+    desktop.around(p);
     g.globalAlpha = k;
     g.shadowColor = 'rgba(0,0,0,.75)';
     g.shadowBlur = 90;
     g.shadowOffsetY = 34;
     g.fillStyle = '#0c0c0e';
-    const p = rr(x, y, w, h, 20);
     g.fill(p);
     g.shadowOffsetY = 0;
     g.shadowColor = `rgba(255,140,45,${0.9 * glow})`;
@@ -189,7 +200,9 @@ window.runTour = async (job) => {
     g.fill(p);
     g.shadowBlur = 24;
     g.fill(p);
-    g.shadowColor = 'transparent';
+    g.restore();
+    g.save();
+    g.globalAlpha = k * (s.app.opacity ?? 1);
     g.clip(p);
     g.imageSmoothingQuality = 'high';
     g.drawImage(img, img.width * crop[0], img.height * crop[1], sw, sh, x, y, w, h);

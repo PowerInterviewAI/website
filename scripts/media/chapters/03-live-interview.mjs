@@ -1,8 +1,10 @@
 import { LIVE, account, bubble, css, home, liveAnswer, named, startLive } from './sample.mjs';
 
 export const CALL = {
-  desk: { width: 1440, height: 810 },
-  window: { width: 860, height: 620, x: 30, y: 40 },
+  desk: { width: 1500, height: 844 },
+  window: { width: 860, height: 600, x: 40, y: 88 },
+  // See-through enough to show that the call goes on behind it.
+  config: { liveOpacity: 0.75 },
 };
 export default {
   id: '03-live-interview',

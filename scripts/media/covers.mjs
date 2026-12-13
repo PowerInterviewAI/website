@@ -70,7 +70,7 @@ const jobs = {
       `<style>
         .photo{position:absolute;inset:0;background:url(${uri(join(work, 'clip/h_report/0110.jpg'))}) 50% 40%/cover}
         .hold{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,6,8,.82),rgba(10,6,8,.5) 46%,rgba(10,6,8,0) 66%)}
-        .app{position:absolute;left:84px;top:150px;width:1130px;border-radius:20px;overflow:hidden;${GLOW}}.app img{width:100%}
+        .app{position:absolute;left:84px;top:150px;width:1130px;border-radius:20px;overflow:hidden;${GLOW}}.app img{width:100%;opacity:.8}
       </style><div class="photo"></div><div class="hold"></div><div class="app"><img src="${uri(rec('docs-app', 'overview'))}"></div>`,
       1920,
       1080,

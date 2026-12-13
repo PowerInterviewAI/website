@@ -73,7 +73,8 @@ export const lines = [
     show: null,
   },
 ];
-/** Pictures. `clip` fills the frame; `app` floats a recorded window over it. */
+/** Pictures. `clip` fills the frame; `app` floats a recorded window over it,
+ *  and `call` or `desk` put a call or a page on screen behind that window. */
 export const shots = [
   { t: 0, clip: 'h_night', night: true, zoom: [1.08, 1.0], clock: '23:04' },
   { t: 5.0, clip: 'h_mirror', night: true, zoom: [1.0, 1.1] },
@@ -95,13 +96,32 @@ export const shots = [
   { t: 24.2, clip: 'h_report', zoom: [1.04, 1.16] },
   { t: DROP, clip: 'h_walk', zoom: [1.12, 1.0], big: 'Next morning' },
   { t: b(8), clip: 'h_call', zoom: [1.0, 1.06], fx: 0.5 },
-  { t: b(15.5), call: true, app: { rec: '03-live-interview', at: 'liveAsk', side: 'left' } },
+  {
+    t: b(15.5),
+    call: true,
+    app: {
+      rec: '03-live-interview',
+      at: 'liveAsk',
+      side: 'left',
+      x: 51,
+      y: 112,
+      width: 1100,
+      opacity: 0.75,
+    },
+  },
   { t: b(40), clip: 'm_code', zoom: [1.06, 1.0] },
   {
     t: b(48.5),
-    clip: 'm_solve',
-    back: true,
-    app: { rec: '05-coding-round-stealth', at: 'code', side: 'right', full: true },
+    desk: 'code-top2',
+    app: {
+      rec: '05-coding-round-stealth',
+      at: 'code',
+      side: 'left',
+      x: 14,
+      y: 225,
+      width: 1008,
+      opacity: 0.75,
+    },
   },
   { t: b(58.5), clip: 'r_developer', tag: 'Developer' },
   { t: b(60.5), clip: 'r_nurse', tag: 'Nurse' },
