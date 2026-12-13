@@ -135,7 +135,7 @@ p{font-size:min(calc(var(--u)*5),4.1cqi);line-height:1.4;font-weight:500;color:#
   font-size:min(calc(var(--u)*3.9),2.3cqi);font-weight:600;line-height:1.25;box-shadow:0 0 0 1px rgba(60,30,10,.1)}
 .app{position:absolute;right:${app.right}px;bottom:${app.bottom}px;width:${app.w}px;border-radius:${app.w * 0.026}px;overflow:hidden;
   box-shadow:0 0 0 ${app.w * 0.006}px #ffa550,0 0 ${app.w * 0.07}px ${app.w * 0.012}px rgba(255,135,35,.75),0 ${app.w * 0.07}px ${app.w * 0.17}px rgba(40,15,0,.5)}
-.app img{display:block;width:100%}
+.app img{display:block;width:100%;opacity:.84}
 </style></head><body><img class="photo" src="${PHOTO}" alt="">${photo.top ? `<svg width="0" height="0" style="position:absolute"><filter id="smooth" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="14 0"/></filter></svg><img class="photo wall" src="${PHOTO}" alt="">` : ''}<div class="sun"></div>
 <div class="safe">
   <main class="copy">
