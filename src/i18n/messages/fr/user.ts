@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'Paiements',
     security: 'Sécurité',
     signOut: 'Se déconnecter',
+    signOutFailed:
+      'La déconnexion a échoué, vous êtes toujours connecté. Vérifiez votre connexion et réessayez.',
   },
   fields: {
     passwordHint: 'Au moins {min} caractères.',
@@ -46,6 +48,9 @@ export const user: User = {
     invalidCode: 'Ce code est erroné ou a expiré. Demandez-en un nouveau.',
     disposableEmail:
       'Les adresses e-mail temporaires ou jetables ne sont pas acceptées. Utilisez une adresse permanente.',
+    emailTaken: 'Cette adresse e-mail a déjà un compte. Connectez-vous.',
+    emailTakenAs:
+      'Cette boîte mail a déjà un compte, enregistré avec {email}. Connectez-vous avec cette adresse.',
     currentPasswordWrong: 'Votre mot de passe actuel est incorrect.',
     invalidEmail: 'Saisissez une adresse e-mail valide.',
   },

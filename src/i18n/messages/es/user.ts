@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'Pagos',
     security: 'Seguridad',
     signOut: 'Cerrar sesión',
+    signOutFailed:
+      'No pudimos cerrar la sesión, así que sigue abierta. Revisa tu conexión e inténtalo de nuevo.',
   },
   fields: {
     passwordHint: 'Al menos {min} caracteres.',
@@ -46,6 +48,9 @@ export const user: User = {
     invalidCode: 'El código es incorrecto o ha caducado. Solicita uno nuevo.',
     disposableEmail:
       'No se aceptan direcciones de correo temporales o desechables. Usa una dirección permanente.',
+    emailTaken: 'Este correo ya tiene una cuenta. Inicia sesión.',
+    emailTakenAs:
+      'Este buzón ya tiene una cuenta, registrada como {email}. Inicia sesión con esa dirección.',
     currentPasswordWrong: 'Tu contraseña actual es incorrecta.',
     invalidEmail: 'Escribe un correo electrónico válido.',
   },

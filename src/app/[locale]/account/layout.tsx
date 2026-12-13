@@ -3,6 +3,7 @@ import React from 'react';
 import Container from '@/components/Container';
 import { PageChrome } from '@/components/PageChrome';
 import { AccountFooter } from '@/components/user/AccountFooter';
+import { AccountGuard } from '@/components/user/AccountGuard';
 import { UserNav } from '@/components/user/UserNav';
 import { UserMessagesProvider } from '@/i18n/UserMessagesProvider';
 import { getUserMessages } from '@/i18n/messages';
@@ -21,6 +22,7 @@ export default async function UserLayout({
 
   return (
     <UserMessagesProvider messages={getUserMessages(locale)}>
+      <AccountGuard />
       <PageChrome footer={<AccountFooter />} showStickyBar={false}>
         <Container className="py-8 md:py-12">
           <div className="grid gap-6 lg:grid-cols-[13rem_1fr] lg:gap-10">

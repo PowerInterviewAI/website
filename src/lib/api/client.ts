@@ -21,6 +21,10 @@ import type {
  */
 const BASE = ENV.apiBaseUrl.replace(/\/+$/, '');
 
+// A server that accepts the connection and never answers would otherwise hold a form's spinner up for
+// good. Longer than the backend waits on its own upstreams.
+const TIMEOUT_MS = 45_000;
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
@@ -32,13 +36,21 @@ export class ApiError extends Error {
     this.code = code;
   }
 
-  /** No HTTP answer at all: offline, DNS, a CORS refusal or a dead server. */
+  /** No HTTP answer at all: offline, DNS, a CORS refusal, a dead server or a timeout. */
   get isNetwork(): boolean {
     return this.status === 0;
   }
 
   get isUnauthorized(): boolean {
     return this.status === 401;
+  }
+
+  /**
+   * The request may have been carried out even though it failed here: the answer was lost, or the
+   * server broke after doing the work. Repeating a one-time step then reports a false failure.
+   */
+  get isAmbiguous(): boolean {
+    return this.isNetwork || this.status >= 500 || this.code === 'BAD_RESPONSE';
   }
 }
 
@@ -87,6 +99,7 @@ async function request<T>(
   body?: unknown
 ): Promise<T> {
   let response: Response;
+  let text = '';
   try {
     response = await fetch(`${BASE}${path}`, {
       method,
@@ -94,14 +107,15 @@ async function request<T>(
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: 'no-store',
+      signal: AbortSignal.timeout?.(TIMEOUT_MS),
     });
+    // Inside the same guard: a connection can also drop between the headers and the body.
+    if (response.ok) text = await response.text();
   } catch {
     throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
   }
   if (!response.ok) throw await toApiError(response);
   if (slidesSession(path)) refreshSignedIn();
-  if (response.status === 204) return undefined as T;
-  const text = await response.text();
   if (!text) return undefined as T;
   try {
     return JSON.parse(text) as T;

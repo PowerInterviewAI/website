@@ -17,7 +17,10 @@ export function useSignedIn(): boolean | null {
     window.addEventListener(SIGNED_IN_EVENT, update);
     // Another tab signing in or out changes the cookie without an event here.
     window.addEventListener('focus', update);
+    // Back to a page the browser kept as it was, from before a sign-in or sign-out.
+    window.addEventListener('pageshow', update);
     return () => {
+      window.removeEventListener('pageshow', update);
       window.removeEventListener(SIGNED_IN_EVENT, update);
       window.removeEventListener('focus', update);
     };

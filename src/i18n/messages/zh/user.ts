@@ -19,6 +19,7 @@ export const user: User = {
     billing: '付款',
     security: '安全',
     signOut: '退出登录',
+    signOutFailed: '退出登录失败，你仍处于登录状态。请检查网络后重试。',
   },
   fields: {
     passwordHint: '至少 {min} 个字符。',
@@ -45,6 +46,8 @@ export const user: User = {
     inactiveAccount: '此账户已停用。请联系支持团队。',
     invalidCode: '验证码错误或已过期。请重新获取。',
     disposableEmail: '不接受临时或一次性邮箱地址。请使用常用的邮箱地址。',
+    emailTaken: '该邮箱已有账户，请直接登录。',
+    emailTakenAs: '该收件箱已有账户，注册邮箱为 {email}。请使用该地址登录。',
     currentPasswordWrong: '当前密码不正确。',
     invalidEmail: '请输入有效的邮箱地址。',
   },

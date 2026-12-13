@@ -25,6 +25,8 @@ export const CodeStep: React.FC<{
   onResend: () => Promise<void>;
   onChangeEmail: () => void;
   changeEmailLabel: string;
+  /** Back here because the verified code ran out: say so, and let a new one be sent at once. */
+  expired?: boolean;
 }> = ({
   notice,
   verifyLabel,
@@ -33,17 +35,20 @@ export const CodeStep: React.FC<{
   onResend,
   onChangeEmail,
   changeEmailLabel,
+  expired = false,
 }) => {
   const t = useUserMessages();
   const id = useId();
   const [code, setCode] = useState('');
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(expired ? t.errors.invalidCode : null);
   const [info, setInfo] = useState<string | null>(null);
-  // The first email has only just gone out.
+  // The first email has only just gone out, unless the reader is back because its code expired.
   const cooldown = useCooldown(RESEND_COOLDOWN_SECONDS);
   const startCooldown = cooldown.start;
-  useEffect(() => startCooldown(), [startCooldown]);
+  useEffect(() => {
+    if (!expired) startCooldown();
+  }, [expired, startCooldown]);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -51,7 +56,8 @@ export const CodeStep: React.FC<{
     setError(null);
     setInfo(null);
     try {
-      await onVerify(code.trim());
+      // A code has no spaces in it, but a mail client can wrap it over several lines.
+      await onVerify(code.replace(/\s+/g, ''));
     } catch (err) {
       setError(errorMessage(t, err));
       setPending(false);

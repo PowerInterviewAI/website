@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'お支払い',
     security: 'セキュリティ',
     signOut: 'ログアウト',
+    signOutFailed:
+      'ログアウトできませんでした。まだログインしたままです。接続を確認してもう一度お試しください。',
   },
   fields: {
     passwordHint: '{min} 文字以上。',
@@ -47,6 +49,9 @@ export const user: User = {
       'コードが間違っているか、有効期限が切れています。新しいコードをリクエストしてください。',
     disposableEmail:
       '一時的なメールアドレスや使い捨てのメールアドレスは使用できません。普段お使いのメールアドレスを使用してください。',
+    emailTaken: 'このメールアドレスのアカウントはすでにあります。ログインしてください。',
+    emailTakenAs:
+      'この受信箱のアカウントは {email} ですでに登録されています。そのアドレスでログインしてください。',
     currentPasswordWrong: '現在のパスワードが正しくありません。',
     invalidEmail: '有効なメールアドレスを入力してください。',
   },

@@ -33,7 +33,7 @@ import { ACCOUNT_NAV } from './accountNav';
 export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
   const t = useMessages().userChrome.menu;
   const signedIn = useSignedIn();
-  const { signOut, pending } = useSignOut();
+  const { signOut, pending, failed } = useSignOut();
   const [me, setMe] = useState<Me | null>(null);
 
   const loading = useRef(false);
@@ -117,6 +117,9 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
           <LogOut />
           {t.signOut}
         </DropdownMenuItem>
+        <p role="alert" className="max-w-56 px-2 text-xs text-destructive [&:not(:empty)]:py-1.5">
+          {failed ? t.signOutFailed : null}
+        </p>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -126,7 +129,7 @@ export const UserMenu: React.FC<{ className?: string }> = ({ className }) => {
 export const UserMenuLinks: React.FC<{ onNavigate?: () => void }> = ({ onNavigate }) => {
   const t = useMessages().userChrome.menu;
   const signedIn = useSignedIn();
-  const { signOut, pending } = useSignOut();
+  const { signOut, pending, failed } = useSignOut();
 
   if (signedIn === null) return null;
 
@@ -153,13 +156,16 @@ export const UserMenuLinks: React.FC<{ onNavigate?: () => void }> = ({ onNavigat
         variant="ghost"
         disabled={pending}
         onClick={() => {
-          onNavigate?.();
-          void signOut();
+          // The menu stays open until it has worked, since that is where a failure is said.
+          void signOut().then((done) => done && onNavigate?.());
         }}
       >
         <LogOut />
         {t.signOut}
       </Button>
+      <p role="alert" className="text-center text-xs text-destructive">
+        {failed ? t.signOutFailed : null}
+      </p>
     </div>
   );
 };

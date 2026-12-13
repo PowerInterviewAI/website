@@ -24,6 +24,8 @@ export const user = {
     billing: 'Billing',
     security: 'Security',
     signOut: 'Sign out',
+    signOutFailed:
+      "Couldn't sign you out, so you are still signed in. Check your connection and try again.",
   },
   fields: {
     passwordHint: 'At least {min} characters.',
@@ -51,6 +53,9 @@ export const user = {
     invalidCode: 'That code is wrong or has expired. Request a new one.',
     disposableEmail:
       'Temporary or disposable email addresses are not accepted. Please use a permanent email address.',
+    emailTaken: 'This email already has an account. Sign in instead.',
+    emailTakenAs:
+      'This inbox already has an account, registered as {email}. Sign in with that address.',
     currentPasswordWrong: 'Your current password is incorrect.',
     invalidEmail: 'Enter a valid email address.',
   },

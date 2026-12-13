@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { ROUTES } from '@/config/routes';
 import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
@@ -14,7 +14,7 @@ import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib
 import { isMalformedEmail } from '@/lib/email';
 
 import { UserFacingError, errorMessage } from '../errors';
-import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
+import { Field, FormAlert, PasswordField, PasswordRule, SubmitButton } from '../form';
 import { formatNodes } from '../formatNodes';
 import { AuthCard } from './AuthCard';
 import { CodeStep } from './CodeStep';
@@ -35,6 +35,9 @@ export const SignUpForm: React.FC = () => {
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  // Kept here so an expired code does not cost the reader what they had typed.
+  const [name, setName] = useState('');
+  const [codeExpired, setCodeExpired] = useState(false);
 
   // Checked here, before the request: a malformed address can only come back as a 422, and the
   // endpoint is rate limited per caller.
@@ -42,6 +45,11 @@ export const SignUpForm: React.FC = () => {
     const address = email.trim();
     if (isMalformedEmail(address)) throw new UserFacingError(t.errors.invalidEmail);
     await api.sendVerificationCode(address);
+  };
+
+  const toCode = () => {
+    setCodeExpired(false);
+    setStep('code');
   };
 
   return (
@@ -64,12 +72,7 @@ export const SignUpForm: React.FC = () => {
       }
     >
       {step === 'email' && (
-        <EmailStep
-          email={email}
-          onEmail={setEmail}
-          onSent={() => setStep('code')}
-          send={sendCode}
-        />
+        <EmailStep email={email} onEmail={setEmail} onSent={toCode} send={sendCode} />
       )}
       {step === 'code' && (
         <CodeStep
@@ -78,12 +81,13 @@ export const SignUpForm: React.FC = () => {
           verifyingLabel={t.signUp.verifying}
           changeEmailLabel={t.signUp.changeEmail}
           onChangeEmail={() => setStep('email')}
+          expired={codeExpired}
           onResend={sendCode}
           onVerify={async (value) => {
             try {
               await api.verifyEmailCode(email.trim(), value);
             } catch (err) {
-              throw err instanceof ApiError && err.isUnauthorized
+              throw err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE'
                 ? new UserFacingError(t.signUp.invalidCode)
                 : err;
             }
@@ -96,9 +100,14 @@ export const SignUpForm: React.FC = () => {
         <DetailsStep
           email={email.trim()}
           code={code}
+          name={name}
+          onName={setName}
           onDone={finish}
           onCreated={() => toSignIn('created')}
-          onCodeExpired={() => setStep('code')}
+          onCodeExpired={() => {
+            setCodeExpired(true);
+            setStep('code');
+          }}
         />
       )}
     </AuthCard>
@@ -153,13 +162,16 @@ const EmailStep: React.FC<{
 const DetailsStep: React.FC<{
   email: string;
   code: string;
+  name: string;
+  onName: (value: string) => void;
   onDone: () => void;
   onCreated: () => void;
   /** The verified code ran out while the form was being filled in: back to where a new one is sent. */
   onCodeExpired: () => void;
-}> = ({ email, code, onDone, onCreated, onCodeExpired }) => {
+}> = ({ email, code, name, onName, onDone, onCreated, onCodeExpired }) => {
   const t = useUserMessages();
-  const [name, setName] = useState('');
+  // An earlier try may have created the account before its answer was lost.
+  const maybeCreated = useRef(false);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [mismatch, setMismatch] = useState(false);
@@ -194,6 +206,17 @@ const DetailsStep: React.FC<{
     } catch (err) {
       if (err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE')
         return onCodeExpired();
+      if (err instanceof ApiError && err.isAmbiguous) maybeCreated.current = true;
+      // "Already registered" after a lost answer is most likely this very sign-up. The password
+      // settles it: if it signs in, the account is theirs and there is nothing to report.
+      if (maybeCreated.current && err instanceof ApiError && err.code === 'CONFLICT') {
+        try {
+          await api.login(email, password);
+          return onDone();
+        } catch {
+          // Someone else's, or an older account: the message below says it exists.
+        }
+      }
       setError(errorMessage(t, err));
       setPending(false);
       return;
@@ -220,7 +243,7 @@ const DetailsStep: React.FC<{
         required
         maxLength={MAX_USERNAME_LENGTH}
         value={name}
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => onName(e.target.value)}
       />
       <PasswordField
         label={t.fields.password}
@@ -228,7 +251,11 @@ const DetailsStep: React.FC<{
         autoComplete="new-password"
         required
         minLength={MIN_PASSWORD_LENGTH}
-        hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+        hint={
+          <PasswordRule met={password.length >= MIN_PASSWORD_LENGTH}>
+            {format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+          </PasswordRule>
+        }
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

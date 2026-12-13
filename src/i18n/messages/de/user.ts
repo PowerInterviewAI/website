@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'Zahlungen',
     security: 'Sicherheit',
     signOut: 'Abmelden',
+    signOutFailed:
+      'Abmelden hat nicht geklappt, du bist noch angemeldet. Prüfe deine Verbindung und versuche es erneut.',
   },
   fields: {
     passwordHint: 'Mindestens {min} Zeichen.',
@@ -46,6 +48,9 @@ export const user: User = {
     invalidCode: 'Der Code ist falsch oder abgelaufen. Fordere einen neuen an.',
     disposableEmail:
       'Temporäre oder Wegwerf-E-Mail-Adressen werden nicht akzeptiert. Bitte verwende eine dauerhafte E-Mail-Adresse.',
+    emailTaken: 'Für diese E-Mail gibt es schon ein Konto. Melde dich stattdessen an.',
+    emailTakenAs:
+      'Für dieses Postfach gibt es schon ein Konto mit der Adresse {email}. Melde dich damit an.',
     currentPasswordWrong: 'Dein aktuelles Passwort ist falsch.',
     invalidEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   },
