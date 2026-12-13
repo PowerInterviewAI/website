@@ -38,7 +38,7 @@ export default {
   zoom: 1.05,
   window: { width: 900, height: 660, x: 680, y: 110 },
   behind: page,
-  config: { hintOnlyMode: true, liveOpacity: 0.75 },
+  config: { hintOnlyMode: true, liveOpacity: 0.85 },
   answer: ({ kind }) =>
     kind === 'action'
       ? ANSWER
