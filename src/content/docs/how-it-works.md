@@ -1,6 +1,6 @@
 # How It Works
 
-This page explains the high-level architecture of Power Interview AI: what runs on your machine, what runs in the cloud, and how core features are delivered in real time.
+How Power Interview AI works under the hood: what runs on your machine, what runs in the cloud, and how audio becomes transcripts, suggestions and reports.
 
 ---
 
@@ -29,7 +29,7 @@ The desktop app is built with Electron + React and includes:
 - Authentication and account management
 - Configuration storage (profile, CV, context, preferences)
 - Live session state (running status, transcript, suggestions, captures)
-- UI panels for transcription, reply suggestions, and code suggestions
+- UI panels for live suggestions (with the interviewer's questions) and triggered suggestions
 - Stealth mode and hotkey-driven controls
 
 ---
@@ -41,7 +41,7 @@ During a session, the app captures:
 - Your microphone input
 - System audio loopback (interviewer audio)
 
-Both streams are sent for real-time transcription. Partial and final transcript updates are reflected in the UI as they arrive.
+Both streams are sent for real-time transcription. The interviewer's words appear on screen as they arrive; yours are kept for the suggestions and the saved report.
 
 The interview language is a property of these two connections, not of the audio device, which is why the two settings behave differently while a session is running. Changing the **microphone** replaces the audio source feeding an existing connection, so nothing reconnects and the transcript is unbroken. Changing the **language** requires both channels to be re-opened against the speech model for that language, which costs a second or two.
 
@@ -59,7 +59,7 @@ Not every interviewer turn needs an answer. Before a request is made, the app cl
 
 ### Code Suggestions
 
-When you capture screenshots, the app sends them to the code suggestion service, then streams generated responses into the code panel with formatting.
+When you capture screenshots, the app sends them to the code suggestion service, then streams the answer into the Triggered Suggestions panel with formatting.
 
 ---
 
@@ -82,10 +82,11 @@ Persistent local data includes:
 
 - Login/session tokens
 - User preferences (theme, app language, selected devices, UI behavior)
+- Your password, only if you tick **Remember me**, encrypted with your operating system's key store
 
 Your profile information (name, CV, context) is not kept locally: it is saved to your account and pulled when you sign in.
 
-Session transcript/suggestion content is retained in memory for the active app session and exported only when requested.
+Session transcript/suggestion content is retained in memory for the active app session and exported only when requested. Screenshots are held on our servers only temporarily and deleted within six hours.
 
 ---
 
@@ -94,14 +95,14 @@ Session transcript/suggestion content is retained in memory for the active app s
 1. User clicks **Start live assistant** on the home screen
 2. App validates required configuration
 3. Audio capture and transcription begin
-4. Transcript and suggestions stream live into the UI
-5. User clicks **Stop** (or presses the stop hotkey)
-6. Session stops; **Stop** offers to save the interview and returns to the home screen, while the hotkey stops without a prompt
+4. The interviewer's questions and the suggestions stream live into the UI
+5. User clicks **Stop** or presses the stop hotkey
+6. Session stops, and the app offers to save the interview and returns to the home screen
 
 ---
 
 ## Plans
 
-Every account starts with 15 free minutes on the Lite model, with every feature. A subscription - $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month) - gives you unlimited live and mock interviews on the Max model. Passes are prepaid in coins and never renew on their own; buying another while one is running adds its time after the current end date.
+Every account starts with 15 free minutes on the Lite model, with every feature. A subscription - $25 for a month, $60 for a quarter ($20 a month), or $180 for a year ($15 a month) - gives you unlimited live and mock interviews on the Max model. Passes are prepaid in cryptocurrency and never renew on their own; buying another while one is running adds its time after the current end date.
 
 On the free trial, live and mock sessions spend it by the minute, from the first word to the end of the session. Any session needs at least a minute of free time to start, the app warns at five minutes and at one minute left, and a session stops when the free time runs out - a mock interview still delivers its report. Subscribers are never metered.

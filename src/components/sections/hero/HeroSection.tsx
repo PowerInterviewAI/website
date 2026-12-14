@@ -85,7 +85,7 @@ export const HeroSection: React.FC<{ locale: Locale }> = ({ locale }) => {
               variant="link"
               size="sm"
               placement="hero"
-              className="h-auto px-0 text-muted-foreground hover:text-foreground"
+              className="h-auto max-w-full whitespace-normal px-0 text-left text-muted-foreground hover:text-foreground"
             >
               <Download />
               {t.account.thenDownload}

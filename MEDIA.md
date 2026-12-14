@@ -12,9 +12,8 @@ public/
   media/
     demos/                            Product demos and their posters
     tutorials/                        Narrated video tutorials and their posters
-    lifestyle/                        Generated ambient practice loop
+    lifestyle/                        Ambient practice loop
     roles/                            Role videos: generated person + real UI
-    testimonials/                     Testimonial avatars
     docs/
       app/                            App screenshots
       mock/                           Mock interview screenshots
@@ -34,81 +33,92 @@ public/
   An embedded `.mp4` needs a poster entry in `VIDEO_POSTERS` (a tutorial's `.webp` beside it is
   found by name).
 
+## How the product media is made
+
+Everything that shows the app is recorded from the real desktop app in `../client-app` by
+`scripts/media/`. The app runs unmodified, in a window parked outside the display, against a local
+stand-in for the backend (`studio/backend.mjs`) with a fictional sample account, so nothing on the
+machine is touched and no real call or account is involved. A chapter in `chapters/` is a script:
+what is said, what is clicked and which keys are pressed. The compositor then draws the cursor, the
+zooms, the call behind the window, the subtitles and the cards, and lights the app as the overlay.
+
+```bash
+export MEDIA_WORK=<scratch folder>             # recordings, voices, clips and renders, never committed
+export DEEPGRAM_ENV=<file with DEEPGRAM_API_KEY> # read at run time only
+node scripts/media/build-app.mjs               # builds ../client-app into $MEDIA_WORK/app
+scripts/media/speak.sh 03-live-interview       # narration and call voices
+scripts/media/record.sh 03-live-interview
+node scripts/media/make.mjs 03-live-interview 5,20,60   # three frames, to check
+node scripts/media/make.mjs 03-live-interview           # $MEDIA_WORK/out/03-live-interview.mp4
+```
+
+A recording is timed to its voices, so after a change to what is said, speak and record again.
+Re-record when the app's interface changes.
+
+| Files                                                   | Chapter                                      |
+| ------------------------------------------------------- | -------------------------------------------- |
+| `tutorials/NN-<slug>.mp4` + `.webp`                     | `NN-<slug>`                                  |
+| `demos/{live,mock,coding}.mp4` + `.webp` (silent loops) | `demo-*`                                     |
+| `docs/app/*`, `docs/mock/*`, `demos/report.webp`        | `docs-app`, `docs-setup`                     |
+| `roles/*`                                               | `role-*`, then `role.py`                     |
+| `demos/tour.mp4`                                        | `tour/make.mjs`, from chapters 03, 05 and 07 |
+| `demos/tour.webp`, `docs/export/example.png`            | `covers.mjs`                                 |
+
+`demos/live-call.webp` is the same picture as `docs/images/live-interview.jpg` in the app's repository: the
+app at 75% over a video call in a real browser window.
+
+**Voices** are Deepgram Flux, chosen per role and language in `studio/clips.mjs`. Every line is
+transcribed back by Deepgram, which gives the word times for the subtitles and reports a line that
+was not said as written. **Music** was generated locally with ACE-Step 1.5.
+
 ## Video tutorials
 
-`media/tutorials/NN-<slug>.mp4` are the twelve narrated tutorials on `/docs/video-tutorials` (the ten English
-ones, then the live interview again in Spanish and Japanese, `11-live-interview-es` and
-`12-live-interview-ja`, narrated and subtitled in that language), three of
-which are also embedded in the Live Interview and Mock Interview docs. They are screen recordings of
-the real desktop app driven by the real mouse and keyboard against a local backend with sample
-accounts (the recorder at `scripts/videos/client-app/` in the pia-diary repo, not this one), with Deepgram narration and
-burned-in subtitles. Re-encoded for the web at 1280x720, H.264 CRF 30, mono AAC 64k, faststart.
-Each `NN-<slug>.webp` is the frame of the video's opening card, used as its poster.
-
-## Product demos and screenshots
-
-`media/demos/*` and most of `media/docs/{app,mock}/*` come from the real client renderer with its
-Electron bridge replaced by scripted sample data. The UI is real, but no backend or live call is
-involved.
-
-Start the renderer in `../client-app`:
-
-```bash
-pnpm exec vite --port 15173 --strictPort
-```
-
-Then run one of these from this repo:
-
-```bash
-node scripts/demo-videos/record.mjs <output-dir> record
-node scripts/demo-videos/capture-docs.mjs public/media/docs
-```
-
-Sessions are defined in `scripts/demo-videos/scenes.mjs`.
+`media/tutorials/NN-<slug>.mp4` are the twelve narrated tutorials on `/docs/video-tutorials`: ten in
+English, then the live interview again in Spanish and Japanese, with the call, the narration and the
+subtitles in that language. Four are also embedded in the docs: 03, 05 and 06 in Live Interview, 07 in Mock Interview.
+1920x1080, 30 fps, burned-in subtitles. Each `.webp` is the opening card, used as the poster. Their
+order and titles are repeated in `hero/constants.ts` and `hero.demo.tutorials`.
 
 ## Tour video
 
-`media/demos/tour.mp4` is the 90-second narrated ad, played by `TourPlayer` in the hero
-(click to play, with sound; nothing downloads before that). Its app UI is the real renderer with
-sample data; the two leads and the role portraits are fictional people generated in ComfyUI
-(Qwen Image Edit 2511 without the Lightning LoRA for photorealism, Wan 2.2 for motion), and the
-narration is Kokoro-82M. The copy beside it says so, and it must never be captioned as customers.
-`media/demos/tour.webp` is the cover, built by `scripts/tour-cover/cover.html`: the real mock
-report and live session windows (labelled Before / During) beside the presenter, with no headline
-because it sits under the hero's `h1`. `TourPlayer` centres its play button on the empty middle of
-the live window, so re-place the button if the cover layout changes. Production files, prompts,
-seeds and the full report live in `../pia-advertise/2026-11-26/assets/ad-90s/`. Its last 17 seconds (offer and end card) were rebuilt on 2026-12-09 for the 15-minute trial and state no trial length (`ad-90s/source/ending/`).
+`media/demos/tour.mp4` is the 90-second film played by `TourPlayer` in the hero (click to play, with
+sound; nothing downloads before that). `tour/story.mjs` holds its lines, shots and times, which are
+cut to the music. Live help is only ever described as something for interviews where AI tools are
+allowed. `media/demos/tour.webp` is its cover. `TourPlayer` centres its play button, so the cover
+keeps that spot free of faces and text.
 
-## Open Graph image
+## Link preview and social banners
 
-`brand/open-graph.png` is 1200x630 and is rendered from the real report screenshot by
-`node scripts/generate-og.mjs`. Re-run it when the language count or the report screen changes.
-Social platforms cache this image by URL, so a replacement may take time to appear on links that
-were already shared.
+`node scripts/generate-social.mjs [name...]` renders `public/brand/open-graph.jpg` (1200x630, the
+link preview) and `brand/social/*.png` (outside `public/`, since the site never serves them): the
+banners for X, LinkedIn (profile and company page), Facebook and YouTube, the GitHub social preview
+and the Product Hunt gallery. Each platform's size and safe area is listed at the top of the script.
+The app window in them is `docs/app/overview.jpg`; the photograph is `brand/photos/card.jpg`. Re-run it
+when the hero copy, the language count or that screenshot changes. Platforms cache the link preview
+by URL, so a replacement may take time to appear on links that were already shared.
 
-## Social covers
+## People
 
-`brand/social/*.png` (outside `public/`, since the site never serves them) are the profile
-banners for X, LinkedIn (profile and company page), Facebook, YouTube, the GitHub social preview
-and the Product Hunt gallery. `node scripts/generate-covers.mjs [name...]` renders them from the
-same real screenshots as the Open Graph card; each platform's size and safe area is listed at the
-top of the script. Both scripts share `scripts/lib/render-html.mjs`. Re-run them together when the
-hero copy or the language count changes.
+The stories are fictional, and so is everyone in the videos, the role clips and
+`media/lifestyle/*`. They were generated locally in ComfyUI: Qwen Image Edit 2511 for the still, a
+Z-Image Turbo pass for camera-like skin and light, Wan 2.2 for motion and FILM for 30 fps. A picture
+that does not pass for a photograph is thrown away. Different pictures show different people, and
+every tutorial has its own presenter; only the tour's lead comes back, as the candidate in the
+recorded calls. Never caption anyone as a customer. The copy beside the tour says they are fictional.
 
-## Generated media
+The women are 22 and the men European, all good-looking, with clean skin that keeps its natural
+texture. Anything that looks airbrushed, or has a third-party logo in it, is shot again.
 
-`media/lifestyle/*` and the people in `media/roles/*` were generated locally in ComfyUI with Qwen
-Image Edit and Wan 2.2. They are fictional, so never caption them as customers or testimonials.
-The clips stay at Wan's native 16 fps because motion interpolation smeared fast hand movement.
+Over a call, a coding page or a whiteboard, the app window is recorded at a real opacity setting
+(75%, or 85% over the whiteboard's lines), so what is behind it shows through and the number on its
+control bar is true. `scripts/media/stage/` draws those pages inside a browser window with a taskbar
+below it, and `compose/desktop.js` puts the moving call into it. Never draw a panel behind the app
+window in the composition: it hides the opacity. Mock interviews are opaque, as they are in the app.
 
-Each role video overlays a recording of the real mock interview UI with sample data. Record it with
-`scripts/demo-videos/role-ui.mjs`, then combine it with `scripts/demo-videos/compose-roles.mjs`.
-Each role has a 16:9 desktop video and a 4:5 phone video.
+Behind the app the picture stays bright, so the dark window and its glow stand out. The app window
+is never narrow enough for its bottom bar to take a second row; the recorder refuses one that is.
 
-## Testimonials
+Stock footage may replace a generated clip only if its own page allows commercial use. On Mixkit
+most clips of people are under the Restricted licence, which does not.
 
-`media/testimonials/*.jpg` are fictional 700x900 phone-style selfies generated
-locally in ComfyUI (Qwen Image Edit 2511, Lightning 4-step, text-to-image), with
-light grain added in ffmpeg. They pair with the fictional entries in `src/config/testimonials.ts`,
-are used for a school demo and must never reach `main`. They currently render with no
-"Fictional example" badge (the `sample` flag that drove it was removed), so they read as real quotes.
+Each role has a 16:9 desktop video and a 4:5 phone video, both a 12-second loop.

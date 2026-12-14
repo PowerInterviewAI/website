@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Check } from 'lucide-react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { AmbientVideo } from '@/components/ui/ambient-video';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Reveal } from '@/components/ui/reveal';
@@ -37,9 +37,9 @@ export const PracticeSection: React.FC<{ locale: Locale }> = ({ locale }) => {
               </li>
             ))}
           </ul>
-          <DownloadCta size="lg" className="w-fit max-w-full" placement="practice">
+          <StartCta size="lg" className="w-fit max-w-full" placement="practice">
             {mockInterview.cta}
-          </DownloadCta>
+          </StartCta>
         </div>
 
         <Reveal className="min-w-0">

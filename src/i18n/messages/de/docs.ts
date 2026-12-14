@@ -13,6 +13,27 @@ export const docs: Docs = {
     menu: 'Doku-Menü',
     menuDialog: 'Dokumentationsmenü',
     close: 'Dokumentationsmenü schließen',
+    groups: { start: 'Erste Schritte', use: 'Die App nutzen', reference: 'Referenz und Hilfe' },
+  },
+  search: {
+    open: 'Doku durchsuchen',
+    placeholder: 'Anleitung, Tastenkürzel oder Fehler suchen',
+    close: 'Suche schließen',
+    all: 'Alle Anleitungen',
+    results: 'Suchergebnisse',
+    empty: 'Keine Treffer für „{query}“',
+    emptyHint: 'Versuch ein kürzeres englisches Wort oder frag uns direkt.',
+    failed:
+      'Die Suche konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.',
+  },
+  toc: 'Auf dieser Seite',
+  code: { copy: 'Code kopieren', copied: 'Kopiert' },
+  help: {
+    updated: 'Zuletzt aktualisiert: {date}',
+    title: 'Kommst du nicht weiter?',
+    body: 'Schreib uns, was passiert ist und welche Version du nutzt. Wir helfen dir weiter.',
+    email: 'Support per E-Mail',
+    discord: 'Auf Discord fragen',
   },
   pager: {
     label: 'Seitennavigation der Dokumentation',
@@ -22,10 +43,8 @@ export const docs: Docs = {
   },
   index: {
     title: 'Dokumentation',
-    description:
-      'Ein schneller Überblick über Anleitungen und Referenzen - klick auf eine Karte, um mehr zu lesen.',
-    noPreview: 'Keine Vorschau verfügbar.',
-    readMore: 'Weiterlesen →',
+    description: 'App installieren, Probeinterview führen, Live-Hilfe nutzen und Probleme lösen.',
+    popular: 'Häufige Probleme',
   },
   notFound: {
     heading: 'Diese Seite gibt es in der Doku nicht',

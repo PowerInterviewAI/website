@@ -2,10 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { DesktopLinkButton } from '@/components/sections/hero/DesktopLinkButton';
 import { useDevice } from '@/components/sections/hero/useDevice';
 import { SECTIONS } from '@/config/routes';
+import { useSignedIn } from '@/hooks/user/useSignedIn';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { cn } from '@/lib/utils';
 
@@ -14,12 +15,14 @@ const FOOTER_CLEARANCE_PX = 240;
 const ACTION = 'h-10 min-w-0 flex-1 px-3 text-sm';
 
 /**
- * Keeps the next step reachable on small screens, where the page is long.
+ * Keeps the next step reachable on small screens, where the page is long: the free account, or, for
+ * a signed-in reader on a phone, the download link sent to their computer.
  * It steps aside at the install section and the footer, so it never covers the
  * download options or the links at the end of the page.
  */
 export const StickyDownloadBar: React.FC = () => {
-  const t = useMessages().hero.download;
+  const { hero } = useMessages();
+  const signedIn = useSignedIn();
   const device = useDevice();
   const [visible, setVisible] = useState(false);
 
@@ -65,13 +68,20 @@ export const StickyDownloadBar: React.FC = () => {
       )}
     >
       <div className="mx-auto flex max-w-xl items-center gap-3">
-        <p className="shrink-0 text-xs font-medium text-muted-foreground">{t.stickyNote}</p>
-        {device === 'mobile' ? (
+        <p className="shrink-0 text-xs font-medium text-muted-foreground">
+          {hero.download.stickyNote}
+        </p>
+        {signedIn && device === 'mobile' ? (
           <DesktopLinkButton placement="sticky" size="sm" className={ACTION} />
         ) : (
-          <DownloadCta placement="sticky" size="sm" className={ACTION}>
-            <span className="truncate">{t.free}</span>
-          </DownloadCta>
+          <StartCta
+            placement="sticky"
+            size="sm"
+            className={ACTION}
+            signedInLabel={<span className="truncate">{hero.download.free}</span>}
+          >
+            <span className="truncate">{hero.account.create}</span>
+          </StartCta>
         )}
       </div>
     </div>

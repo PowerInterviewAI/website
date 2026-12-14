@@ -6,8 +6,8 @@ import { FooterSection, Header } from '@/components/sections';
 
 interface PageChromeProps {
   children: React.ReactNode;
-  /** The footer's download band. Off in the user area, which has its own download card. */
-  showFooterCta?: boolean;
+  /** Replaces the marketing footer and its sign-up band: the user area has a one-line one. */
+  footer?: React.ReactNode;
   /** The phone-width sticky download bar. Off where it would cover a form or a payment. */
   showStickyBar?: boolean;
 }
@@ -21,7 +21,7 @@ interface PageChromeProps {
 // browser - it is a Server Component again.
 export const PageChrome: React.FC<PageChromeProps> = ({
   children,
-  showFooterCta = true,
+  footer,
   showStickyBar = true,
 }) => (
   <div className="flex min-h-screen flex-col bg-background">
@@ -30,7 +30,7 @@ export const PageChrome: React.FC<PageChromeProps> = ({
     <main id="main" className="flex-1 scroll-mt-20">
       {children}
     </main>
-    <FooterSection showCta={showFooterCta} />
+    {footer ?? <FooterSection />}
     {showStickyBar && <StickyDownloadBar />}
   </div>
 );

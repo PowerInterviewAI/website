@@ -24,6 +24,8 @@ export const user = {
     billing: 'Billing',
     security: 'Security',
     signOut: 'Sign out',
+    signOutFailed:
+      "Couldn't sign you out, so you are still signed in. Check your connection and try again.",
   },
   fields: {
     passwordHint: 'At least {min} characters.',
@@ -51,6 +53,9 @@ export const user = {
     invalidCode: 'That code is wrong or has expired. Request a new one.',
     disposableEmail:
       'Temporary or disposable email addresses are not accepted. Please use a permanent email address.',
+    emailTaken: 'This email already has an account. Sign in instead.',
+    emailTakenAs:
+      'This inbox already has an account, registered as {email}. Sign in with that address.',
     currentPasswordWrong: 'Your current password is incorrect.',
     invalidEmail: 'Enter a valid email address.',
   },
@@ -146,7 +151,7 @@ export const user = {
     extend: 'Extend your pass',
     getPass: 'Get unlimited',
     renew: 'Renew your pass',
-    trialHint: 'A pass makes interviews unlimited and uses the strongest model.',
+    trialHint: 'A pass gives you unlimited interviews on the Max model.',
     expiredHint: 'Renew to get unlimited interviews back. Unused free time is kept.',
     downloadTitle: 'Get the desktop app',
     downloadBody: 'Interviews run in the Power Interview AI app on Windows and macOS.',
@@ -166,6 +171,24 @@ export const user = {
     nameRequired: 'Enter your name.',
     nameTooLong: 'Use a name of at most {max} characters.',
     nameHint: 'Up to {max} characters. Your sign-in email stays the same.',
+    start: {
+      title: 'Three steps to your first interview',
+      done: 'Done',
+      account: 'Create your account',
+      install: 'Install the desktop app',
+      installBody: 'Get it for Windows or macOS, then sign in with this account.',
+      practice: 'Run a mock interview',
+      practiceBody:
+        'Add your CV and the job description, answer out loud, and get a scored report.',
+      guide: 'Read the guide',
+    },
+    learn: {
+      title: 'Help and guides',
+      mock: 'Mock interview',
+      live: 'Live interview',
+      videos: 'Video tutorials',
+      fix: 'Fix a problem',
+    },
   },
   plans: {
     monthly: 'Monthly',
@@ -196,6 +219,12 @@ export const user = {
     } as PluralForms,
     pendingManyBody:
       'Continue one from your payment history below. A payment you do not finish expires on its own.',
+    howTitle: 'How paying works',
+    howSteps: [
+      'Choose a pass and the cryptocurrency you want to pay with.',
+      'Send the exact amount to the address shown, from any wallet or exchange.',
+      'Your pass starts when the network confirms the payment, usually within a few minutes.',
+    ],
     historyTitle: 'Payment history',
     historyEmpty: 'No payments yet.',
     historyEmptyHint: 'Your passes will show up here once you buy one.',

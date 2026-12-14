@@ -72,11 +72,11 @@ export const story: Story = {
       },
       {
         title: 'Exportez la session',
-        body: 'Enregistrez un résumé, la transcription et chaque suggestion en Word ou Markdown.',
+        body: 'Enregistrez un résumé, la transcription et vos suggestions en direct en Word ou Markdown.',
       },
     ],
     imageAlt:
-      'Power Interview AI pendant une session d’exemple : points clés suggérés au-dessus de la transcription en direct',
+      'Power Interview AI pendant une session d’exemple : chaque question du recruteur dans une bulle, avec une réponse suggérée en dessous',
     cta: 'Essayer l’aide en direct gratuitement',
     note: 'N’utilisez l’aide en direct que lors d’entretiens autorisant les outils d’IA. Respectez toujours les règles de l’employeur.',
   },
@@ -156,12 +156,12 @@ export const story: Story = {
         body: 'Chaque réplique de la conversation, avec l’intervenant et l’heure.',
       },
       {
-        title: 'Toutes les suggestions conservées',
+        title: 'Vos suggestions en direct',
         body: 'Les points clés que vous avez vus, à côté de la question à laquelle chacun répondait.',
       },
       {
         title: 'Word ou Markdown',
-        body: 'Proposé à l’arrêt de la session, ou exportable à tout moment depuis la barre d’outils.',
+        body: 'Proposé à l’arrêt de la session, et avant toute action qui la supprimerait.',
       },
     ],
     panel: 'Notes d’entretien',
@@ -200,11 +200,5 @@ export const story: Story = {
     voice: 'Parlée et écrite',
     written: 'Questions écrites',
     none: 'Aucun résultat. Essayez le nom anglais ou natif.',
-  },
-  showcase: {
-    eyebrow: 'Dans l’application',
-    title: 'Chaque écran ici est la vraie application',
-    body: 'La configuration, votre profil, l’entretien d’entraînement, les suggestions en direct, le rapport noté et l’export, capturés dans l’application de bureau.',
-    link: 'Consulter la documentation',
   },
 };

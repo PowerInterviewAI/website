@@ -17,14 +17,14 @@ The marketing site, documentation and web account area (sign-in, plan checkout, 
 ## 📁 Project Structure
 
 ```
-power-interview-hero/
+website/
 ├── src/
 │   ├── app/             # Routes (Next.js App Router - file-based routing)
 │   ├── components/      # Reusable React components
 │   │   ├── docs/        # Docs section layout/sidebar/markdown rendering
 │   │   ├── sections/    # Marketing sections (home page, and the pages that reuse them)
 │   │   └── ui/          # shadcn/ui components
-│   ├── config/          # routes.ts, faq.ts, hotkeys.ts, constants.ts, testimonials.ts
+│   ├── config/          # routes.ts, faq.ts, hotkeys.ts, constants.ts
 │   ├── content/docs/    # Markdown documentation content
 │   ├── hooks/           # Custom React hooks
 │   ├── lib/             # Utility libraries (cn function, metadata, docs, media, jsonLd)
@@ -40,7 +40,7 @@ power-interview-hero/
 
 | Route             | What it is                                                                      |
 | ----------------- | ------------------------------------------------------------------------------- |
-| `/`               | Home. The hero and tour video, the Before / During mode cards, a deep dive on each mode, then languages, roles, how it works, pricing, FAQ and install |
+| `/`               | Home. The hero and tour video, the Before / During mode cards, a deep dive on each mode, coding help and smart notes, then languages, roles, an app showcase, how it works, pricing, FAQ, install and contact |
 | `/how-it-works`   | Install, set up, rehearse a mock interview, then join the real call              |
 | `/mock-interview` | The in-app spoken mock interview: setup, session loop, scored report, pricing    |
 | `/languages`      | Every interview language, with the voiced ones first                            |
@@ -54,9 +54,9 @@ power-interview-hero/
 
 Every page is also served under a locale prefix (`/de`, `/es`, `/fr`, `/pt`, `/ru`, `/ja`, `/ko`, `/zh`); English is unprefixed.
 
-Sections that also have a page of their own (`HowItWorksSection`, `MockInterviewSection`, `PricingSection`, `FAQSection`, `TeamSection`) render in full in both places. Their `standalone` prop only moves the heading from `h2` to `h1` so the route owns its `h1`.
+`HowItWorksSection`, `PricingSection` and `FAQSection` appear on the home page and on a page of their own. Their `standalone` prop moves the heading from `h2` to `h1`, and on the home page `FAQSection` shows only the first two questions per category. `MockInterviewSection` and `TeamSection` render only on their own routes.
 
-The home page presents the two modes as equals, in the order a candidate meets them: `ModesSection` shows a Before (mock interview) and a During (live assistant) card side by side, followed by `PracticeSection` and `LiveSection`, and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that balance when adding sections (see `CLAUDE.md`).
+The home page presents the two modes as equals, in the order a candidate meets them: `ModesSection` shows a Before (mock interview) and a During (live assistant) card side by side, followed by `PracticeSection` and `LiveStorySection` (live help, coding and notes as tabs), and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that balance when adding sections (see `CLAUDE.md`).
 
 ## 📚 Documentation content
 
@@ -70,15 +70,15 @@ Images live in `public/media/docs/` (see `MEDIA.md`); their intrinsic size is re
 
 ### Prerequisites
 
-- Node.js 20.9+ (required by Next.js 16) and [pnpm](https://pnpm.io/)
+- Node.js 22.13+ (required by pnpm 11) and [pnpm](https://pnpm.io/)
 
 ### Installation
 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/yourusername/power-interview-hero.git
-   cd power-interview-hero
+   git clone https://github.com/PowerInterviewAI/website.git
+   cd website
    ```
 
 2. Install dependencies:
@@ -165,7 +165,7 @@ Never nest a `<Button>` inside a `<Link>` - that renders a `<button>` inside an 
 
 ## 📦 Deployment
 
-This project deploys to [Vercel](https://vercel.com), which auto-detects Next.js - no custom build configuration needed beyond `vercel.json`'s build command.
+This project deploys to [Vercel](https://vercel.com), which runs the standard Next.js build. `vercel.json` sets the framework and limits automatic deployments to `main`.
 
 ## 🔧 Configuration
 
@@ -183,7 +183,7 @@ See [.prettierrc](.prettierrc) for code formatting rules.
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
 ## 🤝 Contributing
 

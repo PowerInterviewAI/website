@@ -54,9 +54,9 @@ export const HERO_DEMO_LANGUAGES: readonly HeroDemoLanguage[] = [
     answer:
       'Unser größter Kunde wollte nach einer verspäteten Lieferung gehen. Ich rief noch am selben Tag an, wir vereinbarten einen Plan, und er verlängerte.',
     strength: 'Klare Situation mit konkretem Ergebnis',
-    gap: 'Nennen Sie eine Zahl: Wie groß war der Vertrag?',
-    hint: 'Beginnen Sie mit dem Ergebnis',
-    hintPoints: ['Der Kunde verlängerte', 'Sie handelten am selben Tag'],
+    gap: 'Nenne eine Zahl: Wie groß war der Vertrag?',
+    hint: 'Beginne mit dem Ergebnis',
+    hintPoints: ['Der Kunde verlängerte', 'Du hast am selben Tag gehandelt'],
   },
   {
     code: 'fr',

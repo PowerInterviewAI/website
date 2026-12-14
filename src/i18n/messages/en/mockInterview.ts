@@ -1,6 +1,6 @@
 export const mockInterview = {
   eyebrow: 'Mock interview',
-  title: 'Rehearse the interview before you sit it',
+  title: 'Rehearse before the real interview',
   description:
     'A spoken mock interview inside the same desktop app. It asks, you answer out loud, and it hands back a scored report on what you actually said.',
   /** Same order as the icons in MockInterviewSection. */
@@ -11,21 +11,17 @@ export const mockInterview = {
     },
     {
       title: 'The interviewer speaks',
-      body: 'Behavioural, technical, situational and closing questions, asked out loud in your interview language. A thin answer draws up to two follow-ups on the same question, the way a real interviewer presses.',
+      body: 'Behavioral, technical, situational and closing questions, asked out loud in your interview language. A thin answer draws up to two follow-ups on the same question, the way a real interviewer presses.',
     },
     {
       title: 'You answer out loud',
-      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. Suggestions from the live assistant stay off unless you turn them on: the point of practising is that you do the thinking.',
+      body: 'Your microphone is transcribed as you speak, and you move on when you are ready. A suggestion from the live assistant appears after each question, to compare with your own answer. Turn suggestions off when you want to do all the thinking.',
     },
     {
       title: 'You get a scorecard',
       body: 'An overall score with your strengths and gaps, then every question scored on its own with why it landed where it did and a stronger version of the answer you gave.',
     },
   ],
-  headphones: {
-    badge: 'Headphones',
-    text: 'Wear them for a mock session. On speakers, the tail of a spoken question can land at the start of the answer your microphone is transcribing.',
-  },
   details: {
     scored: {
       title: 'Scored against your own material',

@@ -76,11 +76,11 @@ export const story: Story = {
       },
       {
         title: 'Sitzung exportieren',
-        body: 'Speichere Zusammenfassung, Transkript und alle Vorschläge als Word oder Markdown.',
+        body: 'Speichere Zusammenfassung, Transkript und deine Live-Vorschläge als Word oder Markdown.',
       },
     ],
     imageAlt:
-      'Power Interview AI in einer Beispielsitzung: vorgeschlagene Stichpunkte über dem Live-Transkript',
+      'Power Interview AI in einer Beispielsitzung: jede Frage des Interviewers als Sprechblase, darunter eine vorgeschlagene Antwort',
     cta: 'Live-Hilfe gratis testen',
     note: 'Nutze die Live-Hilfe nur in Interviews, die KI-Tools erlauben. Beachte immer die Regeln des Arbeitgebers.',
   },
@@ -161,12 +161,12 @@ export const story: Story = {
         body: 'Jede Zeile des Gesprächs, nach Sprecher und Uhrzeit gekennzeichnet.',
       },
       {
-        title: 'Jeder Vorschlag bleibt erhalten',
+        title: 'Deine Live-Vorschläge',
         body: 'Die Gesprächspunkte, die du gesehen hast, neben der Frage, auf die sie antworten.',
       },
       {
         title: 'Word oder Markdown',
-        body: 'Wird beim Beenden der Sitzung angeboten, oder jederzeit über die Werkzeugleiste exportieren.',
+        body: 'Wird beim Beenden der Sitzung angeboten und immer, bevor sie verworfen würde.',
       },
     ],
     panel: 'Interview-Notizen',
@@ -205,11 +205,5 @@ export const story: Story = {
     voice: 'Gesprochen und geschrieben',
     written: 'Schriftliche Fragen',
     none: 'Kein Treffer. Versuche den englischen oder eigenen Namen.',
-  },
-  showcase: {
-    eyebrow: 'Einblick in die App',
-    title: 'Jeder Bildschirm hier ist die echte App',
-    body: 'Einrichtung, Ihr Profil, das Probeinterview, Live-Vorschläge, der bewertete Bericht und der Export – aufgenommen in der Desktop-App.',
-    link: 'Zur Dokumentation',
   },
 };

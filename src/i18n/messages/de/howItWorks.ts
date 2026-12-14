@@ -16,12 +16,20 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: 'Als Probeinterview proben',
-      body: 'Die erste der beiden Funktionen. Ein KI-Interviewer stellt seine Fragen laut, hakt bei einer dünnen Antwort nach wie ein echter und gibt dir einen bewerteten Bericht zu jeder Antwort zurück. Mach das in den Tagen vor dem Gespräch, nicht in der Nachbetrachtung danach.',
+      body: 'Ein KI-Interviewer stellt seine Fragen laut, hakt bei einer dünnen Antwort nach wie ein echter und gibt dir einen bewerteten Bericht zu jeder Antwort zurück. Mach das in den Tagen vor dem Gespräch, solange noch Zeit zum Verbessern ist.',
     },
     {
-      title: 'Dann das Live-Interview führen',
+      title: 'Dann ins echte Interview',
       body: 'Beim echten Gespräch kann dieselbe App den Anruf transkribieren und neben Zoom, Google Meet oder Teams Gesprächspunkte vorschlagen. Nutze die Live-Hilfe nur, wenn der Arbeitgeber KI-Tools erlaubt.',
     },
+  ],
+  homeDescription:
+    'Eine App von der ersten Probe bis zum echten Gespräch. Ohne Browser-Erweiterung und ohne Bot im Meeting.',
+  brief: [
+    'Erstelle ein kostenloses Konto und installiere die App unter Windows oder macOS. Du bekommst 15 Minuten mit allen Funktionen.',
+    'Füge beides einmal ein. Daraus entstehen die Fragen, die Bewertung und die Live-Vorschläge.',
+    'Antworte laut, stell dich den Nachfragen und erhalte eine Bewertung mit einer stärkeren Version jeder Antwort.',
+    'Behalte Gesprächspunkte neben Zoom, Google Meet oder Teams im Blick, sofern der Arbeitgeber KI-Tools erlaubt.',
   ],
   cta: 'Herunterladen und ausprobieren',
 };

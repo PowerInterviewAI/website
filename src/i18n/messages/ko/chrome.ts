@@ -20,6 +20,7 @@ export const chrome: Chrome = {
     githubAria: 'GitHub의 Power Interview AI',
     github: 'GitHub',
     download: '다운로드',
+    startFree: '무료로 시작하기',
   },
   language: {
     label: '언어',
@@ -34,7 +35,7 @@ export const chrome: Chrome = {
     ctaTitle: '다음 면접은 반드시 잘 봐야 할 면접입니다',
     ctaBody: 'Windows 또는 macOS에서 15분 무료로 시작하세요. 신용카드는 필요 없습니다.',
     ctaButton: 'Power Interview AI 다운로드',
-    tagline: '내 언어로 소리 내어 면접을 연습하세요. 개인정보 보호도 기본입니다.',
+    tagline: '소리 내어 연습하고, 실제 통화에서는 실시간 도움을 받으세요. 내 언어로.',
     product: '제품',
     resources: '자료',
     legal: '법적 고지',

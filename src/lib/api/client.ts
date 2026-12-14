@@ -21,6 +21,13 @@ import type {
  */
 const BASE = ENV.apiBaseUrl.replace(/\/+$/, '');
 
+// A server that accepts the connection and never answers would otherwise hold a form's spinner up for
+// good. Longer than the backend waits on its own upstreams.
+const TIMEOUT_MS = 45_000;
+
+// The coin list is two provider calls one after the other, 30 seconds each at most.
+const CURRENCIES_TIMEOUT_MS = 75_000;
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
@@ -32,13 +39,21 @@ export class ApiError extends Error {
     this.code = code;
   }
 
-  /** No HTTP answer at all: offline, DNS, a CORS refusal or a dead server. */
+  /** No HTTP answer at all: offline, DNS, a CORS refusal, a dead server or a timeout. */
   get isNetwork(): boolean {
     return this.status === 0;
   }
 
   get isUnauthorized(): boolean {
     return this.status === 401;
+  }
+
+  /**
+   * The request may have been carried out even though it failed here: the answer was lost, or the
+   * server broke after doing the work. Repeating a one-time step then reports a false failure.
+   */
+  get isAmbiguous(): boolean {
+    return this.isNetwork || this.status >= 500 || this.code === 'BAD_RESPONSE';
   }
 }
 
@@ -84,9 +99,11 @@ function slidesSession(path: string): boolean {
 async function request<T>(
   method: 'GET' | 'POST' | 'PATCH',
   path: string,
-  body?: unknown
+  body?: unknown,
+  { timeoutMs = TIMEOUT_MS, needsBody = true }: { timeoutMs?: number; needsBody?: boolean } = {}
 ): Promise<T> {
-  let response: Response;
+  let response: Response | undefined;
+  let text = '';
   try {
     response = await fetch(`${BASE}${path}`, {
       method,
@@ -94,14 +111,17 @@ async function request<T>(
       headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: 'no-store',
+      signal: AbortSignal.timeout?.(timeoutMs),
     });
+    // Inside the same guard: a connection can also drop between the headers and the body.
+    if (response.ok) text = await response.text();
   } catch {
-    throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
+    // Lost after a 2xx, the step is done and its cookie set; saying it failed would be wrong where
+    // nothing reads the body.
+    if (needsBody || !response?.ok) throw new ApiError(0, 'NETWORK_ERROR', 'Network error');
   }
   if (!response.ok) throw await toApiError(response);
   if (slidesSession(path)) refreshSignedIn();
-  if (response.status === 204) return undefined as T;
-  const text = await response.text();
   if (!text) return undefined as T;
   try {
     return JSON.parse(text) as T;
@@ -111,37 +131,41 @@ async function request<T>(
   }
 }
 
+/** A sign-in step that is settled by its status: nothing here reads what these answer with. */
+const authStep = (method: 'GET' | 'POST', path: string, body?: unknown): Promise<void> =>
+  request<void>(method, path, body, { needsBody: false });
+
 export const api = {
   login: (email: string, password: string) =>
-    request<{ session_token: string }>('POST', '/api/auth/login', { email, password }),
-  logout: () => request<void>('GET', '/api/auth/logout'),
+    authStep('POST', '/api/auth/login', { email, password }),
+  logout: () => authStep('GET', '/api/auth/logout'),
   /** The account a desktop-app code would sign in as, without spending the code. */
   previewHandoff: (code: string) =>
     request<{ email: string }>('POST', '/api/auth/handoff/preview', { code }),
   /** Trades a single-use code from the desktop app for a session in this browser. */
-  exchangeHandoff: (code: string) => request<void>('POST', '/api/auth/handoff/exchange', { code }),
+  exchangeHandoff: (code: string) => authStep('POST', '/api/auth/handoff/exchange', { code }),
   sendVerificationCode: (email: string) =>
-    request<void>('POST', '/api/auth/send-verification-code', { email }),
+    authStep('POST', '/api/auth/send-verification-code', { email }),
   verifyEmailCode: (email: string, code: string) =>
-    request<void>('POST', '/api/auth/verify-email-code', { email, code }),
+    authStep('POST', '/api/auth/verify-email-code', { email, code }),
   signup: (username: string, email: string, password: string, verificationCode: string) =>
-    request<Me>('POST', '/api/auth/signup', {
+    authStep('POST', '/api/auth/signup', {
       username,
       email,
       password,
       verification_code: verificationCode,
     }),
-  forgotPassword: (email: string) => request<void>('POST', '/api/auth/forgot-password', { email }),
+  forgotPassword: (email: string) => authStep('POST', '/api/auth/forgot-password', { email }),
   verifyResetCode: (email: string, code: string) =>
-    request<void>('POST', '/api/auth/verify-password-reset-code', { email, code }),
+    authStep('POST', '/api/auth/verify-password-reset-code', { email, code }),
   resetPassword: (email: string, code: string, newPassword: string) =>
-    request<void>('POST', '/api/auth/reset-password', {
+    authStep('POST', '/api/auth/reset-password', {
       email,
       code,
       new_password: newPassword,
     }),
   changePassword: (currentPassword: string, newPassword: string) =>
-    request<void>('POST', '/api/auth/change-password', {
+    authStep('POST', '/api/auth/change-password', {
       current_password: currentPassword,
       new_password: newPassword,
     }),
@@ -149,7 +173,10 @@ export const api = {
   updateUsername: (username: string) =>
     request<Me>('PATCH', '/api/users/me/username', { username }),
   credits: () => request<Credits>('GET', '/api/payment/credits'),
-  currencies: () => request<Currency[]>('GET', '/api/payment/currencies'),
+  currencies: () =>
+    request<Currency[]>('GET', '/api/payment/currencies', undefined, {
+      timeoutMs: CURRENCIES_TIMEOUT_MS,
+    }),
   createPayment: (plan: PassPlan, payCurrency: string) =>
     request<CreatedPayment>('POST', '/api/payment/create', { plan, pay_currency: payCurrency }),
   paymentStatus: (paymentId: string) =>

@@ -20,6 +20,7 @@ export const chrome: Chrome = {
     githubAria: 'Power Interview AI auf GitHub',
     github: 'GitHub',
     download: 'Herunterladen',
+    startFree: 'Gratis starten',
   },
   language: {
     label: 'Sprache',
@@ -34,7 +35,7 @@ export const chrome: Chrome = {
     ctaTitle: 'Dein nächstes Interview ist das, auf das es ankommt',
     ctaBody: 'Starte mit 15 Gratisminuten unter Windows oder macOS. Keine Kreditkarte nötig.',
     ctaButton: 'Power Interview AI herunterladen',
-    tagline: 'Übe Interviews laut in deiner Sprache, mit Datenschutz von Anfang an.',
+    tagline: 'Übe laut und hol dir im echten Gespräch Live-Hilfe, in deiner Sprache.',
     product: 'Produkt',
     resources: 'Ressourcen',
     legal: 'Rechtliches',

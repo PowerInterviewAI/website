@@ -60,11 +60,11 @@ export const story = {
     title: 'Talking points while the call is happening',
     description:
       'The app listens to both sides of the call and puts short, relevant points beside it, drawn from your CV and the job you applied for. No bot joins the meeting.',
-    /** Same order as the icons in LiveSection. `{count}` is LANGUAGE_COUNT. */
+    /** Same order as the icons in LivePanel. `{count}` is LANGUAGE_COUNT. */
     points: [
       {
         title: 'Both voices, transcribed',
-        body: 'Your microphone and the call audio, labelled by speaker as the conversation happens.',
+        body: 'Your microphone and the call audio, labeled by speaker as the conversation happens.',
       },
       {
         title: 'Suggestions from your experience',
@@ -76,11 +76,11 @@ export const story = {
       },
       {
         title: 'Export the session',
-        body: 'Save a summary, the transcript and every suggestion as Word or Markdown.',
+        body: 'Save a summary, the transcript and your live suggestions as Word or Markdown.',
       },
     ],
     imageAlt:
-      'Power Interview AI during a sample live session: suggested talking points above the live transcript',
+      'Power Interview AI during a sample live session: each interviewer question as a chat bubble, with a suggested answer under it',
     cta: 'Try live help free',
     note: 'Use live help only in interviews that allow AI tools. Always follow each employer’s rules.',
   },
@@ -155,7 +155,7 @@ export const story = {
     title: 'Your notes write themselves',
     description:
       'Nothing to type while you talk. When the call ends, the app turns the transcript into structured notes, so you remember what was asked and know what to do next.',
-    /** Same order as the icons in NotesSection. */
+    /** Same order as the icons in NotesPanel. */
     points: [
       {
         title: 'An AI summary of the call',
@@ -163,15 +163,15 @@ export const story = {
       },
       {
         title: 'The full transcript',
-        body: 'Every line of the conversation, labelled by speaker and time.',
+        body: 'Every line of the conversation, labeled by speaker and time.',
       },
       {
-        title: 'Every suggestion kept',
+        title: 'Your live suggestions',
         body: 'The talking points you saw, beside the question each one answered.',
       },
       {
         title: 'Word or Markdown',
-        body: 'Offered when you stop the session, or export at any time from the toolbar.',
+        body: 'Offered when you stop the session, and before anything that would discard it.',
       },
     ],
     panel: 'Interview notes',
@@ -210,12 +210,6 @@ export const story = {
     voice: 'Spoken and written',
     written: 'Written questions',
     none: 'No match. Try the English or native name.',
-  },
-  showcase: {
-    eyebrow: 'Inside the app',
-    title: 'Every screen here is the real app',
-    body: 'Setup, your profile, the mock interview, live suggestions, the scored report and the export, captured from the desktop app.',
-    link: 'Browse the documentation',
   },
 };
 

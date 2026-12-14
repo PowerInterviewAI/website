@@ -38,6 +38,30 @@ export function markSignedIn(): void {
   window.dispatchEvent(new Event(SIGNED_IN_EVENT));
 }
 
+const STAMP_KEY = 'pia_signed_in_at';
+
+/**
+ * A new sign-in, as opposed to `markSignedIn`, which also restores a missing hint for a session
+ * that was already there: the account may have changed, so other tabs must not keep the old one.
+ */
+export function markNewSignIn(): void {
+  try {
+    localStorage.setItem(STAMP_KEY, `${Date.now()}-${Math.random()}`);
+  } catch {
+    // Storage refused: other tabs notice the change on their next load instead.
+  }
+  markSignedIn();
+}
+
+/** Changes with every new sign-in in this browser. Says nothing about who signed in. */
+export function signInStamp(): string | null {
+  try {
+    return localStorage.getItem(STAMP_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function markSignedOut(): void {
   document.cookie = `${SIGNED_IN_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
   window.dispatchEvent(new Event(SIGNED_IN_EVENT));

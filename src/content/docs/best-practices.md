@@ -1,11 +1,9 @@
 # Best Practices
 
-> **Be Careful:**
->
-> Always start the Power Interview AI assistant **before** joining the call so transcription and suggestions are ready from the first question.
->
-> Getting the most from Power Interview AI requires more than just turning it on. The following practices will help you achieve accurate transcription, relevant AI suggestions, and a seamless interview experience.
->
+Get accurate transcription, relevant suggestions and a calmer interview: how to write your profile, set up audio, place the window and practice the hotkeys.
+
+> **Start the assistant before you join the call**, so transcription and suggestions are ready from the first question.
+
 > Shortcuts below are written in their Windows form. On macOS the base modifier is **Control+Option** (`⌃⌥`) instead of `Ctrl+Shift`, so `Ctrl+Shift+M` is `⌃⌥M`. See the [complete hotkey reference](/docs/live-interview) for both columns side by side.
 
 ---
@@ -25,7 +23,7 @@ The quality of AI reply suggestions depends directly on the detail in your profi
 
 **Avoid:**
 
-- Pasting a raw PDF-extracted text with garbled formatting
+- Pasting text extracted from a PDF with garbled formatting
 - Leaving the profile field empty or with placeholder text
 
 ### Tailor the Context to Each Interview
@@ -34,7 +32,7 @@ The **Context** field (job description / role requirements) directly shapes the 
 
 1. Open **Account** from the navigation rail.
 2. Replace the previous job description with the one from the current role.
-3. Highlight the key skills the role requires - the AI will weight those more heavily.
+3. Keep the key skills and requirements in; cut the boilerplate about the company and its benefits.
 
 ![Account page - name, CV, and job context fields](/media/docs/app/account.png)
 
@@ -50,15 +48,15 @@ The built-in laptop microphone often picks up keyboard sounds, fan noise, and ro
 
 ### How Interviewer Audio is Captured
 
-Power Interview AI captures the interviewer's voice via system audio loopback - it reads whatever audio is playing through your system speakers automatically. No extra routing software is needed for transcription to work for both channels.
+Power Interview AI captures the interviewer's voice via system audio loopback - it reads whatever audio this computer is playing, through headphones or speakers. No extra routing software is needed for transcription to work for both channels.
 
 ### Test Audio Before the Interview
 
 Run a short test session a few minutes before the interview starts:
 
-- Speak a few sentences and verify your voice appears in the transcript.
-- Play a short audio clip through your speakers and verify the loopback channel picks it up.
-- If the microphone channel is missing, re-check that your physical microphone is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
+- Speak a few sentences and check that the meter beside **Listening** on the control bar moves. Your own words are not shown during a session; they are in the saved report.
+- Play a short clip of someone talking on this computer and check that the words appear as an interviewer bubble.
+- If the meter stays still, re-check that the microphone you speak into is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
 
 ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 
@@ -68,7 +66,7 @@ If your microphone fails mid-interview, you do not have to stop the session to f
 
 ### Set the Interview Language Before You Start
 
-Pick your language from the **language button** on the control panel as part of your setup, not once the interview is underway. It can be changed mid-session, but transcription has to reconnect on the new language, which costs a second or two and can orphan whatever was being said at that moment. Setting it up front avoids paying that during a question.
+Pick your interview language in **Configuration** as part of your setup, not once the interview is underway. It can be changed mid-session from the **language button** on the control bar, but transcription has to reconnect on the new language, which costs a second or two and can orphan whatever was being said at that moment. Setting it up front avoids paying that during a question.
 
 ---
 
@@ -90,11 +88,11 @@ For a follow-up, such as a failing test or a new constraint, capture just the ne
 
 ## Stealth Mode & Window Placement
 
-By default, the app window is excluded from screen capture to protect the personal details it shows. Before using it in a real interview, confirm that the employer or assessment platform allows AI assistance.
+By default, the app window is excluded from screen capture to protect the personal details it shows. On macOS some newer recorders and meeting apps can still capture it. Before using it in a real interview, confirm that the employer or assessment platform allows AI assistance.
 
 ### Set Up Your Window Position Before the Interview
 
-Decide where the Power Interview AI window will sit on your screen before the interview begins. Use `Ctrl+Shift+1–9` to snap it to your preferred screen zone. The bottom-right or top-right corners are often least intrusive.
+Decide where the Power Interview AI window will sit on your screen before the interview begins. Use `Ctrl+Shift+1` to `Ctrl+Shift+9` to snap it to your preferred screen zone. The top-right and bottom-right corners are usually the least intrusive.
 
 Position it so it is:
 
@@ -103,21 +101,21 @@ Position it so it is:
 
 ### Enable Stealth Mode During Coding Challenges
 
-Turn on stealth mode (`Ctrl+Shift+M`) whenever you need to type or interact with your IDE without the Power Interview AI window accidentally capturing focus. This keeps your keystrokes going to the right place.
+Turn on stealth mode (`Ctrl+Shift+M`) during a live session whenever you need to type or interact with your IDE without the Power Interview AI window accidentally capturing focus. This keeps your keystrokes going to the right place.
 
 ### Use a Dual-Monitor Setup
 
-If you have two monitors, run your video call on one screen and Power Interview AI on the other for maximum comfort - the assistant is always on a separate display.
+If you have two monitors, keep your video call on the one with the camera and Power Interview AI on the other, so it never covers the interviewer.
 
-### Practice Hotkeys Beforehand
+### Practice the Hotkeys Beforehand
 
-The hotkey shortcuts are the core interface during an interview. Practice them before your interview so they feel natural:
+During an interview you control the app mostly from the keyboard. Practice until you can:
 
 - Scroll through suggestions without looking at the keyboard
 - Capture and submit a screenshot from memory
 - Toggle stealth mode and opacity without hesitation
 
-Any fumbling with shortcuts during an interview will be distracting and costly.
+Looking for a shortcut mid-question costs you the attention the interviewer should have.
 
 ---
 
@@ -128,7 +126,7 @@ The assistant is at its best when it is confirming an answer you were already go
 - **Run one against the same context you will interview with.** A mock session for the job description you just pasted in rehearses that role, not interviewing in general.
 - **Run it at the seniority on the job ad, not the one you hold.** The gap between the two is the thing to practice.
 - **Read the report before the checklist below.** Its gaps section is a list of what to prepare, written from what you actually said.
-- **Turn live suggestions off the first time.** They are on by default and show what the assistant would have answered, which is worth comparing against your own answer - but only after you have produced one.
+- **Turn live suggestions off the first time.** They are on by default and show what the assistant would have answered shortly after each question, which is worth comparing against your own answer - but only after you have produced one.
 
 ---
 
@@ -140,7 +138,7 @@ Before every interview, run through this checklist:
 - [ ] Context field has the correct job description for this role
 - [ ] A mock interview has been run against that context, and its report read
 - [ ] **Power Interview AI is started before joining the meeting**
-- [ ] Microphone is selected and producing transcript output (test session run)
+- [ ] The microphone is selected and tested
 - [ ] Interview language is set to the language the interview will actually be conducted in
 - [ ] Power Interview AI window is positioned and hotkeys tested
 

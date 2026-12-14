@@ -16,12 +16,14 @@ export const SITE_URL = `https://www.${SITE_DOMAIN}`;
 export const SITE_NAME = 'Power Interview AI';
 export const SUPPORT_EMAIL = `support@${SITE_DOMAIN}`;
 
+export const DISCORD_URL = 'https://discord.gg/TJJp5azK7Z';
+
 /** Every public profile the Contact section links to. */
 export const SOCIAL_PROFILES = [
   'https://github.com/PowerInterviewAI/client-app',
   'https://t.me/power_interview_ai',
   'https://x.com/power_interview',
-  'https://discord.gg/TJJp5azK7Z',
+  DISCORD_URL,
 ] as const;
 
 /** Absolute URL of a site path; the home page is the bare origin, as in the canonical. */

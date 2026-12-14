@@ -6,7 +6,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
 import { SECTIONS } from '@/config/routes';
-import { SUPPORT_EMAIL } from '@/config/site';
+import { DISCORD_URL, SUPPORT_EMAIL } from '@/config/site';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import type { Contact } from '@/i18n/messages/en/contact';
@@ -26,7 +26,7 @@ const getChannels = (copy: Contact): Channel[] => [
     name: 'Discord',
     handle: copy.discord.handle,
     blurb: copy.discord.blurb,
-    href: 'https://discord.gg/TJJp5azK7Z',
+    href: DISCORD_URL,
     external: true,
   },
   {
@@ -95,7 +95,7 @@ export const ContactSection: React.FC<{ locale: Locale }> = ({ locale }) => {
                     aria-hidden="true"
                   />
                 </span>
-                <span className="mt-0.5 block truncate font-mono text-xs text-primary">
+                <span className="mt-0.5 block font-mono text-xs text-primary [overflow-wrap:anywhere] lg:text-[0.6875rem]">
                   {channel.handle}
                 </span>
                 <span className="mt-1.5 block text-sm text-muted-foreground">{channel.blurb}</span>

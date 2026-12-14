@@ -22,6 +22,11 @@ export function errorMessage(t: Messages['user'], err: unknown): string {
     if (err.code === 'INACTIVE_USER') return t.errors.inactiveAccount;
     if (err.code === 'INVALID_VERIFICATION_CODE') return t.errors.invalidCode;
     if (/disposable email/i.test(err.message)) return t.errors.disposableEmail;
+    if (err.code === 'CONFLICT') {
+      const registered = /registered as (\S+)\. Sign in/.exec(err.message)?.[1];
+      if (registered) return format(t.errors.emailTakenAs, { email: registered });
+      if (/same email already exists/i.test(err.message)) return t.errors.emailTaken;
+    }
     if (/^Current password is incorrect/.test(err.message)) return t.errors.currentPasswordWrong;
     // "Failed to ..." is the backend's wording for an upstream it could not reach (the payment
     // provider): nothing the reader can act on beyond trying again.
@@ -49,6 +54,10 @@ function validationMessage(t: Messages['user'], err: ApiError): string {
   if (/e-?mail/i.test(message)) return t.errors.invalidEmail;
   return message;
 }
+
+/** The sign-in was answered, and the answer was that the password (or the account) is wrong. */
+export const isWrongPassword = (err: unknown): boolean =>
+  err instanceof ApiError && err.code === 'INVALID_CREDENTIALS';
 
 /** An error whose message is already translated copy, thrown by a step for its form to show. */
 export class UserFacingError extends Error {}

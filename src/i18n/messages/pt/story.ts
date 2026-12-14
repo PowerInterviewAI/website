@@ -72,11 +72,11 @@ export const story: Story = {
       },
       {
         title: 'Exporte a sessão',
-        body: 'Salve um resumo, a transcrição e cada sugestão em Word ou Markdown.',
+        body: 'Salve um resumo, a transcrição e suas sugestões ao vivo em Word ou Markdown.',
       },
     ],
     imageAlt:
-      'Power Interview AI em uma sessão de exemplo: pontos-chave sugeridos acima da transcrição ao vivo',
+      'Power Interview AI em uma sessão de exemplo: cada pergunta do entrevistador em um balão de conversa, com uma resposta sugerida abaixo',
     cta: 'Teste a ajuda ao vivo grátis',
     note: 'Use a ajuda ao vivo só em entrevistas que permitam ferramentas de IA. Siga sempre as regras de cada empresa.',
   },
@@ -156,12 +156,12 @@ export const story: Story = {
         body: 'Cada fala da conversa, identificada por quem falou e o horário.',
       },
       {
-        title: 'Todas as sugestões guardadas',
+        title: 'Suas sugestões ao vivo',
         body: 'Os pontos que você viu, ao lado da pergunta que cada um respondia.',
       },
       {
         title: 'Word ou Markdown',
-        body: 'Oferecido ao encerrar a sessão, ou exporte a qualquer momento pela barra de ferramentas.',
+        body: 'Oferecido ao encerrar a sessão e antes de qualquer ação que a descartaria.',
       },
     ],
     panel: 'Notas da entrevista',
@@ -200,11 +200,5 @@ export const story: Story = {
     voice: 'Falado e escrito',
     written: 'Perguntas escritas',
     none: 'Nada encontrado. Tente o nome em inglês ou nativo.',
-  },
-  showcase: {
-    eyebrow: 'Por dentro do app',
-    title: 'Cada tela aqui é o app de verdade',
-    body: 'A configuração, seu perfil, a entrevista simulada, as sugestões ao vivo, o relatório com nota e a exportação, capturados no app para desktop.',
-    link: 'Ver a documentação',
   },
 };

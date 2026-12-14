@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import { ROUTES } from '@/config/routes';
 import { useAuthRedirect } from '@/hooks/user/useAuthRedirect';
@@ -8,13 +8,14 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { MIN_PASSWORD_LENGTH, passwordTooLong, passwordTooShort } from '@/lib/api/types';
 import { isMalformedEmail } from '@/lib/email';
 
 import { UserFacingError, errorMessage } from '../errors';
-import { Field, FormAlert, PasswordField, SubmitButton } from '../form';
+import { Field, FormAlert, PasswordField, PasswordRule, SubmitButton } from '../form';
 import { AuthCard } from './AuthCard';
 import { CodeStep } from './CodeStep';
+import { signInAfterLostAnswer } from './recover';
 
 type Step = 'email' | 'code' | 'password';
 const STEPS: Step[] = ['email', 'code', 'password'];
@@ -30,6 +31,7 @@ export const ForgotPasswordForm: React.FC = () => {
   const [step, setStep] = useState<Step>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
+  const [codeExpired, setCodeExpired] = useState(false);
 
   // Checked here, before the request: a malformed address can only come back as a 422, and the
   // endpoint is rate limited per caller.
@@ -37,6 +39,11 @@ export const ForgotPasswordForm: React.FC = () => {
     const address = email.trim();
     if (isMalformedEmail(address)) throw new UserFacingError(t.errors.invalidEmail);
     await api.forgotPassword(address);
+  };
+
+  const toCode = () => {
+    setCodeExpired(false);
+    setStep('code');
   };
 
   return (
@@ -59,7 +66,7 @@ export const ForgotPasswordForm: React.FC = () => {
       }
     >
       {step === 'email' && (
-        <EmailStep email={email} onEmail={setEmail} send={send} onSent={() => setStep('code')} />
+        <EmailStep email={email} onEmail={setEmail} send={send} onSent={toCode} />
       )}
       {step === 'code' && (
         <CodeStep
@@ -68,12 +75,13 @@ export const ForgotPasswordForm: React.FC = () => {
           verifyingLabel={t.forgot.verifying}
           changeEmailLabel={t.signUp.changeEmail}
           onChangeEmail={() => setStep('email')}
+          expired={codeExpired}
           onResend={send}
           onVerify={async (value) => {
             try {
               await api.verifyResetCode(email.trim(), value);
             } catch (err) {
-              throw err instanceof ApiError && err.isUnauthorized
+              throw err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE'
                 ? new UserFacingError(t.forgot.invalidCode)
                 : err;
             }
@@ -88,7 +96,10 @@ export const ForgotPasswordForm: React.FC = () => {
           code={code}
           onDone={finish}
           onPasswordSet={() => toSignIn('reset')}
-          onCodeExpired={() => setStep('code')}
+          onCodeExpired={() => {
+            setCodeExpired(true);
+            setStep('code');
+          }}
         />
       )}
     </AuthCard>
@@ -149,6 +160,8 @@ const PasswordStep: React.FC<{
   onCodeExpired: () => void;
 }> = ({ email, code, onDone, onPasswordSet, onCodeExpired }) => {
   const t = useUserMessages();
+  // Passwords of earlier tries that may have been set, which spends the code, before the answer was lost.
+  const maybeSet = useRef<string[]>([]);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [mismatch, setMismatch] = useState(false);
@@ -158,6 +171,10 @@ const PasswordStep: React.FC<{
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError(null);
+    if (passwordTooShort(password)) {
+      setError(format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH }));
+      return;
+    }
     if (passwordTooLong(password)) {
       setError(t.errors.passwordTooLong);
       return;
@@ -171,7 +188,21 @@ const PasswordStep: React.FC<{
     try {
       await api.resetPassword(email, code, password);
     } catch (err) {
-      if (err instanceof ApiError && err.isUnauthorized) return onCodeExpired();
+      if (err instanceof ApiError && err.isAmbiguous) maybeSet.current.push(password);
+      if (err instanceof ApiError && err.code === 'INVALID_VERIFICATION_CODE') {
+        // A spent code after a lost answer: if the password it carried signs in, the reset worked.
+        if (maybeSet.current.length > 0) {
+          try {
+            if (await signInAfterLostAnswer(email, password, maybeSet.current)) return onDone();
+          } catch (signInErr) {
+            // Nothing settled, so say this one and let the reader try again.
+            setError(errorMessage(t, signInErr));
+            setPending(false);
+            return;
+          }
+        }
+        return onCodeExpired();
+      }
       setError(errorMessage(t, err));
       setPending(false);
       return;
@@ -196,7 +227,11 @@ const PasswordStep: React.FC<{
         autoFocus
         required
         minLength={MIN_PASSWORD_LENGTH}
-        hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+        hint={
+          <PasswordRule met={!passwordTooShort(password)}>
+            {format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+          </PasswordRule>
+        }
         value={password}
         onChange={(e) => {
           setPassword(e.target.value);

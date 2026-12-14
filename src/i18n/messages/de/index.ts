@@ -12,7 +12,6 @@ import { mockInterview } from './mockInterview';
 import { pricing } from './pricing';
 import { story } from './story';
 import { team } from './team';
-import { testimonials } from './testimonials';
 import { user } from './user';
 
 export const de: Messages = {
@@ -29,6 +28,5 @@ export const de: Messages = {
   pricing,
   story,
   team,
-  testimonials,
   user,
 };

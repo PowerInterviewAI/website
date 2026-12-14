@@ -7,10 +7,10 @@ import { ArrowRight, Mail } from 'lucide-react';
 import Image from 'next/image';
 
 import Container from '@/components/Container';
-import { DownloadCta } from '@/components/DownloadCta';
 import { NavLink } from '@/components/NavLink';
+import { StartCta } from '@/components/StartCta';
 import { DOWNLOAD_HREF, ROUTES, SECTIONS, docPath, homeAnchor } from '@/config/routes';
-import { SUPPORT_EMAIL } from '@/config/site';
+import { DISCORD_URL, SUPPORT_EMAIL } from '@/config/site';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 
@@ -20,14 +20,14 @@ const SOCIALS = [
   { icon: SiGithub, label: 'GitHub', href: 'https://github.com/PowerInterviewAI/client-app' },
   { icon: SiTelegram, label: 'Telegram', href: 'https://t.me/power_interview_ai' },
   { icon: SiX, label: 'X', href: 'https://x.com/power_interview' },
-  { icon: SiDiscord, label: 'Discord', href: 'https://discord.gg/TJJp5azK7Z' },
+  { icon: SiDiscord, label: 'Discord', href: DISCORD_URL },
   { icon: Mail, label: 'Email', href: `mailto:${SUPPORT_EMAIL}` },
 ] as const;
 
 const RESOURCE_LINKS = [
   { key: 'githubLink', href: 'https://github.com/PowerInterviewAI/client-app' },
   { key: 'telegram', href: 'https://t.me/power_interview_ai' },
-  { key: 'discord', href: 'https://discord.gg/TJJp5azK7Z' },
+  { key: 'discord', href: DISCORD_URL },
 ] as const;
 
 /**
@@ -39,7 +39,9 @@ const RESOURCE_LINKS = [
  */
 export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true }) => {
   const t = useMessages().chrome.footer;
-  const userLink = useMessages().userChrome.footerLink;
+  const { userChrome, hero } = useMessages();
+  const userLink = userChrome.footerLink;
+  const create = hero.account.create;
 
   return (
     <>
@@ -51,10 +53,15 @@ export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true 
                 <h2 className="text-heading text-balance">{t.ctaTitle}</h2>
                 <p className="mt-3 text-pretty text-muted-foreground">{t.ctaBody}</p>
               </div>
-              <DownloadCta size="xl" className="max-w-full shrink-0" placement="footer_band">
-                <span className="truncate">{t.ctaButton}</span>
-                <ArrowRight />
-              </DownloadCta>
+              <StartCta
+                size="xl"
+                className="max-w-full shrink-0"
+                placement="footer_band"
+                signedInLabel={<span className="truncate">{t.ctaButton}</span>}
+              >
+                <span className="truncate">{create}</span>
+                <ArrowRight className="rtl:rotate-180" />
+              </StartCta>
             </div>
           </Container>
         </section>

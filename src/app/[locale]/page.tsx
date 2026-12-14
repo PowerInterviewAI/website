@@ -2,12 +2,7 @@ import type { Metadata } from 'next';
 
 import { HomeContent } from '@/components/HomeContent';
 import { SoftwareApplicationJsonLd } from '@/components/SoftwareApplicationJsonLd';
-import {
-  ContactSection,
-  HowItWorksSection,
-  PricingSection,
-  TestimonialsSection,
-} from '@/components/sections';
+import { ContactSection, HowItWorksSection, PricingSection } from '@/components/sections';
 import { getMessages } from '@/i18n/messages';
 import { type LocaleParams, getLocale } from '@/i18n/server';
 import { buildMetadata } from '@/lib/metadata';
@@ -36,7 +31,6 @@ export default async function Home(props: LocaleParams) {
         locale={locale}
         howItWorksSection={<HowItWorksSection locale={locale} />}
         pricingSection={<PricingSection locale={locale} />}
-        testimonialsSection={<TestimonialsSection locale={locale} />}
         contactSection={<ContactSection locale={locale} />}
       />
     </>

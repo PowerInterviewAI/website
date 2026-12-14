@@ -8,7 +8,7 @@ import { ROUTES } from '@/config/routes';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { localizePath } from '@/i18n/config';
 import { ApiError, api } from '@/lib/api/client';
-import { isMarkedSignedIn, markSignedIn, markSignedOut, safeNextPath } from '@/lib/api/session';
+import { isMarkedSignedIn, markNewSignIn, markSignedOut, safeNextPath } from '@/lib/api/session';
 
 /**
  * Where a sign-in, sign-up or reset ends: the validated `next` parameter, or the user area.
@@ -34,7 +34,7 @@ export function useAuthRedirect({ forward = true }: { forward?: boolean } = {}) 
   const passwordUpdated = reason === 'reset';
 
   const finish = useCallback(() => {
-    markSignedIn();
+    markNewSignIn();
     router.replace(localizePath(locale, next));
   }, [router, locale, next]);
 

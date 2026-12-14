@@ -16,17 +16,13 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Respondes en voz alta',
-      body: 'Tu micrófono se transcribe mientras hablas y avanzas cuando estés listo. Las sugerencias del asistente en directo están desactivadas salvo que las actives: la idea es que seas tú quien piense.',
+      body: 'Tu micrófono se transcribe mientras hablas y avanzas cuando estés listo. Después de cada pregunta aparece una sugerencia del asistente en directo para compararla con tu respuesta. Desactiva las sugerencias cuando quieras pensarlo todo tú.',
     },
     {
       title: 'Recibes una evaluación',
       body: 'Una puntuación global con tus fortalezas y carencias y, después, cada pregunta puntuada por separado, con el porqué y una versión más sólida de tu respuesta.',
     },
   ],
-  headphones: {
-    badge: 'Auriculares',
-    text: 'Úsalos en una entrevista de práctica. Con altavoces, el final de una pregunta hablada puede colarse al principio de la respuesta que transcribe tu micrófono.',
-  },
   details: {
     scored: {
       title: 'Puntuada con tu propio material',

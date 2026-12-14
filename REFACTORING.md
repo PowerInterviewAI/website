@@ -1,5 +1,7 @@
 # Home Page Refactoring Structure
 
+> **Historical.** This refactor is finished and the structure has changed since: `src/pages/Home.tsx`, `src/components/custom/` and the `scrollToSection` prop no longer exist. See `CLAUDE.md` and `SPEC.md` for how the home page works now.
+
 ## Overview
 
 The Home.tsx file (2250 lines) has been refactored into modular section components for better maintainability and code organization.

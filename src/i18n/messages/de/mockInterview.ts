@@ -16,17 +16,13 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Du antwortest laut',
-      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du gehst weiter, wenn du bereit bist. Vorschläge des Live-Assistenten bleiben aus, außer du schaltest sie ein: Der Sinn der Übung ist, dass du selbst denkst.',
+      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du gehst weiter, wenn du bereit bist. Nach jeder Frage erscheint ein Vorschlag des Live-Assistenten zum Vergleich mit deiner Antwort. Schalte die Vorschläge aus, wenn du ganz allein denken willst.',
     },
     {
       title: 'Du bekommst eine Auswertung',
       body: 'Eine Gesamtbewertung mit Stärken und Lücken, dann jede Frage einzeln bewertet, mit Begründung und einer stärkeren Version deiner Antwort.',
     },
   ],
-  headphones: {
-    badge: 'Kopfhörer',
-    text: 'Trag sie im Probeinterview. Über Lautsprecher kann das Ende einer gesprochenen Frage am Anfang der Antwort landen, die dein Mikrofon transkribiert.',
-  },
   details: {
     scored: {
       title: 'Bewertet an deinem eigenen Material',

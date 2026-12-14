@@ -46,7 +46,7 @@ export const TourPlayer: React.FC<TourPlayerProps> = ({ src, poster, title, play
       />
       {!started && (
         // The whole poster is the button. The visible pill is centred, which on the cover
-        // (scripts/tour-cover) is the empty middle of the live window, clear of the labels and
+        // (scripts/media/covers.mjs) is the edge of the live window, clear of the answer and
         // the face. It is white rather than the primary orange so the hero keeps one primary
         // action, the download. Re-place it if the cover changes. Below `sm` the video is too
         // narrow for the label (it covered the presenter), so it shows the play disc alone and

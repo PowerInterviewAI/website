@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'Zahlungen',
     security: 'Sicherheit',
     signOut: 'Abmelden',
+    signOutFailed:
+      'Abmelden hat nicht geklappt, du bist noch angemeldet. Prüfe deine Verbindung und versuche es erneut.',
   },
   fields: {
     passwordHint: 'Mindestens {min} Zeichen.',
@@ -46,6 +48,9 @@ export const user: User = {
     invalidCode: 'Der Code ist falsch oder abgelaufen. Fordere einen neuen an.',
     disposableEmail:
       'Temporäre oder Wegwerf-E-Mail-Adressen werden nicht akzeptiert. Bitte verwende eine dauerhafte E-Mail-Adresse.',
+    emailTaken: 'Für diese E-Mail gibt es schon ein Konto. Melde dich stattdessen an.',
+    emailTakenAs:
+      'Für dieses Postfach gibt es schon ein Konto mit der Adresse {email}. Melde dich damit an.',
     currentPasswordWrong: 'Dein aktuelles Passwort ist falsch.',
     invalidEmail: 'Bitte gib eine gültige E-Mail-Adresse ein.',
   },
@@ -142,7 +147,7 @@ export const user: User = {
     extend: 'Pass verlängern',
     getPass: 'Unbegrenzt nutzen',
     renew: 'Pass erneuern',
-    trialHint: 'Mit einem Pass sind Interviews unbegrenzt und nutzen das stärkste Modell.',
+    trialHint: 'Mit einem Pass bekommst du unbegrenzte Interviews mit dem Max-Modell.',
     expiredHint:
       'Erneuere den Pass für unbegrenzte Interviews. Ungenutzte Gratiszeit bleibt erhalten.',
     downloadTitle: 'Hol dir die Desktop-App',
@@ -163,6 +168,24 @@ export const user: User = {
     nameRequired: 'Bitte gib deinen Namen ein.',
     nameTooLong: 'Dein Name darf höchstens {max} Zeichen lang sein.',
     nameHint: 'Bis zu {max} Zeichen. Deine Anmelde-E-Mail bleibt gleich.',
+    start: {
+      title: 'In drei Schritten zum ersten Interview',
+      done: 'Erledigt',
+      account: 'Konto erstellen',
+      install: 'Desktop-App installieren',
+      installBody: 'Lade sie für Windows oder macOS und melde dich mit diesem Konto an.',
+      practice: 'Probeinterview führen',
+      practiceBody:
+        'Füge Lebenslauf und Stellenbeschreibung hinzu, antworte laut und erhalte einen bewerteten Bericht.',
+      guide: 'Anleitung lesen',
+    },
+    learn: {
+      title: 'Hilfe und Anleitungen',
+      mock: 'Probeinterview',
+      live: 'Live-Interview',
+      videos: 'Video-Tutorials',
+      fix: 'Problem lösen',
+    },
   },
   plans: {
     monthly: 'Monats',
@@ -190,6 +213,12 @@ export const user: User = {
     pendingManyTitle: { one: '{count} Zahlung läuft noch', other: '{count} Zahlungen laufen noch' },
     pendingManyBody:
       'Setze eine davon unten im Zahlungsverlauf fort. Eine nicht abgeschlossene Zahlung läuft von selbst ab.',
+    howTitle: 'So läuft die Zahlung ab',
+    howSteps: [
+      'Wähle einen Pass und die Kryptowährung, mit der du zahlen möchtest.',
+      'Sende den genauen Betrag an die angezeigte Adresse, von jeder Wallet oder Börse.',
+      'Dein Pass startet, sobald das Netzwerk die Zahlung bestätigt, meist nach wenigen Minuten.',
+    ],
     historyTitle: 'Zahlungsverlauf',
     historyEmpty: 'Noch keine Zahlungen.',
     historyEmptyHint: 'Gekaufte Pässe erscheinen hier.',

@@ -21,7 +21,7 @@ export const DocsNotFoundBody: React.FC<{ suggestions: { slug: string; title: st
   const t = useMessages().docs;
 
   return (
-    <main className="mx-auto max-w-4xl px-2 py-4 sm:px-4">
+    <div className="max-w-3xl">
       <DocsBreadcrumb current={t.breadcrumb.notFound} />
 
       <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-primary">404</p>
@@ -57,7 +57,7 @@ export const DocsNotFoundBody: React.FC<{ suggestions: { slug: string; title: st
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 };
 

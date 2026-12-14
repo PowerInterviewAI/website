@@ -42,9 +42,9 @@ export const USER_AREA_PREFIX = ROUTES.user;
 /**
  * Ids of the home page's own sections.
  *
- * These are scroll targets, not routes. Nothing in the primary nav points at
- * one - see NAV_LINKS below - but the footer, the redirects and in-page CTAs
- * link to them as `/#id`, which is a real, shareable, crawlable URL.
+ * These are scroll targets, not routes. The header (see NavLinkDef.section),
+ * the footer, the redirects and in-page CTAs link to them as `/#id`, which is a
+ * real, shareable, crawlable URL.
  */
 export const SECTIONS = {
   hero: 'home',
@@ -59,7 +59,6 @@ export const SECTIONS = {
   benefits: 'benefits',
   whyChoose: 'why-choose',
   pricing: 'pricing',
-  testimonials: 'testimonials',
   install: 'install',
   faq: 'faq',
   contact: 'contact',
@@ -198,7 +197,8 @@ export const LEGACY_ASSET_REDIRECTS = [
   { source: '/logo.png', destination: '/brand/logo.png' },
   { source: '/favicon.png', destination: '/brand/favicon.png' },
   { source: '/favicon.svg', destination: '/brand/favicon.svg' },
-  { source: '/open-graph.png', destination: '/brand/open-graph.png' },
+  { source: '/open-graph.png', destination: '/brand/open-graph.jpg' },
+  { source: '/brand/open-graph.png', destination: '/brand/open-graph.jpg' },
   { source: '/media/docs/install-windows.png', destination: '/media/docs/install/windows.png' },
   { source: '/media/docs/install-macos.png', destination: '/media/docs/install/macos.png' },
   {
@@ -230,7 +230,8 @@ export const LEGACY_ASSET_REDIRECTS = [
   { source: '/media/docs/app-overview.jpg', destination: '/media/docs/app/overview.jpg' },
   { source: '/media/docs/language-menu.png', destination: '/media/docs/app/language-menu.png' },
   { source: '/media/docs/audio-options.png', destination: '/media/docs/app/audio-options.png' },
-  { source: '/media/docs/export-interview.png', destination: '/media/docs/app/export-menu.png' },
+  { source: '/media/docs/app/export-menu.png', destination: '/media/docs/app/save-dialog.png' },
+  { source: '/media/docs/export-interview.png', destination: '/media/docs/app/save-dialog.png' },
   { source: '/media/docs/configuration-dialog.png', destination: '/media/docs/app/account.png' },
   { source: '/media/docs/first-run-setup.png', destination: '/media/docs/app/first-run-setup.png' },
   { source: '/media/live-interview-assistant.mp4', destination: '/media/demos/live.mp4' },

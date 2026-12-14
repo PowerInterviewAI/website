@@ -62,16 +62,21 @@ export const Panel: React.FC<{
   action?: React.ReactNode;
   children?: React.ReactNode;
   className?: string;
+  /** Puts the title and description in a column beside the content, for a form on a wide page. */
+  split?: boolean;
   as?: 'section' | 'div';
-}> = ({ title, description, action, children, className, as: Tag = 'section' }) => (
+}> = ({ title, description, action, children, className, split, as: Tag = 'section' }) => (
   <Tag
     className={cn(
       'rounded-2xl border border-border bg-card p-5 shadow-elevation-1 sm:p-6',
+      split && 'md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-8',
       className
     )}
   >
     {(title || action) && (
-      <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+      <div
+        className={cn('mb-4 flex flex-wrap items-start justify-between gap-3', split && 'md:mb-0')}
+      >
         <div className="flex flex-col gap-1">
           {title && <h2 className="text-base font-semibold">{title}</h2>}
           {description && <p className="text-sm text-muted-foreground">{description}</p>}

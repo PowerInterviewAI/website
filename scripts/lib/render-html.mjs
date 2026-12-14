@@ -1,5 +1,5 @@
 // Renders an HTML string to a PNG with headless Edge over the DevTools
-// protocol. Shared by generate-og.mjs and generate-covers.mjs.
+// protocol. Shared by generate-social.mjs and media/covers.mjs.
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,7 +21,7 @@ export const languageCount =
 /**
  * Starts one browser for a batch of renders.
  * @returns {Promise<{ render: (job: { html: string, width: number, height: number,
- *   output: string, palette?: boolean }) => Promise<void>, close: () => Promise<void> }>}
+ *   output: string, to?: [number, number] }) => Promise<void>, close: () => Promise<void> }>}
  */
 export async function openRenderer() {
   const work = mkdtempSync(join(tmpdir(), 'render-html-'));
@@ -67,7 +67,7 @@ export async function openRenderer() {
   await send('Runtime.enable');
 
   let n = 0;
-  const render = async ({ html, width, height, output, palette = false }) => {
+  const render = async ({ html, width, height, output, to = [width, height] }) => {
     const page = join(work, `page-${++n}.html`);
     const raw = join(work, `page-${n}.png`);
     writeFileSync(page, html);
@@ -88,11 +88,6 @@ export async function openRenderer() {
     if (!fonts.result.value) console.warn(`Inter did not load for ${output}`);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     writeFileSync(raw, Buffer.from(shot.data, 'base64'));
-    // The palette pass keeps the OG card small; covers keep full colour,
-    // since the platforms recompress them anyway and a 256-colour gradient bands.
-    const filter = palette
-      ? `scale=${width}:${height}:flags=lanczos,split[a][b];[a]palettegen=max_colors=256:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a`
-      : `scale=${width}:${height}:flags=lanczos`;
     execFileSync('ffmpeg', [
       '-y',
       '-v',
@@ -100,12 +95,13 @@ export async function openRenderer() {
       '-i',
       raw,
       '-vf',
-      filter,
+      `scale=${to.join(':')}:flags=lanczos`,
       '-frames:v',
       '1',
+      ...(output.endsWith('.jpg') ? ['-q:v', '2'] : []),
       output,
     ]);
-    console.log(`${output.replace(ROOT, '').replaceAll('\\', '/')}  ${width}x${height}`);
+    console.log(`${output.replace(ROOT, '').replaceAll('\\', '/')}  ${to.join('x')}`);
   };
 
   const close = async () => {

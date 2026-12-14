@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - Entretiens d’entraînement IA et aide en direct',
     twitterTitle: 'Power Interview AI - Entretiens simulés et aide en direct',
     twitterDescription:
-      'Les nouveaux utilisateurs profitent de 15 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique et sans interruption. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
+      'Les nouveaux utilisateurs profitent de 15 minutes d’essai gratuit avec notre modèle Lite, toutes fonctionnalités incluses, sans limite d’usage en pratique. Coach d’entretien IA respectueux de la vie privée pour Zoom, Google Meet et Teams. Transcription en temps réel, suggestions IA, entretiens d’entraînement et exports intelligents.',
     keywords: [
       'assistant d’entretien IA',
       'coach d’entretien',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       'entraînement à l’entretien comportemental',
       'notes Zoom',
       'transcription Google Meet',
-      'enregistrement Microsoft Teams',
+      'transcription Microsoft Teams',
       'transcription d’entretien',
       'confidentialité',
       'paiement en cryptomonnaie',
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: 'FAQ : simulation, aide live, tarifs',
     description:
-      'Réponses sur Power Interview AI : plateformes, langues, confidentialité et données locales, entretiens simulés, facturation et abonnements.',
+      'Réponses sur Power Interview AI : plateformes, langues, confidentialité et données, entretiens simulés, aide en direct, facturation et abonnements.',
   },
   team: {
     title: 'Découvrez l’équipe',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       'Entretien d’entraînement : un recruteur IA qui pose ses questions à voix haute et relance',
       'Entretien d’entraînement : chaque réponse notée, avec une version plus solide, exportable en DOCX ou Markdown',
-      'Entretien en direct : transcription sur deux canaux avec détection de l’interlocuteur',
+      'Entretien en direct : transcription sur deux canaux avec indication de l’interlocuteur',
       'Entretien en direct : suggestions de réponse IA fondées sur votre CV et l’offre d’emploi',
       'Entretien en direct : aide au code facultative à partir de captures pour les épreuves techniques',
       'Convient à tous les métiers, pas seulement au développement logiciel : questions et notation viennent de l’offre d’emploi que vous collez',
       'Prise de notes IA pour Zoom, Google Meet et Microsoft Teams, avec résumés et actions générés par IA',
       '{languages} langues d’entretien pour l’entraînement comme pour l’appel en direct, dont {voices} parlées à voix haute par le recruteur d’entraînement',
-      'Essai gratuit de 15 minutes avec notre modèle Lite et toutes les fonctionnalités, sans limite d’usage en pratique et sans interruption',
+      'Essai gratuit de 15 minutes avec notre modèle Lite et toutes les fonctionnalités, sans limite d’usage en pratique',
       'La confidentialité d’abord : les transcriptions ne sont jamais conservées après la séance',
     ],
   },

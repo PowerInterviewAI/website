@@ -11,7 +11,7 @@ import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { localizePath } from '@/i18n/config';
 import { ApiError, api } from '@/lib/api/client';
-import { markSignedIn, markSignedOut, safeNextPath } from '@/lib/api/session';
+import { markNewSignIn, markSignedIn, markSignedOut, safeNextPath } from '@/lib/api/session';
 
 import { formatNodes } from '../formatNodes';
 import { AuthCard } from './AuthCard';
@@ -166,7 +166,7 @@ export const AppSignIn: React.FC = () => {
       .exchangeHandoff(code)
       .then(() => {
         dropCode();
-        markSignedIn();
+        markNewSignIn();
         router.replace(localizePath(locale, next));
       })
       .catch((err: unknown) => {

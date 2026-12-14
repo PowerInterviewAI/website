@@ -12,10 +12,10 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { MIN_PASSWORD_LENGTH, passwordTooLong, passwordTooShort } from '@/lib/api/types';
 
 import { errorMessage } from './errors';
-import { FormAlert, PasswordField, SubmitButton } from './form';
+import { FormAlert, PasswordField, PasswordRule, SubmitButton } from './form';
 import { PageHeader, Panel } from './states';
 
 export const SecurityView: React.FC = () => {
@@ -46,6 +46,10 @@ const ChangePassword: React.FC = () => {
     event.preventDefault();
     setSaved(false);
     setError(null);
+    if (passwordTooShort(next)) {
+      setError(format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH }));
+      return;
+    }
     if (passwordTooLong(next)) {
       setError(t.errors.passwordTooLong);
       return;
@@ -75,8 +79,8 @@ const ChangePassword: React.FC = () => {
   };
 
   return (
-    <Panel title={t.security.passwordTitle} description={t.security.passwordBody}>
-      <form onSubmit={submit} className="flex max-w-md flex-col gap-4">
+    <Panel split title={t.security.passwordTitle} description={t.security.passwordBody}>
+      <form onSubmit={submit} className="flex max-w-md flex-col gap-5">
         <input
           type="email"
           name="email"
@@ -109,8 +113,11 @@ const ChangePassword: React.FC = () => {
           autoComplete="new-password"
           required
           minLength={MIN_PASSWORD_LENGTH}
-          maxLength={72}
-          hint={format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+          hint={
+            <PasswordRule met={!passwordTooShort(next)}>
+              {format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
+            </PasswordRule>
+          }
           value={next}
           onChange={(e) => {
             setNext(e.target.value);
@@ -122,7 +129,6 @@ const ChangePassword: React.FC = () => {
           name="confirm-password"
           autoComplete="new-password"
           required
-          maxLength={72}
           value={confirm}
           error={mismatch ? t.errors.passwordsDoNotMatch : null}
           onChange={(e) => {
@@ -130,8 +136,11 @@ const ChangePassword: React.FC = () => {
             setMismatch(false);
           }}
         />
-        <FormAlert>{error}</FormAlert>
-        <FormAlert tone="success">{saved ? t.security.saved : null}</FormAlert>
+        {/* `empty:-mt-5` takes back the form's gap: the live regions stay mounted while silent. */}
+        <FormAlert className="empty:-mt-5">{error}</FormAlert>
+        <FormAlert tone="success" className="empty:-mt-5">
+          {saved ? t.security.saved : null}
+        </FormAlert>
         <SubmitButton pending={pending} pendingLabel={t.security.saving} className="sm:w-fit">
           {t.security.save}
         </SubmitButton>
@@ -141,21 +150,25 @@ const ChangePassword: React.FC = () => {
 };
 
 const SignOutPanel: React.FC = () => {
-  const t = useUserMessages().security;
-  const { signOut, pending } = useSignOut();
+  const { security: t, menu } = useUserMessages();
+  const { signOut, pending, failed } = useSignOut();
   return (
-    <Panel title={t.signOutTitle} description={t.signOutBody}>
-      <SubmitButton
-        type="button"
-        variant="outline"
-        pending={pending}
-        pendingLabel={t.signingOut}
-        onClick={signOut}
-        className="sm:w-fit"
-      >
-        <LogOut />
-        {t.signOut}
-      </SubmitButton>
+    <Panel split title={t.signOutTitle} description={t.signOutBody}>
+      {/* One grid item: `split` lays the panel's children out in two columns. */}
+      <div>
+        <SubmitButton
+          type="button"
+          variant="outline"
+          pending={pending}
+          pendingLabel={t.signingOut}
+          onClick={signOut}
+          className="sm:w-fit"
+        >
+          <LogOut />
+          {t.signOut}
+        </SubmitButton>
+        <FormAlert className="mt-4 empty:mt-0">{failed ? menu.signOutFailed : null}</FormAlert>
+      </div>
     </Panel>
   );
 };

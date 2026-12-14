@@ -1,116 +1,93 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
-import { Menu, X } from 'lucide-react';
+import { Menu } from 'lucide-react';
 
 import Container from '@/components/Container';
 import { EnglishOnlyNotice } from '@/components/EnglishOnlyNotice';
 import { SkipToContent } from '@/components/SkipToContent';
 import { FooterSection } from '@/components/sections/FooterSection';
 import { Header } from '@/components/sections/Header';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { useMessages } from '@/i18n/LocaleProvider';
+import { cn } from '@/lib/utils';
 
-import { DocNavItem, DocsSidebar } from './DocsSidebar';
+import { DocsSearchButton, DocsSearchProvider } from './DocsSearch';
+import { type DocNavGroup, DocsSidebar } from './DocsSidebar';
 
 interface DocsLayoutProps {
-  docs: DocNavItem[];
+  groups: DocNavGroup[];
+  /** The page's table of contents, in a column of its own on wide screens. */
+  toc?: React.ReactNode;
   children?: React.ReactNode;
 }
 
-export const DocsLayout: React.FC<DocsLayoutProps> = ({ docs, children }) => {
+/**
+ * Sidebar, article, table of contents. Below `lg` the sidebar moves into a drawer, opened from a
+ * bar that stays under the header with the search beside it, so neither is ever a scroll away.
+ */
+export const DocsLayout: React.FC<DocsLayoutProps> = ({ groups, toc, children }) => {
   const t = useMessages().docs.sidebar;
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-
-  // Lock body scroll while the mobile drawer is open, and let Escape close it -
-  // tapping the shade used to be the only way out.
-  useEffect(() => {
-    if (!sidebarOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSidebarOpen(false);
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [sidebarOpen]);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <SkipToContent />
-      <Header />
+    <DocsSearchProvider groups={groups}>
+      <div className="flex min-h-screen flex-col">
+        <SkipToContent />
+        <Header />
 
-      <Container>
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 py-8">
-          {/* mobile toggle for docs sidebar */}
-          <button
-            className="mb-4 inline-flex items-center gap-2 self-start rounded-md border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:hidden"
-            onClick={() => setSidebarOpen(true)}
-            aria-expanded={sidebarOpen}
-          >
-            <Menu className="size-4" aria-hidden="true" />
-            {t.menu}
-          </button>
-
-          <div className="flex w-full gap-2">
-            {/* desktop sidebar, hidden on small screens */}
-            <DocsSidebar
-              docs={docs}
-              className="sticky top-20 hidden max-h-[calc(100vh-6rem)] self-start overflow-y-auto md:block"
-              onLinkClick={() => setSidebarOpen(false)}
-            />
-
-            {/* Deliberately NOT .markdown-body - that class carries
-                github-markdown-css, which restyles every ol/ul/a underneath
-                it. The docs chrome (breadcrumb, pager, index cards) lives
-                here; only the rendered markdown opts into it. */}
-            <div id="main" className="w-full min-w-0">
-              <EnglishOnlyNotice className="mx-2 mb-6 sm:mx-4" />
-              {children}
-            </div>
-          </div>
+        <div className="sticky top-16 z-30 border-b border-border bg-background/95 backdrop-blur lg:hidden">
+          <Container className="flex items-center gap-2 py-2">
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="outline" className="shrink-0 rounded-lg">
+                  <Menu />
+                  {t.menu}
+                </Button>
+              </SheetTrigger>
+              <SheetContent title={t.menuDialog} closeLabel={t.close} className="max-w-xs px-3">
+                <DocsSidebar
+                  groups={groups}
+                  onLinkClick={() => setMenuOpen(false)}
+                  className="mt-10"
+                />
+              </SheetContent>
+            </Sheet>
+            <DocsSearchButton />
+          </Container>
         </div>
-      </Container>
 
-      {/* overlay sidebar for mobile */}
-      {sidebarOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.menuDialog}
-          className="fixed inset-0 z-50 flex md:hidden"
-        >
-          <div className="relative w-72 overflow-y-auto bg-background p-4 shadow-lg">
-            <button
-              onClick={() => setSidebarOpen(false)}
-              aria-label={t.close}
-              autoFocus
-              className="absolute right-3 top-3 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <X className="size-4" />
-            </button>
-            <DocsSidebar
-              docs={docs}
-              className="w-full border-r-0"
-              onLinkClick={() => setSidebarOpen(false)}
-            />
-          </div>
+        <Container className="flex-1">
           <div
-            className="flex-grow bg-black/50"
-            aria-hidden="true"
-            onClick={() => setSidebarOpen(false)}
-          />
-        </div>
-      )}
+            className={cn(
+              'grid grid-cols-[minmax(0,1fr)] gap-10 py-6 md:py-8 lg:grid-cols-[14rem_minmax(0,1fr)]',
+              toc && 'xl:grid-cols-[14rem_minmax(0,1fr)_13rem]'
+            )}
+          >
+            <div className="hidden lg:block">
+              <div className="sticky top-24 flex max-h-[calc(100vh-7rem)] flex-col gap-5 overflow-y-auto pb-4">
+                <DocsSearchButton className="shrink-0" />
+                <DocsSidebar groups={groups} />
+              </div>
+            </div>
 
-      <FooterSection />
-    </div>
+            {/* Deliberately NOT .markdown-body - that class carries github-markdown-css, which
+                restyles every ol/ul/a underneath it. The docs chrome (breadcrumb, pager, index
+                cards) lives here; only the rendered markdown opts into it. */}
+            <main id="main" className="min-w-0 scroll-mt-20">
+              <EnglishOnlyNotice className="mb-6" />
+              {children}
+            </main>
+
+            {toc && <div className="hidden xl:block">{toc}</div>}
+          </div>
+        </Container>
+
+        <FooterSection />
+      </div>
+    </DocsSearchProvider>
   );
 };
 

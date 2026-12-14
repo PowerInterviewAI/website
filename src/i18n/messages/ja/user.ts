@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'お支払い',
     security: 'セキュリティ',
     signOut: 'ログアウト',
+    signOutFailed:
+      'ログアウトできませんでした。まだログインしたままです。接続を確認してもう一度お試しください。',
   },
   fields: {
     passwordHint: '{min} 文字以上。',
@@ -47,6 +49,9 @@ export const user: User = {
       'コードが間違っているか、有効期限が切れています。新しいコードをリクエストしてください。',
     disposableEmail:
       '一時的なメールアドレスや使い捨てのメールアドレスは使用できません。普段お使いのメールアドレスを使用してください。',
+    emailTaken: 'このメールアドレスのアカウントはすでにあります。ログインしてください。',
+    emailTakenAs:
+      'この受信箱のアカウントは {email} ですでに登録されています。そのアドレスでログインしてください。',
     currentPasswordWrong: '現在のパスワードが正しくありません。',
     invalidEmail: '有効なメールアドレスを入力してください。',
   },
@@ -143,7 +148,7 @@ export const user: User = {
     extend: 'パスを延長',
     getPass: '無制限にする',
     renew: 'パスを更新',
-    trialHint: 'パスがあれば面接は無制限になり、最も高性能なモデルを使えます。',
+    trialHint: 'パスがあれば、Max モデルで面接が無制限になります。',
     expiredHint: '更新すると再び無制限で使えます。使い残した無料時間はそのまま残ります。',
     downloadTitle: 'デスクトップアプリを入手',
     downloadBody: '面接は Windows と macOS 向けの Power Interview AI アプリで行います。',
@@ -163,6 +168,23 @@ export const user: User = {
     nameRequired: '名前を入力してください。',
     nameTooLong: '名前は {max} 文字以内で入力してください。',
     nameHint: '{max} 文字以内。ログイン用のメールアドレスは変わりません。',
+    start: {
+      title: '最初の面接まで 3 ステップ',
+      done: '完了',
+      account: 'アカウントを作成',
+      install: 'デスクトップアプリをインストール',
+      installBody: 'Windows または macOS 版を入手し、このアカウントでサインインします。',
+      practice: '模擬面接を受ける',
+      practiceBody: '履歴書と求人票を追加し、声に出して答えると、採点レポートが届きます。',
+      guide: 'ガイドを読む',
+    },
+    learn: {
+      title: 'ヘルプとガイド',
+      mock: '模擬面接',
+      live: 'ライブ面接',
+      videos: '動画チュートリアル',
+      fix: '問題を解決する',
+    },
   },
   plans: {
     monthly: '月間',
@@ -193,6 +215,12 @@ export const user: User = {
     },
     pendingManyBody:
       '下の支払い履歴からいずれかを再開できます。完了しなかったお支払いは自動的に期限切れになります。',
+    howTitle: 'お支払いの流れ',
+    howSteps: [
+      'パスと、支払いに使う暗号資産を選びます。',
+      '表示されたアドレスへ、ウォレットや取引所から正確な金額を送ります。',
+      'ネットワークで支払いが確認されると、通常は数分でパスが始まります。',
+    ],
     historyTitle: 'お支払い履歴',
     historyEmpty: 'お支払いはまだありません。',
     historyEmptyHint: '購入したパスはここに表示されます。',

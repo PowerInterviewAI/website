@@ -23,7 +23,7 @@ export const story: Story = {
   tour: {
     title: 'Todo en 90 segundos',
     description:
-      'Entrevistas simuladas, ayuda en vivo, pruebas de código y el informe inteligente tras la llamada, narrado en inglés. Las personas que aparecen son ficticias.',
+      'Entrevistas simuladas, ayuda en directo, pruebas de código y el informe inteligente tras la llamada, narrado en inglés. Las personas que aparecen son ficticias.',
     play: 'Reproducir el recorrido de 90 segundos',
   },
   modes: {
@@ -76,11 +76,11 @@ export const story: Story = {
       },
       {
         title: 'Exporta la sesión',
-        body: 'Guarda un resumen, la transcripción y cada sugerencia en Word o Markdown.',
+        body: 'Guarda un resumen, la transcripción y tus sugerencias en directo en Word o Markdown.',
       },
     ],
     imageAlt:
-      'Power Interview AI en una sesión de ejemplo: puntos clave sugeridos sobre la transcripción en directo',
+      'Power Interview AI en una sesión de ejemplo: cada pregunta del entrevistador en una burbuja de chat, con una respuesta sugerida debajo',
     cta: 'Prueba gratis la ayuda en directo',
     note: 'Usa la ayuda en directo solo en entrevistas que permitan herramientas de IA. Sigue siempre las normas de cada empresa.',
   },
@@ -159,12 +159,12 @@ export const story: Story = {
         body: 'Cada línea de la conversación, con el hablante y la hora.',
       },
       {
-        title: 'Todas las sugerencias guardadas',
+        title: 'Tus sugerencias en directo',
         body: 'Los puntos clave que viste, junto a la pregunta que respondía cada uno.',
       },
       {
         title: 'Word o Markdown',
-        body: 'Se ofrece al detener la sesión, o expórtalo cuando quieras desde la barra de herramientas.',
+        body: 'Se ofrece al detener la sesión y antes de cualquier acción que la descartaría.',
       },
     ],
     panel: 'Notas de la entrevista',
@@ -195,7 +195,7 @@ export const story: Story = {
       ],
     },
     cta: 'Obtén notas de tu próxima llamada',
-    note: 'Las notas salen de una sesión en vivo: úsala solo en entrevistas que permitan herramientas de IA y sigue siempre las normas de cada empresa.',
+    note: 'Las notas salen de una sesión en directo: úsala solo en entrevistas que permitan herramientas de IA y sigue siempre las normas de cada empresa.',
   },
   checker: {
     label: '¿Está disponible mi idioma?',
@@ -203,11 +203,5 @@ export const story: Story = {
     voice: 'Hablado y escrito',
     written: 'Preguntas escritas',
     none: 'Sin resultados. Prueba con el nombre en inglés o nativo.',
-  },
-  showcase: {
-    eyebrow: 'Dentro de la app',
-    title: 'Cada pantalla que ves es la app real',
-    body: 'La configuración, tu perfil, la entrevista de práctica, las sugerencias en vivo, el informe con puntuación y la exportación, capturados en la app de escritorio.',
-    link: 'Ver la documentación',
   },
 };

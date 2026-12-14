@@ -2,8 +2,10 @@
 
 import React from 'react';
 
+import { LogOut } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
+import { useSignOut } from '@/hooks/user/useSignOut';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { stripLocale } from '@/i18n/config';
@@ -16,7 +18,9 @@ import { ACCOUNT_NAV } from './accountNav';
  * above it on a phone. Real links either way, so each page has its own URL.
  */
 export const UserNav: React.FC = () => {
-  const t = useUserMessages().nav;
+  const { nav: t, menu } = useUserMessages();
+  const signOutLabel = menu.signOut;
+  const { signOut, pending, failed } = useSignOut();
   const pathname = stripLocale(usePathname());
 
   return (
@@ -50,6 +54,22 @@ export const UserNav: React.FC = () => {
             </li>
           );
         })}
+        {/* Wide screens only: on a phone the header's menu and Security both have it, and a
+            fourth tab that is not a page would crowd the row. */}
+        <li className="hidden lg:mt-2 lg:block lg:border-t lg:border-border lg:pt-2">
+          <button
+            type="button"
+            onClick={() => void signOut()}
+            disabled={pending}
+            className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+          >
+            <LogOut className="size-4" aria-hidden="true" />
+            {signOutLabel}
+          </button>
+          <p role="alert" className="px-3 text-xs text-destructive">
+            {failed ? menu.signOutFailed : null}
+          </p>
+        </li>
       </ul>
     </nav>
   );

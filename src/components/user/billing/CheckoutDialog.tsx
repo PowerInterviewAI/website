@@ -20,12 +20,12 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { ROUTES } from '@/config/routes';
 import { useSessionExpired } from '@/hooks/user/useSessionExpired';
+import { endSession } from '@/hooks/user/useSignOut';
 import { useLocale } from '@/i18n/LocaleProvider';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { LOCALE_META, localizePath } from '@/i18n/config';
 import { format, pluralize } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { markSignedOut } from '@/lib/api/session';
 import {
   type CreatedPayment,
   type Currency,
@@ -393,12 +393,13 @@ const CurrencyStep: React.FC<{
  * a way to switch, is what makes that visible. Switching returns to this checkout once signed in.
  */
 const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
-  const t = useUserMessages().checkout;
+  const { checkout: t, menu } = useUserMessages();
   const locale = useLocale();
   const router = useRouter();
   const [email, setEmail] = useState<string | null>(null);
   const [unknown, setUnknown] = useState(false);
   const [switching, setSwitching] = useState(false);
+  const [switchFailed, setSwitchFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -419,12 +420,12 @@ const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
 
   const switchAccount = async () => {
     setSwitching(true);
-    try {
-      await api.logout();
-    } catch {
-      // Signed out locally either way; the next sign-in replaces the session.
+    setSwitchFailed(false);
+    if (!(await endSession())) {
+      setSwitchFailed(true);
+      setSwitching(false);
+      return;
     }
-    markSignedOut();
     const next = `${ROUTES.userBilling}?plan=${plan}`;
     router.replace(`${localizePath(locale, ROUTES.signIn)}?${new URLSearchParams({ next })}`);
   };
@@ -449,6 +450,9 @@ const BuyingFor: React.FC<{ plan: PassPlan }> = ({ plan }) => {
       >
         {t.notYou}
       </button>
+      <span role="alert" className="text-xs text-destructive">
+        {switchFailed ? menu.signOutFailed : null}
+      </span>
     </p>
   );
 };

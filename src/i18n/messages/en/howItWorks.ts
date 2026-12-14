@@ -1,6 +1,6 @@
 export const howItWorks = {
   eyebrow: 'How it works',
-  title: 'Practice it first, then sit it with backup',
+  title: 'Rehearse first, then take the real call with backup',
   description:
     'Four steps, in the order you actually take them: install, add your context, rehearse against the AI interviewer, then keep the same app open for the interview itself. Whatever the job, and with no browser extension and no meeting bot joining the call on your behalf.',
   steps: [
@@ -14,12 +14,21 @@ export const howItWorks = {
     },
     {
       title: 'Rehearse it as a mock interview',
-      body: 'The first of the two features. An AI interviewer asks its questions out loud, presses on a thin answer the way a real one would, and hands back a scored report on every answer you gave. Do that in the days before the call, not in the post-mortem after it.',
+      body: 'An AI interviewer asks its questions out loud, presses on a thin answer the way a real one would, and hands back a scored report on every answer you gave. Do it in the days before the call, while there is still time to improve.',
     },
     {
-      title: 'Then sit the live interview',
+      title: 'Then take the real interview',
       body: 'When the interview is real, the same app can transcribe the call and suggest talking points beside Zoom, Google Meet or Teams. Use live help only where the employer allows AI tools.',
     },
+  ],
+  /** The home page's shorter copy; `brief` is in the order of `steps`. */
+  homeDescription:
+    'One app from the first rehearsal to the real call. No browser extension, and no bot joins the meeting.',
+  brief: [
+    'Create a free account and install the app on Windows or macOS. You get 15 minutes with every feature.',
+    'Paste both once. They shape the questions, the scoring and the live suggestions.',
+    'Answer out loud, take the follow-ups, and get a score with a stronger version of each answer.',
+    'Keep talking points beside Zoom, Google Meet or Teams, where the employer allows AI tools.',
   ],
   cta: 'Download and try it',
 };

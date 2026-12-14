@@ -1,24 +1,23 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Canonical order for every doc surface (index listing, sidebar nav).
-// Previously the index page and sidebar each hardcoded their own list and
-// had drifted out of sync (the index was missing two slugs) - this is now
-// the single source of truth for both.
+// Canonical grouping and order for every doc surface: the sidebar, the index page, the search
+// dialog and the previous/next pager. Previously the index page and sidebar each hardcoded their
+// own list and had drifted out of sync - this is the single source of truth for all of them.
 //
-// mock-interview sits ahead of live-interview on purpose: a reader who has
-// just installed the app can run a practice session tonight, while the
+// Grouped by what the reader came to do. mock-interview sits ahead of live-interview on purpose:
+// a reader who has just installed the app can run a practice session tonight, while the
 // live-session guide is only useful once a real interview is booked.
-const ORDER = [
-  'introduction',
-  'video-tutorials',
-  'installation',
-  'mock-interview',
-  'live-interview',
-  'how-it-works',
-  'best-practices',
-  'troubleshooting',
-];
+const GROUPS = [
+  { key: 'start', slugs: ['introduction', 'video-tutorials', 'installation'] },
+  { key: 'use', slugs: ['mock-interview', 'live-interview', 'best-practices'] },
+  { key: 'reference', slugs: ['how-it-works', 'troubleshooting'] },
+] as const;
+
+/** Names a group; its label is `docs.sidebar.groups` in the message catalogue. */
+export type DocGroupKey = (typeof GROUPS)[number]['key'];
+
+const ORDER: string[] = GROUPS.flatMap((group) => [...group.slugs]);
 
 const DOCS_DIR = path.join(process.cwd(), 'src/content/docs');
 
@@ -79,15 +78,22 @@ export function getDocTitle(slug: string, raw: string): string {
 // off them first - best-practices.md opens with a blockquote and was printing a
 // literal `> **Be Careful:** > >` onto its card.
 function stripMarkdown(text: string): string {
-  return text
-    .replace(/^\s*>\s?/gm, '') // blockquote markers
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links keep their text
-    .replace(/(\*\*|__)(.*?)\1/g, '$2') // bold
-    .replace(/(\*|_)(.*?)\1/g, '$2') // italic
-    .replace(/`([^`]*)`/g, '$1') // inline code
-    .replace(/\s+/g, ' ')
-    .trim();
+  // Inline code is set aside first: what is in it is literal, not markup.
+  const code: string[] = [];
+  return (
+    text
+      .replace(/`([^`]*)`/g, (_, literal: string) => `\uE000${code.push(literal) - 1}\uE000`)
+      .replace(/^\s*>\s?/gm, '') // blockquote markers
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links keep their text
+      .replace(/\*\*(.*?)\*\*/g, '$1') // bold
+      .replace(/\*(.*?)\*/g, '$1') // italic
+      // Underscores only around whole words, as in markdown: `t.me/power_interview_ai` keeps its own.
+      .replace(/(?<![\p{L}\p{N}_])(__?)(?=\S)(.*?\S)\1(?![\p{L}\p{N}_])/gu, '$2')
+      .replace(/\uE000(\d+)\uE000/g, (_, index: string) => code[Number(index)])
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 function getDocExcerpt(raw: string, title: string, titleMatched: boolean): string {
@@ -146,6 +152,123 @@ export function getAllDocs(): DocListItem[] {
 // H1-extracted titles shown on the index page.
 export function getDocNavItems(): { slug: string; title: string }[] {
   return getDocSlugs().map((slug) => ({ slug, title: slug.replace(/-/g, ' ') }));
+}
+
+/** `items` under their group. A doc missing from GROUPS lands in the last one, so it still shows. */
+export function groupDocs<T extends { slug: string }>(
+  items: T[]
+): { key: DocGroupKey; docs: T[] }[] {
+  return GROUPS.map((group, index) => ({
+    key: group.key,
+    docs: items.filter(
+      (item) =>
+        (group.slugs as readonly string[]).includes(item.slug) ||
+        (index === GROUPS.length - 1 && !ORDER.includes(item.slug))
+    ),
+  }));
+}
+
+export const getDocNavGroups = () => groupDocs(getDocNavItems());
+
+/** Heading text to a URL-friendly id. Letters of any script survive, so a Japanese heading has one. */
+const slugifyHeading = (text: string): string =>
+  text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\p{M}_\s-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+/** Hands out heading ids in document order, numbering a repeat so no two share one. */
+export function createHeadingIds(): (text: string) => string {
+  const seen = new Map<string, number>();
+  return (text) => {
+    const base = slugifyHeading(text) || 'section';
+    const count = seen.get(base) ?? 0;
+    seen.set(base, count + 1);
+    return count === 0 ? base : `${base}-${count}`;
+  };
+}
+
+export interface DocSection {
+  /** 1 for the page title and the text under it, then 2 and 3. Deeper headings stay in the text. */
+  depth: 1 | 2 | 3;
+  id: string;
+  title: string;
+  /** The section's own prose as plain text, without its subsections. */
+  text: string;
+}
+
+/**
+ * A doc cut at its headings. The table of contents and the search index both come from here, and
+ * the ids match the rendered page's because both sides number them with `createHeadingIds`.
+ */
+export function getDocSections(raw: string): DocSection[] {
+  const nextId = createHeadingIds();
+  // Fenced code keeps its characters; only the prose around it is markdown to strip.
+  const sections: (Omit<DocSection, 'text'> & { runs: { code: boolean; text: string }[] })[] = [];
+  const add = (code: boolean, line: string) => {
+    const runs = sections.at(-1)?.runs;
+    const last = runs?.at(-1);
+    if (last?.code === code) last.text += `\n${line}`;
+    else runs?.push({ code, text: line });
+  };
+  let inFence = false;
+
+  for (const line of raw.split(/\r?\n/)) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    const match = inFence ? null : /^(#{1,6})\s+(.+?)\s*$/.exec(line);
+    if (match) {
+      const title = stripMarkdown(match[2]);
+      const id = nextId(title);
+      const depth = match[1].length;
+      if (depth === 1 || depth === 2 || depth === 3) {
+        sections.push({ depth, id, title, runs: [] });
+        continue;
+      }
+      add(false, title);
+      continue;
+    }
+    if (inFence) {
+      add(true, line);
+      continue;
+    }
+    // Table rules and horizontal rules are layout, not words anyone searches for.
+    if (/^\s*\|?[\s:|-]+\|?\s*$/.test(line)) continue;
+    add(false, line.replace(/\|/g, ' '));
+  }
+
+  return sections.map(({ runs, ...section }) => ({
+    ...section,
+    text: runs
+      .map(({ code, text }) => (code ? text.replace(/\s+/g, ' ').trim() : stripMarkdown(text)))
+      .filter(Boolean)
+      .join(' '),
+  }));
+}
+
+// The troubleshooting entries readers look for first, shown on the docs index. Ids rather than
+// text, so the link and its label always come from the page itself.
+const POPULAR_PROBLEMS = [
+  'no-transcription-appearing-at-all',
+  'only-your-voice-is-being-transcribed-not-the-interviewers',
+  'no-reply-suggestions-are-generated',
+  'screen-recording-stops-working-after-updating-the-app-on-macos',
+  'the-app-does-not-launch-after-installation',
+  'hotkeys-are-not-working',
+];
+
+/** Throws at build time when an entry was renamed, rather than shipping a link to nowhere. */
+export function getPopularProblems(): { slug: string; id: string; title: string }[] {
+  const slug = 'troubleshooting';
+  const sections = getDocSections(getDocContent(slug) ?? '');
+  return POPULAR_PROBLEMS.map((id) => {
+    const section = sections.find((s) => s.id === id);
+    if (!section) throw new Error(`docs: no heading #${id} in ${slug}.md`);
+    return { slug, id, title: section.title };
+  });
 }
 
 export interface DocNeighbours {

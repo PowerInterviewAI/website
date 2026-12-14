@@ -5,7 +5,7 @@
 /*
  * Colour system.
  *
- * The accent is the brand orange (hue ~30, matching logo.png and open-graph.png).
+ * The accent is the brand orange (hue ~30, matching logo.png and open-graph.jpg).
  * Everything around it is a neutral grey with a trace of cool (hue 240, 4-6%
  * saturation): a warm or tinted ground competes with a saturated accent, so the
  * surfaces carry no colour of their own and the orange is the only loud thing
@@ -15,8 +15,8 @@
  * display brightness neither white nor black text clears 4.5:1 against it, and
  * as `text-primary` it only manages ~2.8:1 on a white background. So the two
  * themes take the accent from opposite ends:
- *   light - a darkened burnt orange (36% L), white label, 4.8:1 as a fill and
- *           4.9:1 as text on the white background;
+ *   light - a darkened burnt orange (32.5% L), 5.8:1 against white either way, which leaves
+ *           it over 4.5:1 as text on its own tint (`bg-primary/10`: badges, the active link);
  *   dark  - the full-brightness orange, near-black label, 8.2:1 as a fill and
  *           8.7:1 as text.
  * Both stay on the brand hue. Do not lighten the light-mode --primary back to
@@ -40,7 +40,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 240 6% 10%;
 
-    --primary: 28 95% 36%;
+    --primary: 28 95% 32.5%;
     --primary-foreground: 0 0% 100%;
     --secondary: 240 4% 95.8%;
     --secondary-foreground: 240 6% 10%;
@@ -62,7 +62,7 @@
     --border-subtle: 240 6% 91%;
     --border-strong: 240 5% 78%;
     --input: 240 5% 82.6%;
-    --ring: 28 95% 36%;
+    --ring: 28 95% 32.5%;
 
     /* Hue used for the few ambient washes behind product surfaces */
     --glow: 28 96% 56%;
@@ -243,10 +243,11 @@
 /* Markdown rendering tweaks to integrate github-markdown-css with site theme */
 .markdown-body {
   box-sizing: border-box;
-  padding: 1.25rem;
-  background: hsl(var(--card) / 1);
-  color: hsl(var(--card-foreground) / 1);
-  border-radius: 0.5rem;
+  background: transparent;
+  color: hsl(var(--foreground) / 0.88);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.75;
   width: 100%;
 }
 
@@ -272,7 +273,7 @@
  */
 .light .markdown-body,
 .dark .markdown-body {
-  --fgColor-default: hsl(var(--card-foreground));
+  --fgColor-default: hsl(var(--foreground) / 0.88);
   --fgColor-muted: hsl(var(--muted-foreground));
   --fgColor-accent: hsl(var(--primary));
   --fgColor-danger: hsl(var(--destructive));
@@ -280,7 +281,7 @@
   --fgColor-attention: hsl(var(--warning));
   --fgColor-done: hsl(var(--info));
 
-  --bgColor-default: hsl(var(--card));
+  --bgColor-default: transparent;
   --bgColor-muted: hsl(var(--muted));
   --bgColor-neutral-muted: hsl(var(--muted));
   --bgColor-danger-muted: hsl(var(--destructive) / 0.15);
@@ -303,6 +304,87 @@
 /* Table stripes read as banding against a card that is already --bgColor-muted. */
 .markdown-body table tr:nth-child(2n) {
   background-color: hsl(var(--muted) / 0.5);
+}
+
+/*
+ * Reading rhythm: a section is set off by space and one hairline above it, and its heading sits
+ * closer to its own text than to the section before. github-markdown-css rules under h1 and h2
+ * instead, which ties the line to the wrong side.
+ */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: hsl(var(--foreground));
+  scroll-margin-top: 6rem;
+}
+
+/* Below lg the docs bar sits under the header, so an anchor has to clear both. */
+@media (max-width: 1023px) {
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3,
+  .markdown-body h4 {
+    scroll-margin-top: 9rem;
+  }
+}
+
+.markdown-body h1 {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  font-size: clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.markdown-body h2 {
+  margin: 3rem 0 1rem;
+  padding: 2rem 0 0;
+  border: 0;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.markdown-body h3 {
+  margin: 2.25rem 0 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.markdown-body strong {
+  color: hsl(var(--foreground));
+}
+
+.markdown-body a {
+  text-underline-offset: 3px;
+}
+
+/* A note the reader should not skim past. */
+.markdown-body blockquote {
+  margin: 1.5rem 0;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid hsl(var(--primary) / 0.25);
+  border-radius: 0.75rem;
+  background: hsl(var(--primary) / 0.06);
+  color: inherit;
+}
+
+.markdown-body blockquote + blockquote {
+  margin-top: -0.5rem;
+}
+
+.markdown-body kbd {
+  padding: 0.15em 0.45em;
+  border: 1px solid hsl(var(--border-strong));
+  border-radius: 0.375rem;
+  background: hsl(var(--surface-2));
+  box-shadow: 0 1px 0 hsl(var(--border-strong));
+  color: hsl(var(--foreground));
+  font-size: 0.8125em;
+  line-height: 1.4;
+  vertical-align: baseline;
+  white-space: nowrap;
 }
 
 /* Inline code sits in running prose; fenced blocks get the muted slab. */
@@ -366,7 +448,7 @@
 }
 
 .markdown-body li + li {
-  margin-top: 0.25em;
+  margin-top: 0.4em;
 }
 
 /*
@@ -588,93 +670,6 @@
 
 .backdrop-fade-bottom {
   mask-image: radial-gradient(ellipse 80% 70% at 50% 100%, #000 30%, transparent 100%);
-}
-
-/*
- * Glass. Frosted surfaces for content that sits over moving or photographic
- * ground. The tint comes from --background so both themes read as glass;
- * the inset top highlight is the edge that sells it.
- */
-.glass-panel,
-.glass-chip {
-  background: hsl(var(--background) / 0.55);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid hsl(var(--foreground) / 0.1);
-  box-shadow:
-    inset 0 1px 0 hsl(var(--foreground) / 0.08),
-    0 24px 64px -16px rgb(0 0 0 / 0.45);
-}
-
-.glass-chip {
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 9999px;
-  padding: 0.5rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  white-space: nowrap;
-  /* `translate`, not transform, so the float doesn't cancel the chip's rotate-* */
-  animation: chip-float 6s ease-in-out infinite;
-}
-
-.glass-chip + .glass-chip {
-  animation-delay: -3s;
-}
-
-@keyframes chip-float {
-  50% {
-    translate: 0 -8px;
-  }
-}
-
-/* AppShowcaseSection: a wall of real screens laid on a tilted, skewed plane. */
-.showcase-stage {
-  perspective: 1600px;
-  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
-}
-
-.showcase-wall {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  grid-template-columns: repeat(4, 420px);
-  gap: 1.5rem;
-  transform: translate(-50%, -50%) rotateX(32deg) rotateZ(-14deg) skewX(8deg);
-  transform-style: preserve-3d;
-}
-
-.showcase-column {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  will-change: transform;
-  animation: showcase-up 60s linear infinite;
-}
-
-/* Alternate columns run the other way, offset so the rows never line up. */
-.showcase-column-down {
-  margin-top: -8rem;
-  animation-name: showcase-down;
-}
-
-@keyframes showcase-up {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(calc(-50% - 0.75rem));
-  }
-}
-
-@keyframes showcase-down {
-  from {
-    transform: translateY(calc(-50% - 0.75rem));
-  }
-  to {
-    transform: translateY(0);
-  }
 }
 
 /* A resting 3D tilt for product media that straightens when pointed at.

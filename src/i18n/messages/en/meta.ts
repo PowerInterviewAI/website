@@ -15,7 +15,7 @@ export const meta = {
     ogAlt: 'Power Interview AI - AI mock interviews and live interview help',
     twitterTitle: 'Power Interview AI - AI Mock Interview & Live Interview Help',
     twitterDescription:
-      'New users get a 15-minute free trial on our Lite model - every feature, no practical rate limit, no interruptions. Privacy-first AI interview coach for Zoom, Google Meet, Teams. Real-time transcription, AI suggestions, mock interviews, and smart exports.',
+      'New users get a 15-minute free trial on our Lite model - every feature, no practical rate limit. Privacy-first AI interview coach for Zoom, Google Meet, Teams. Real-time transcription, AI suggestions, mock interviews, and smart exports.',
     keywords: [
       'AI interview assistant',
       'interview coach',
@@ -34,7 +34,7 @@ export const meta = {
       'behavioral interview practice',
       'Zoom meeting notes',
       'Google Meet transcript',
-      'Microsoft Teams recording',
+      'Microsoft Teams transcription',
       'smart export',
       'interview transcription',
       'privacy-first',
@@ -72,7 +72,7 @@ export const meta = {
     title: 'Interview in {count} Languages',
     /** `{count}` and `{voices}` are derived from src/config/languages.ts. */
     description:
-      'Practice and sit interviews in {count} languages, with {voices} spoken aloud by the AI mock interviewer. Check yours and start with 15 free minutes.',
+      'Practice and take interviews in {count} languages, with {voices} spoken aloud by the AI mock interviewer. Check yours and start with 15 free minutes.',
   },
   pricing: {
     title: 'Plans & Pricing: 15 Minutes Free',
@@ -82,7 +82,7 @@ export const meta = {
   faq: {
     title: 'FAQ: Mock Interviews, Live Help, Plans',
     description:
-      'Answers on how Power Interview AI works: platform support, languages, privacy and local data, mock interviews, billing and subscriptions.',
+      'Answers on how Power Interview AI works: platform support, languages, privacy and your data, mock interviews, live help, billing and subscriptions.',
   },
   team: {
     title: 'Meet the Team',
@@ -97,14 +97,14 @@ export const meta = {
     /** `{languages}` and `{voices}` are derived from src/config/languages.ts. */
     featureList: [
       'Mock interview: an AI interviewer that speaks its questions and follows up',
-      'Mock interview: every answer scored, with a stronger version written back and exported as DOCX or Markdown',
-      'Live interview: dual-channel transcription with speaker detection',
+      'Mock interview: every answer scored, with a stronger version of it, exportable as DOCX or Markdown',
+      'Live interview: dual-channel transcription with speaker labels',
       'Live interview: AI reply suggestions grounded in your CV and the job description',
       'Live interview: optional screenshot-based coding assistance for technical rounds',
       'Works for any role, not just software engineering - questions and scoring come from the job description you paste in',
       'AI meeting note taker for Zoom, Google Meet and Microsoft Teams, with AI summaries and action items',
       '{languages} interview languages across both the mock session and the live call, {voices} of them spoken aloud by the mock interviewer',
-      '15-minute free trial on our Lite model with every feature - no practical rate limit, no interruptions',
+      '15-minute free trial on our Lite model with every feature and no practical rate limit',
       'Privacy-first: transcripts never retained after the session',
     ],
   },

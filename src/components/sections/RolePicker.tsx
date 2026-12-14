@@ -231,7 +231,7 @@ export const RolePicker: React.FC<{ copy: Story['roles'] }> = ({ copy }) => {
                 aria-pressed={active}
                 onClick={() => goTo(i, 'tab')}
                 className={cn(
-                  'group relative min-h-10 min-w-[5.5rem] flex-1 shrink-0 overflow-hidden rounded-lg border px-3 text-sm font-semibold transition-colors',
+                  'group relative min-h-10 min-w-[5.5rem] shrink-0 grow basis-auto overflow-hidden rounded-lg border px-3 text-sm font-semibold transition-colors lg:basis-0',
                   FOCUS,
                   active
                     ? 'border-primary/60 bg-primary/10 text-foreground'

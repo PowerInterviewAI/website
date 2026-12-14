@@ -36,8 +36,8 @@ export const story: Story = {
     live: {
       tag: '面试中',
       title: '实时面试',
-      body: '通话进行时，在 Zoom、Google Meet 或 Teams 旁显示实时转写和简短要点。',
-      points: ['通话双方都会转写', '基于你简历的建议', '通过截图获得编程帮助'],
+      body: '通话进行时，在 Zoom、Google Meet 或 Teams 旁显示实时转录和简短要点。',
+      points: ['通话双方都会转录', '基于你简历的建议', '通过截图获得编程帮助'],
       link: '了解实时帮助',
     },
   },
@@ -48,7 +48,7 @@ export const story: Story = {
       '应用听取通话双方，并在旁边显示简短、相关的要点，内容来自你的简历和所申请的职位。不会有机器人加入会议。',
     points: [
       {
-        title: '双方声音都转写',
+        title: '双方声音都转录',
         body: '你的麦克风和通话音频，按说话人实时标注。',
       },
       {
@@ -61,10 +61,11 @@ export const story: Story = {
       },
       {
         title: '导出会话',
-        body: '将摘要、转写和所有建议保存为 Word 或 Markdown。',
+        body: '将摘要、转录和实时建议保存为 Word 或 Markdown。',
       },
     ],
-    imageAlt: '示例实时会话中的 Power Interview AI：实时转写上方显示建议的回答要点',
+    imageAlt:
+      '示例实时会话中的 Power Interview AI：面试官的每个问题以聊天气泡显示，下方是建议的回答',
     cta: '免费试用实时帮助',
     note: '请仅在允许使用 AI 工具的面试中使用实时帮助。请始终遵守各雇主的规定。',
   },
@@ -131,12 +132,15 @@ export const story: Story = {
     eyebrow: '面试笔记',
     title: '笔记自动生成',
     description:
-      '说话时无需手动记录。通话结束后，应用会把转写内容整理成结构化笔记，让你记得被问了什么，也知道下一步该做什么。',
+      '说话时无需手动记录。通话结束后，应用会把转录内容整理成结构化笔记，让你记得被问了什么，也知道下一步该做什么。',
     points: [
       { title: 'AI 通话摘要', body: '讨论了什么、你的优势、需要改进的地方以及后续步骤。' },
-      { title: '完整转写', body: '对话中的每一句话，都标注说话人和时间。' },
-      { title: '保留所有建议', body: '你看到的要点，与各自回答的问题并列保存。' },
-      { title: 'Word 或 Markdown', body: '停止会话时会提示保存，也可以随时从工具栏导出。' },
+      { title: '完整转录', body: '对话中的每一句话，都标注说话人和时间。' },
+      { title: '你的实时建议', body: '你看到的要点，与各自回答的问题并列保存。' },
+      {
+        title: 'Word 或 Markdown',
+        body: '停止会话时，以及任何会丢弃内容的操作之前，都会提示保存。',
+      },
     ],
     panel: '面试笔记',
     sample: {
@@ -146,7 +150,7 @@ export const story: Story = {
       summary: '讨论了客户挽回、续约规划和升级处理。回答具体，先讲结果。',
       strengths: { heading: '主要优势', items: ['结果先行，案例清晰', '跟进迅速且用心'] },
       nextSteps: { heading: '后续步骤', items: ['发送恢复计划示例', '准备续约相关指标'] },
-      transcriptHeading: '转写',
+      transcriptHeading: '转录',
       transcript: [
         { speaker: '面试官', text: '请讲一次你挽回不满意客户的经历。' },
         {
@@ -164,11 +168,5 @@ export const story: Story = {
     voice: '语音和文字',
     written: '文字问题',
     none: '未找到。请尝试英文名称或本地名称。',
-  },
-  showcase: {
-    eyebrow: '走进应用',
-    title: '这里的每个界面都是真实应用',
-    body: '设置、个人资料、模拟面试、实时建议、评分报告和导出，均截取自桌面应用。',
-    link: '浏览文档',
   },
 };

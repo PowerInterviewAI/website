@@ -16,12 +16,20 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: 'Ensaie numa entrevista simulada',
-      body: 'O primeiro dos dois recursos. Um entrevistador de IA faz as perguntas em voz alta, insiste quando a resposta é rasa como um de verdade faria e devolve um relatório com nota para cada resposta. Faça isso nos dias antes da chamada, não na análise depois dela.',
+      body: 'Um entrevistador de IA faz as perguntas em voz alta, insiste quando a resposta é rasa como um de verdade faria e devolve um relatório com nota para cada resposta. Faça isso nos dias antes da chamada, enquanto ainda dá tempo de melhorar.',
     },
     {
-      title: 'Depois, faça a entrevista ao vivo',
+      title: 'Depois, faça a entrevista real',
       body: 'Na entrevista real, o mesmo app pode transcrever a chamada e sugerir pontos de fala ao lado do Zoom, Google Meet ou Teams. Use a ajuda ao vivo apenas quando a empresa permitir ferramentas de IA.',
     },
+  ],
+  homeDescription:
+    'Um só app, do primeiro ensaio à chamada real. Sem extensão de navegador e sem bot na reunião.',
+  brief: [
+    'Crie uma conta grátis e instale o app no Windows ou macOS. Você tem 15 minutos com todos os recursos.',
+    'Cole os dois uma única vez. Eles orientam as perguntas, as notas e as sugestões ao vivo.',
+    'Responda em voz alta, encare as perguntas de acompanhamento e receba uma nota com uma versão melhor de cada resposta.',
+    'Tenha pontos de fala ao lado do Zoom, Google Meet ou Teams, quando a empresa permitir ferramentas de IA.',
   ],
   cta: 'Baixe e experimente',
 };

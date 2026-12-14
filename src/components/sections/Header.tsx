@@ -8,9 +8,9 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 import Container from '@/components/Container';
-import { DownloadCta } from '@/components/DownloadCta';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { NavLink } from '@/components/NavLink';
+import { StartCta } from '@/components/StartCta';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -129,7 +129,9 @@ export const Header: React.FC = () => {
                 label={nav[link.id]}
                 href={linkHref(link)}
                 underline
-                className="whitespace-nowrap"
+                // Between lg and xl the bar is tight in the longer languages, and the logo is
+                // already the way home.
+                className={cn('whitespace-nowrap', link.href === ROUTES.home && 'lg:max-xl:hidden')}
                 active={isActive(link)}
                 prefetch={false}
                 plainAnchor={isPlainAnchor(link)}
@@ -141,9 +143,15 @@ export const Header: React.FC = () => {
             <LanguageSwitcher className="mr-1" />
             <ThemeToggle />
             <UserMenu className="ml-1" />
-            <DownloadCta size="sm" className="ml-2" placement="header">
-              {header.download}
-            </DownloadCta>
+            <StartCta
+              size="sm"
+              className="ml-2"
+              placement="header"
+              signedInLabel={header.download}
+              signedInVariant="outline"
+            >
+              {header.startFree}
+            </StartCta>
           </div>
 
           <div className="flex items-center gap-1 lg:hidden">
@@ -181,7 +189,9 @@ export const Header: React.FC = () => {
                     </a>
                   </Button>
                   <SheetClose asChild>
-                    <DownloadCta placement="mobile_menu">{header.download}</DownloadCta>
+                    <StartCta placement="mobile_menu" signedInLabel={header.download}>
+                      {header.startFree}
+                    </StartCta>
                   </SheetClose>
                 </div>
               </SheetContent>

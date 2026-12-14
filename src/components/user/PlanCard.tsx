@@ -14,7 +14,7 @@ import { format, pluralize } from '@/i18n/format';
 import type { Credits } from '@/lib/api/types';
 import { cn } from '@/lib/utils';
 
-import { daysLeft, formatDate, freeTimeLabel, planName, planState } from './format';
+import { daysLeft, formatDate, freeTimeLabel, planName, planState, trialGrant } from './format';
 import { Panel } from './states';
 
 /** Days left at or below which the end date reads as a warning. */
@@ -23,11 +23,12 @@ const EXPIRY_WARNING_DAYS = 3;
 /**
  * What the account has now: the pass and its end date, or the free time left, with the model it
  * runs on. The overview adds the way to buy or extend; Billing does not, since the options are
- * the next thing on that page.
+ * the next thing on that page. `quietCta` hands the page's solid button to the first steps.
  */
-export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
+export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean; quietCta?: boolean }> = ({
   credits,
   showCta = false,
+  quietCta = false,
 }) => {
   const t = useUserMessages();
   const locale = useLocale();
@@ -83,7 +84,7 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
       className={cn(state === 'expired' && 'border-warning/40')}
     >
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex flex-col gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <p className="text-lg font-semibold sm:text-xl">{headline}</p>
           {detail && (
             <p
@@ -92,6 +93,7 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
               {detail}
             </p>
           )}
+          {state === 'trial' && <TrialMeter credits={credits.free_credits} label={headline} />}
           {hint && <p className="max-w-prose text-sm text-muted-foreground">{hint}</p>}
           <ModelLine sota={state === 'active'} />
         </div>
@@ -99,7 +101,7 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
           <Button
             asChild
             size="lg"
-            variant={state === 'active' ? 'outline' : 'default'}
+            variant={state === 'active' || quietCta ? 'outline' : 'default'}
             className="shrink-0"
           >
             <LocalizedLink href={ROUTES.userBilling} prefetch={false}>
@@ -110,6 +112,24 @@ export const PlanCard: React.FC<{ credits: Credits; showCta?: boolean }> = ({
         )}
       </div>
     </Panel>
+  );
+};
+
+/** The free time left as a bar, so "how much is that" needs no arithmetic. */
+const TrialMeter: React.FC<{ credits: number; label: string }> = ({ credits, label }) => {
+  const percent = Math.min(100, Math.max(0, (credits / trialGrant(credits)) * 100));
+  return (
+    <div
+      role="meter"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(percent)}
+      aria-valuetext={label}
+      className="my-2 h-2 w-full max-w-sm overflow-hidden rounded-full bg-muted"
+    >
+      <div className="h-full rounded-full bg-primary" style={{ width: `${percent}%` }} />
+    </div>
   );
 };
 

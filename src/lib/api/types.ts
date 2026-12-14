@@ -105,6 +105,12 @@ export const FUNDS_RECEIVED_STATUSES: readonly string[] = ['confirming', 'confir
 
 /** Mirrors the backend's MIN_PASSWORD_LENGTH for a password being set (sign-up, reset, change). */
 export const MIN_PASSWORD_LENGTH = 8;
+/**
+ * Counted in characters (code points) as the backend does. `length` and the browser's `minLength`
+ * count UTF-16 units, where an emoji is two, so they pass a password the backend then refuses.
+ */
+export const passwordTooShort = (value: string): boolean =>
+  Array.from(value).length < MIN_PASSWORD_LENGTH;
 /** The backend's MAX_USERNAME_LENGTH, applied at signup and rename. */
 export const MAX_USERNAME_LENGTH = 64;
 

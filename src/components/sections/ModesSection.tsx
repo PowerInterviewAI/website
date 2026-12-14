@@ -28,7 +28,7 @@ const MODES = [
 /**
  * The product in one screen: two modes of equal weight, side by side. Each
  * card shows its own demo clip, three facts and a link to the full story,
- * and the deep dives below (PracticeSection, LiveSection) follow in the same
+ * and the deep dives below (PracticeSection, LiveStorySection) follow in the same
  * order. Carries the `features` anchor that the footer and `/features` point at.
  */
 export const ModesSection: React.FC<{ locale: Locale }> = ({ locale }) => {

@@ -90,7 +90,8 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className }
       className={cn('group relative', className)}
     >
       <summary
-        aria-label={`${language.label}: ${LOCALE_META[current].label}`}
+        // Ends with the code the button shows, so saying what is on screen works in voice control.
+        aria-label={`${language.label}: ${LOCALE_META[current].label}, ${current}`}
         className="flex cursor-pointer list-none items-center gap-1 rounded-md border border-border px-2 py-1 text-xs font-medium uppercase text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
       >
         <Globe className="size-3.5" aria-hidden="true" />

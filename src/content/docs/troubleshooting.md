@@ -1,10 +1,15 @@
 # Troubleshooting
 
-Fixes for common Power Interview AI problems: the app not launching, sign-in errors, missing or delayed transcription, empty suggestions, blank screenshots and hotkeys.
+Fixes for common Power Interview AI problems: launch and sign-in errors, missing or delayed transcription, empty suggestions, blank screenshots and hotkeys.
 
 ---
 
 ## Installation & Startup
+
+### Windows or macOS blocks the installer
+
+- **"Windows protected your PC"**: The Windows installer is not code-signed yet. Click **More info**, then **Run anyway**.
+- **"App is damaged" on macOS**: This affects releases older than v1.9.5. Download the [latest installer](/docs/installation) instead.
 
 ### The app does not launch after installation
 
@@ -12,23 +17,33 @@ Fixes for common Power Interview AI problems: the app not launching, sign-in err
 
 - **Missing runtime**: Ensure you are on a supported OS version (Windows 10/11 or macOS 14.4+).
 - **Antivirus blocking**: Some antivirus programs quarantine desktop app binaries. Add the Power Interview AI installation folder to your antivirus exclusion list and try launching again.
-- **Corrupted install**: Uninstall the app, delete any leftover files from `%AppData%\Power Interview AI`, and reinstall.
+- **Corrupted install**: Uninstall the app, delete any leftover files from `%AppData%\power-interview-ai`, and reinstall.
 
 ### The app opens but shows a blank white screen
 
 This typically means the renderer process failed to load.
 
 - Restart the app.
-- If running from source, ensure the Vite dev server started correctly on port 15173 before Electron attempted to connect to it.
-- Check for Node.js version compatibility - Node.js 22.15 or higher is required.
+- Reinstall with the [latest installer](/docs/installation).
+- Only if you run from source: check that the Vite dev server started on port 15173 before Electron tried to connect to it, and that you have Node.js 22.15 or later.
 
 ---
 
 ## macOS Permissions
 
+### System Audio says the tone was not heard
+
+When you click **Grant Access** beside System Audio, the app plays a short, quiet tone and listens for it. If it hears nothing, macOS is not letting the app hear the sound of this computer:
+
+1. Open **System Settings → Privacy & Security → Screen & System Audio Recording** and turn on **Power Interview AI**.
+2. Go back to the app and click **Check Again**.
+3. If it is still not heard, quit the app, open it again and start the session once more.
+
+You can start without it, but the interviewer may not be heard.
+
 ### Screen Recording stops working after updating the app on macOS
 
-Each new build of Power Interview AI is signed independently, so macOS treats an updated app as a different app for permission purposes. After updating, the **Screen Recording** grant from the previous version no longer applies to the new one, and the app will show a **Permissions Required** dialog with Screen Recording marked as denied.
+This affects updates from a release older than v1.9.5. Those builds were each signed independently, so macOS treats the updated app as a different app for permission purposes: the **Screen Recording** grant from the old version no longer applies to the new one, and the app will show a **Permissions Required** dialog with Screen Recording marked as denied.
 
 ![Permissions Required dialog showing Screen Recording access denied](/media/docs/macos/permission-issue.png)
 
@@ -53,15 +68,16 @@ Re-opening **System Settings** and toggling the existing entry back on is not en
 
 ## Authentication
 
-### Cannot log in - "Invalid credentials" error
+### Cannot log in - "Incorrect email or password" error
 
 - Verify your email and password are correct at [powerinterviewai.com](https://www.powerinterviewai.com/).
-- If you recently reset your password, use the new password. Old sessions may be cached; log out completely and log in again.
+- If you recently changed or reset your password, use the new one. If you have forgotten it, use **Forgot your password?** on the sign-in screen.
 - Check that your internet connection is active.
 
 ### Session expires immediately after login
 
-- Your system clock may be out of sync. JWT tokens are time-sensitive. Enable automatic date/time sync in your OS settings.
+- Changing or resetting your password, in the app or on the website, signs you out on every device. Sign in again with the new password.
+- If it keeps happening, contact support using the links at the end of this page.
 
 ---
 
@@ -85,21 +101,22 @@ The app checks connectivity to backend services on startup and periodically duri
 ### No transcription appearing at all
 
 1. Confirm the session is **running**: the control bar shows **Stop** and a green **Listening** indicator.
-2. Open **Audio Options** from the control panel (microphone icon) and verify your physical microphone is selected.
+2. Open **Audio Options** from the control bar (microphone icon) and verify that the microphone you speak into is selected.
 
    ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 
-3. Speak and check if your operating-system audio settings show sound input from the selected device.
+3. Speak and watch the meter beside **Listening**: it should move with your voice. Your own words are not shown during a session, only in the saved report; what appears on screen is what the interviewer says.
 4. Ensure the backend is reachable - transcription is processed on the backend. Try visiting [powerinterviewai.com](https://www.powerinterviewai.com/) to rule out a service outage.
 5. Restart the session.
 
 ### Only your voice is being transcribed (not the interviewer's)
 
-The interviewer's voice is captured via system audio loopback - whatever is playing through your system speakers is automatically picked up. If the interviewer's channel is silent:
+The waiting screen tells you when this happens: "We can hear you, but not the interviewer yet." The interviewer's voice is captured via system audio loopback - whatever this computer is playing is picked up automatically. If the interviewer's channel is silent:
 
-1. Make sure your video call is actually playing audio through your default playback device (e.g., not routing audio only to a secondary device).
+1. Make sure the call is playing on this computer and through its default playback device, not on a phone or a secondary device.
 2. Check your system volume mixer: the video call app's audio level should not be muted or at zero.
-3. Restart the session after verifying audio is coming through the speakers.
+3. On macOS, check that **Power Interview AI** is turned on in **System Settings → Privacy & Security → Screen & System Audio Recording**.
+4. Restart the session once you can hear the call.
 
 ### Transcription is inaccurate or garbled
 
@@ -109,18 +126,18 @@ The interviewer's voice is captured via system audio loopback - whatever is play
 
 ### Transcription has significant delay
 
-- A brief delay (1–3 seconds) is normal for streaming ASR. Longer delays indicate a network issue.
+- A brief delay (1 to 3 seconds) is normal for streaming ASR. Longer delays indicate a network issue.
 - Check your upload bandwidth. The transcription stream sends audio data continuously to the backend.
 - If using a VPN, try disabling it or switching to a VPN server with lower latency.
 
 ### The language button is red and says "Suggestions only"
 
-You changed the interview language mid-session, and only half of it applied: suggestions are being generated in the new language, but transcription could not reconnect and is still arriving in the old one.
+You changed the interview language mid-session, and only half of it applied: suggestions are being generated in the new language, but transcription has not reconnected on the new one yet. The app keeps retrying.
 
 The setting itself is saved, so:
 
-1. Try picking the language again - the reconnect may simply have hit a momentary network problem.
-2. If it fails again, **Stop** and **Start** the assistant. The next session opens both audio channels on the stored language, and the warning clears.
+1. Give it a moment and check your connection.
+2. If it does not come back, press **Stop**, save the interview if you want to keep it, and start the live assistant again. The next session opens both audio channels on the stored language, and the warning clears.
 
 The setting is deliberately kept rather than rolled back on failure. Reverting it would leave you with no route to the language you picked.
 
@@ -142,7 +159,9 @@ If the device you picked could not be opened - unplugged, held by another applic
 
 ### No reply suggestions are generated
 
-- Verify your **Profile** (CV / resume) and **Context** (job description) fields are filled in. The AI requires this information to generate useful responses.
+- On Windows 10 or a Mac, check whether the interviewer is playing on speakers. Your microphone can hear them too, and the app can take their question for your own words and not answer it. Turn the volume down, or listen through headphones. On Windows 11 the app removes their voice from your microphone.
+- A question asked while you are talking is answered once you pause. If you go on to answer it yourself, the suggestion is dropped.
+- Press `Ctrl+Shift+F11` to ask for a suggestion yourself at any point.
 - Confirm the backend is reachable (see [Cannot connect to the backend services](#cannot-connect-to-the-backend-services)).
 - Ensure the session is active and transcription is running. Suggestions require conversation data.
 
@@ -155,7 +174,7 @@ If the device you picked could not be opened - unplugged, held by another applic
 ### Suggestions are cut off mid-sentence
 
 - This can happen when the session is stopped during streaming. Restart the session; the next interviewer question gets a new suggestion.
-- Poor network conditions can interrupt streaming. Check your connection.
+- A dropped connection keeps the text that arrived and shows the error under it. Check your connection, then press `Ctrl+Shift+F11` to ask again.
 
 ---
 
@@ -164,7 +183,7 @@ If the device you picked could not be opened - unplugged, held by another applic
 ### Screenshot capture produces a blank or black image
 
 - Some applications use hardware acceleration that prevents software-level screen capture.
-  - In Chrome/Edge: launch with `--disable-gpu-sandbox` or use the built-in window capture workaround.
+  - In Chrome/Edge: turn off graphics (hardware) acceleration in the browser's System settings and restart the browser.
   - For other apps: try taking a screenshot using your OS screenshot tool first to confirm the issue is application-specific.
 - Ensure the target window is not minimized when you press `Ctrl+Shift+F9`.
 
@@ -185,7 +204,6 @@ Shortcuts on this page are written in their Windows form. On macOS the base modi
 - Power Interview AI registers global hotkeys through Electron. Another application may already be using the same key combination.
   - Check for conflicting applications: screen recorders, game overlays, other productivity tools.
   - Quit potential conflicting apps and test whether the hotkeys register.
-- On some systems, `Ctrl+Shift+1–9` may conflict with browser tab management shortcuts. Ensure your browser is not in focus trapping these keys.
 - Restart Power Interview AI to re-register the hotkeys.
 
 ### Pressing `Ctrl+Shift+Q` closes the browser tab instead of the assistant
@@ -212,15 +230,15 @@ If the window is still not visible, or it was minimized in stealth mode (which h
 
 ### I want to clear session data (transcripts and suggestions)
 
-Transcripts and suggestions are kept only in memory, never written to disk unless you save them. Press **Stop** and choose **Discard and go home** in the save prompt, or start a new session, and they are cleared. Your profile, credentials, and configuration are not affected.
+Transcripts and suggestions are kept only in memory, never written to disk unless you save them. Press **Stop** and choose **Discard and go home** in the save prompt, and they are cleared. Your profile, credentials, and configuration are not affected.
 
 ### I want to sign out and remove my account data
 
-Open the account menu (your initial at the bottom of the navigation rail, or ☰ in the titlebar) and select **Sign out**. Local data such as session tokens and device settings are managed by Electron Store in your user profile folder (`%AppData%\Power Interview AI`). You can delete this folder manually after signing out to remove all locally stored data. Your interview configuration (full name, profile/CV, context) is stored with your account rather than in that folder, so it will be restored the next time you sign in.
+Open the account menu (your initial at the bottom of the navigation rail, or ☰ in the titlebar) and select **Sign out**. Local data such as session tokens and device settings are managed by Electron Store in your user profile folder (`%AppData%\power-interview-ai` on Windows, `~/Library/Application Support/power-interview-ai` on macOS). You can delete this folder manually after signing out to remove all locally stored data. Your interview configuration (full name, profile/CV, context) is stored with your account rather than in that folder, so it will be restored the next time you sign in.
 
 ### The app is logging me out automatically
 
-Your session token may have expired. Log in again. If this happens repeatedly, check your system clock is synchronized correctly as session tokens rely on accurate timestamps.
+A session expires after seven days without use, and changing or resetting your password signs out every device. Sign in again.
 
 ---
 

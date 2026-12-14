@@ -43,14 +43,11 @@ import { Plan } from '@/types';
  * page is a Search policy violation, not just a stale number.
  *
  * There is deliberately no `aggregateRating`. It used to claim 4.8 from 156
- * ratings while `src/config/testimonials.ts` is an empty array and no rating,
- * review or vote appears anywhere on the site. Google requires review markup to
- * reflect ratings genuinely visible on the page; inventing them risks a manual
- * action against the whole domain. That file's own comment already spells this
- * out - "fabricated testimonials on a page that also emits Product/Review
- * structured data are both a trust problem and a search-policy violation" - and
- * this block was the violation it was warning about. Restore it only when real
- * ratings are collected and shown, and derive it from that same data.
+ * ratings that nobody had collected, and no rating or review appears on the
+ * site. Google requires review markup to reflect ratings genuinely visible on
+ * the page; inventing them risks a manual action against the whole domain.
+ * Restore it only when real ratings are collected and shown, and derive it
+ * from that same data.
  */
 export function buildSoftwareApplicationJsonLd(plans: Plan[] | null, locale: Locale) {
   const messages = getMessages(locale);
@@ -72,7 +69,7 @@ export function buildSoftwareApplicationJsonLd(plans: Plan[] | null, locale: Loc
     operatingSystem: 'Windows, macOS',
     downloadUrl: absoluteUrl(localizePath(locale, DOWNLOAD_HREF)),
     description: structured.softwareDescription,
-    image: `${SITE_URL}/brand/open-graph.png`,
+    image: `${SITE_URL}/brand/open-graph.jpg`,
     // The Organization block in the root layout carries the full record.
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
@@ -97,7 +94,7 @@ export function buildSoftwareApplicationJsonLd(plans: Plan[] | null, locale: Loc
     }),
     // Grouped the way the page groups them: the mock interview first, the
     // live interview second, then what holds for both. A flat list here while
-    // the page is organised around two named features is markup that no longer
+    // the page is organized around two named features is markup that no longer
     // describes the page it sits on.
     featureList: structured.featureList.map((feature) =>
       format(feature, { languages: LANGUAGE_COUNT, voices: VOICE_LANGUAGE_COUNT })
@@ -194,7 +191,7 @@ export const buildDocArticleJsonLd = ({
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
   inLanguage: 'en',
-  image: `${SITE_URL}/brand/open-graph.png`,
+  image: `${SITE_URL}/brand/open-graph.jpg`,
   author: { '@id': ORGANIZATION_ID },
   publisher: { '@id': ORGANIZATION_ID },
   about: { '@id': SOFTWARE_ID },

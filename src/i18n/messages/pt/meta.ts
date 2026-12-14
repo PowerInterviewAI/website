@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - Entrevista simulada com IA e ajuda ao vivo',
     twitterTitle: 'Power Interview AI - Entrevista simulada e ajuda ao vivo',
     twitterDescription:
-      'Novos usuários ganham 15 minutos grátis com nosso modelo Lite, com todos os recursos, sem limite de uso na prática e sem interrupções. Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Google Meet e Teams. Transcrição em tempo real, sugestões com IA, entrevistas simuladas e exportação inteligente.',
+      'Novos usuários ganham 15 minutos grátis com nosso modelo Lite, com todos os recursos e sem limite de uso na prática. Coach de entrevistas com IA e privacidade em primeiro lugar para Zoom, Google Meet e Teams. Transcrição em tempo real, sugestões com IA, entrevistas simuladas e exportação inteligente.',
     keywords: [
       'assistente de entrevista com IA',
       'coach de entrevistas',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       'treino de entrevista comportamental',
       'anotações do Zoom',
       'transcrição do Google Meet',
-      'gravação do Microsoft Teams',
+      'transcrição do Microsoft Teams',
       'transcrição de entrevista',
       'privacidade',
       'pagamento com criptomoedas',
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: 'Perguntas frequentes: treino e preços',
     description:
-      'Respostas sobre o Power Interview AI: plataformas, idiomas, privacidade e dados locais, entrevistas simuladas, cobrança e assinaturas.',
+      'Respostas sobre o Power Interview AI: plataformas, idiomas, privacidade e dados, entrevistas simuladas, ajuda ao vivo, cobrança e assinaturas.',
   },
   team: {
     title: 'Conheça a equipe',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       'Entrevista simulada: um entrevistador de IA que faz as perguntas em voz alta e aprofunda',
       'Entrevista simulada: cada resposta avaliada, com uma versão mais forte e exportação em DOCX ou Markdown',
-      'Entrevista ao vivo: transcrição em dois canais com detecção de quem fala',
+      'Entrevista ao vivo: transcrição em dois canais com indicação de quem fala',
       'Entrevista ao vivo: sugestões de resposta com IA baseadas no seu currículo e na descrição da vaga',
       'Entrevista ao vivo: ajuda opcional com código a partir de capturas para etapas técnicas',
       'Serve para qualquer cargo, não só engenharia de software: perguntas e avaliação vêm da descrição da vaga que você cola',
       'Anotações com IA para Zoom, Google Meet e Microsoft Teams, com resumos e itens de ação gerados por IA',
       '{languages} idiomas de entrevista no treino e na chamada ao vivo, {voices} deles falados em voz alta pelo entrevistador simulado',
-      'Teste grátis de 15 minutos com nosso modelo Lite e todos os recursos, sem limite de uso na prática e sem interrupções',
+      'Teste grátis de 15 minutos com nosso modelo Lite e todos os recursos, sem limite de uso na prática',
       'Privacidade em primeiro lugar: transcrições nunca são guardadas depois da sessão',
     ],
   },

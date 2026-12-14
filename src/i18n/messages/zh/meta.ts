@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - AI 模拟面试与实时面试助手',
     twitterTitle: 'Power Interview AI - AI 模拟面试与实时面试助手',
     twitterDescription:
-      '新用户可用我们的 Lite 模型免费试用 15 分钟 - 功能齐全，实际上没有使用限制，也不会中断。隐私优先的 AI 面试教练，支持 Zoom、Google Meet、Teams。实时转录、AI 建议、模拟面试和智能导出。',
+      '新用户可用我们的 Lite 模型免费试用 15 分钟 - 功能齐全，实际上没有使用限制。隐私优先的 AI 面试教练，支持 Zoom、Google Meet、Teams。实时转录、AI 建议、模拟面试和智能导出。',
     keywords: [
       'AI 面试助手',
       '面试教练',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       '行为面试练习',
       'Zoom 会议纪要',
       'Google Meet 转录',
-      'Microsoft Teams 录制',
+      'Microsoft Teams 转录',
       '面试转录',
       '隐私优先',
       '加密货币支付',
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: '常见问题：模拟面试、实时帮助与价格',
     description:
-      '关于 Power Interview AI 的常见问题：支持 Windows 与 macOS、面试语言、隐私与本地数据、模拟面试如何评分、实时帮助如何工作，以及免费 15 分钟和订阅如何计费。',
+      '关于 Power Interview AI 的常见问题：支持 Windows 与 macOS、面试语言、隐私与数据、模拟面试如何评分、实时帮助如何工作，以及免费 15 分钟和订阅如何计费。',
   },
   team: {
     title: '团队介绍',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       '模拟面试：大声提问并追问的 AI 面试官',
       '模拟面试：为每个回答打分，写回更有力的版本，可导出为 DOCX 或 Markdown',
-      '实时面试：带说话人识别的双通道转录',
+      '实时面试：标注说话人的双通道转录',
       '实时面试：基于你的简历和职位描述的 AI 回答建议',
       '实时面试：面向技术环节、基于截图的可选编程辅助',
       '适用于任何岗位，不只是软件工程 - 问题和评分都来自你粘贴的职位描述',
       '适用于 Zoom、Google Meet 和 Microsoft Teams 的 AI 会议纪要，含 AI 摘要和待办事项',
       '模拟面试和实时通话支持 {languages} 种面试语言，其中 {voices} 种由模拟面试官大声说出',
-      '使用 Lite 模型免费试用全部功能 15 分钟 - 实际上没有使用限制，也不会中断',
+      '使用 Lite 模型免费试用全部功能 15 分钟 - 实际上没有使用限制',
       '隐私优先：会话结束后从不保留转录内容',
     ],
   },

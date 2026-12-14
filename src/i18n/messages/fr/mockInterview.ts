@@ -16,17 +16,13 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Vous répondez à voix haute',
-      body: 'Votre micro est transcrit pendant que vous parlez, et vous passez à la suite quand vous êtes prêt. Les suggestions de l’assistant en direct restent désactivées sauf si vous les activez : l’intérêt de l’exercice, c’est que vous réfléchissiez vous-même.',
+      body: 'Votre micro est transcrit pendant que vous parlez, et vous passez à la suite quand vous êtes prêt. Une suggestion de l’assistant en direct apparaît après chaque question, à comparer avec votre réponse. Désactivez les suggestions quand vous voulez réfléchir entièrement par vous-même.',
     },
     {
       title: 'Vous recevez un bilan',
       body: 'Une note globale avec vos points forts et vos lacunes, puis chaque question notée séparément, avec l’explication de la note et une version plus solide de votre réponse.',
     },
   ],
-  headphones: {
-    badge: 'Casque',
-    text: 'Portez-le pour un entretien d’entraînement. Avec des haut-parleurs, la fin d’une question parlée peut se retrouver au début de la réponse que votre micro transcrit.',
-  },
   details: {
     scored: {
       title: 'Noté à partir de votre propre matériel',

@@ -30,7 +30,7 @@ export const faq = {
       question: 'Is Power Interview AI legal to use?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI is designed for legitimate educational and interview preparation purposes. However, you are responsible for ensuring your use complies with applicable laws and the terms of service of platforms you use. Always use ethically and legally.',
+        'Power Interview AI is designed for legitimate learning and interview preparation. You are responsible for making sure your use complies with applicable laws and with the terms of the platforms you use. Always use it ethically and legally.',
     },
     {
       question: 'Can I practice with a mock interview?',
@@ -42,7 +42,7 @@ export const faq = {
       question: 'How does the privacy protection work?',
       category: 'privacy',
       answer:
-        'Your interview configuration - full name, profile/CV, and context - is saved to your account so it follows you across devices. Transcripts and screenshots are sent to our AI services when you request a suggestion, and transcripts are never persisted on our servers: they exist only for the length of your session. Your session token and device settings stay on your machine. We never sell or share your personal information.',
+        'Your interview configuration - full name, profile/CV, and context - is saved to your account so it follows you across devices. During a session, audio is streamed to our services for transcription, and the transcript and your profile are used to write each suggestion. Screenshots are uploaded when you capture them and deleted within six hours. Audio and transcripts are never stored on our servers. Your session token and device settings stay on your machine. We never sell your personal information.',
     },
     {
       question: 'Which AI model powers the suggestions?',
@@ -66,13 +66,13 @@ export const faq = {
       question: 'Do I need special hardware to run Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'Power Interview AI runs on most modern Windows and Mac computers without special hardware. A stable internet connection improves streaming quality.',
+        'No. Power Interview AI runs on most modern Windows and Mac computers. You need a working microphone and a stable internet connection.',
     },
     {
       question: 'How accurate is the AI transcription?',
       category: 'product',
       answer:
-        'Our real-time transcription uses advanced ASR (Automatic Speech Recognition) with dual-channel support and speaker detection. Accuracy depends on audio quality, but it performs excellently in typical interview scenarios with clear audio.',
+        'It depends mostly on audio quality: a clear microphone and a stable connection give the best results. Your microphone and the call audio are transcribed as two separate channels, so each line carries the right speaker.',
     },
     {
       question: 'Can I use this for coding interviews?',
@@ -102,13 +102,13 @@ export const faq = {
       question: 'What payment methods do you accept?',
       category: 'billing',
       answer:
-        'We accept cryptocurrency only. No credit card, PayPal, or traditional bank payments are required. This ensures maximum privacy and security for your transactions. Simply purchase coins and use them to pay for a monthly, quarterly or annual pass in your account on our website, which the app opens for you.',
+        'Cryptocurrency only. There is no card, PayPal or bank payment, so we never ask for card or bank details. You pay once for a monthly, quarterly or annual pass in your account on our website, which the app opens for you.',
     },
     {
       question: 'Is there a free trial?',
       category: 'billing',
       answer:
-        'Yes! New users get 15 free minutes on our Lite model - with no practical rate limit and no interruptions. It includes every feature: live suggestions, triggered suggestions and mock interview practice. A subscription moves you to the Max model with unlimited interview time.',
+        'Yes! New users get 15 free minutes on our Lite model, with no practical rate limit. Every feature is included: live suggestions, triggered suggestions and mock interviews. A subscription moves you to the Max model with unlimited interview time.',
     },
     {
       question: 'Can I use my account on more than one computer?',

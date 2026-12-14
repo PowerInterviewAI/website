@@ -83,7 +83,7 @@ export function buildMetadata({
         : undefined,
       images: [
         {
-          url: '/brand/open-graph.png',
+          url: '/brand/open-graph.jpg',
           width: 1200,
           height: 630,
           alt: SITE_NAME,
@@ -94,7 +94,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: ['/brand/open-graph.png'],
+      images: ['/brand/open-graph.jpg'],
     },
   };
 }

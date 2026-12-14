@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - KI-Probeinterviews und Live-Interviewhilfe',
     twitterTitle: 'Power Interview AI - KI-Probeinterview & Live-Interviewhilfe',
     twitterDescription:
-      'Neue Nutzer:innen bekommen 15 Minuten gratis mit unserem Lite-Modell - alle Funktionen, praktisch ohne Ratenlimit, ohne Unterbrechungen. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
+      'Neue Nutzer:innen bekommen 15 Minuten gratis mit unserem Lite-Modell - alle Funktionen, praktisch ohne Ratenlimit. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
     keywords: [
       'KI-Interviewassistent',
       'Interviewcoach',
@@ -28,7 +28,7 @@ export const meta: Meta = {
       'Verhaltensinterview üben',
       'Zoom-Protokoll',
       'Google-Meet-Transkript',
-      'Microsoft-Teams-Aufzeichnung',
+      'Microsoft-Teams-Transkription',
       'Interview-Transkription',
       'Datenschutz',
       'Krypto-Zahlung',
@@ -71,7 +71,7 @@ export const meta: Meta = {
   faq: {
     title: 'FAQ: Probeinterview, Live-Hilfe, Preise',
     description:
-      'Antworten zu Power Interview AI: Plattformen, Sprachen, Datenschutz und lokale Daten, Probeinterviews, Abrechnung und Abonnements.',
+      'Antworten zu Power Interview AI: Plattformen, Sprachen, Datenschutz, Probeinterviews, Live-Hilfe, Abrechnung und Abonnements.',
   },
   team: {
     title: 'Lerne das Team kennen',
@@ -86,13 +86,13 @@ export const meta: Meta = {
     featureList: [
       'Probeinterview: ein KI-Interviewer, der seine Fragen ausspricht und nachhakt',
       'Probeinterview: jede Antwort bewertet, mit einer stärkeren Version, exportierbar als DOCX oder Markdown',
-      'Live-Interview: Zweikanal-Transkription mit Sprechererkennung',
+      'Live-Interview: Zweikanal-Transkription mit Sprecherangabe',
       'Live-Interview: KI-Antwortvorschläge auf Basis deines Lebenslaufs und der Stellenbeschreibung',
       'Live-Interview: optionale Programmierhilfe per Screenshot für technische Runden',
       'Für jede Rolle, nicht nur Softwareentwicklung - Fragen und Bewertung stammen aus der Stellenbeschreibung, die du einfügst',
       'KI-Protokollant für Zoom, Google Meet und Microsoft Teams, mit KI-Zusammenfassungen und Aufgaben',
       '{languages} Interviewsprachen im Probeinterview und im Live-Gespräch, {voices} davon vom Probeinterviewer laut gesprochen',
-      '15 Minuten gratis mit unserem Lite-Modell und allen Funktionen - praktisch ohne Ratenlimit, ohne Unterbrechungen',
+      '15 Minuten gratis mit unserem Lite-Modell und allen Funktionen - praktisch ohne Ratenlimit',
       'Datenschutz zuerst: Transkripte werden nach der Sitzung nie aufbewahrt',
     ],
   },

@@ -8,6 +8,19 @@ type UserCopy = Messages['user'];
 /** Credits the free trial spends per minute: backend `CREDITS_PER_MINUTE`. */
 export const CREDITS_PER_MINUTE = 10;
 
+/** What a new account starts with: backend `TRIAL_INITIAL_CREDITS`, 15 minutes. */
+const TRIAL_CREDITS = 15 * CREDITS_PER_MINUTE;
+
+/** What one started with until 9 December 2026. Those accounts kept the balance they had. */
+const OLD_TRIAL_CREDITS = 30 * CREDITS_PER_MINUTE;
+
+/**
+ * What this balance started from. The backend does not say, so it is read off the balance: more
+ * than today's grant can only be the old one. An old account below that reads as a new one.
+ */
+export const trialGrant = (freeCredits: number): number =>
+  freeCredits > TRIAL_CREDITS ? OLD_TRIAL_CREDITS : TRIAL_CREDITS;
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function formatDate(locale: string, value: number | string | null | undefined): string {
@@ -82,6 +95,10 @@ export function planState(credits: Credits, now: number): PlanState {
   if (expiresAt !== null) return 'expired';
   return 'trial';
 }
+
+/** A trial nobody has used yet: no interview has run, so the app is likely not installed. */
+export const isUntouchedTrial = (credits: Credits, now: number): boolean =>
+  planState(credits, now) === 'trial' && credits.free_credits === trialGrant(credits.free_credits);
 
 /** The free time left, in the locale: "42 minutes", "1 hour 5 minutes", "less than a minute". */
 export function freeTimeLabel(t: UserCopy, locale: Locale, freeCredits: number): string {

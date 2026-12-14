@@ -19,6 +19,8 @@ export const user: User = {
     billing: 'Pagamentos',
     security: 'Segurança',
     signOut: 'Sair',
+    signOutFailed:
+      'Não foi possível sair, e sua sessão continua aberta. Verifique sua conexão e tente novamente.',
   },
   fields: {
     passwordHint: 'Pelo menos {min} caracteres.',
@@ -46,6 +48,9 @@ export const user: User = {
     invalidCode: 'O código está errado ou expirou. Peça um novo.',
     disposableEmail:
       'Endereços de e-mail temporários ou descartáveis não são aceitos. Use um endereço permanente.',
+    emailTaken: 'Este e-mail já tem uma conta. Entre com ela.',
+    emailTakenAs:
+      'Esta caixa de entrada já tem uma conta, cadastrada como {email}. Entre com esse endereço.',
     currentPasswordWrong: 'Sua senha atual está incorreta.',
     invalidEmail: 'Digite um e-mail válido.',
   },
@@ -141,7 +146,7 @@ export const user: User = {
     extend: 'Estender seu passe',
     getPass: 'Ilimitado',
     renew: 'Renovar seu passe',
-    trialHint: 'Com um passe as entrevistas são ilimitadas e usam o modelo mais forte.',
+    trialHint: 'Com um passe você tem entrevistas ilimitadas no modelo Max.',
     expiredHint:
       'Renove para voltar a ter entrevistas ilimitadas. O tempo grátis não usado é mantido.',
     downloadTitle: 'Baixe o app para desktop',
@@ -162,6 +167,24 @@ export const user: User = {
     nameRequired: 'Digite seu nome.',
     nameTooLong: 'Use um nome com no máximo {max} caracteres.',
     nameHint: 'Até {max} caracteres. Seu e-mail de acesso continua o mesmo.',
+    start: {
+      title: 'Três passos até sua primeira entrevista',
+      done: 'Concluído',
+      account: 'Crie sua conta',
+      install: 'Instale o app para desktop',
+      installBody: 'Baixe para Windows ou macOS e entre com esta conta.',
+      practice: 'Faça uma entrevista simulada',
+      practiceBody:
+        'Adicione seu currículo e a descrição da vaga, responda em voz alta e receba um relatório com nota.',
+      guide: 'Ler o guia',
+    },
+    learn: {
+      title: 'Ajuda e guias',
+      mock: 'Entrevista simulada',
+      live: 'Entrevista ao vivo',
+      videos: 'Tutoriais em vídeo',
+      fix: 'Resolver um problema',
+    },
   },
   plans: {
     monthly: 'mensal',
@@ -192,6 +215,12 @@ export const user: User = {
     },
     pendingManyBody:
       'Continue um deles no histórico de pagamentos abaixo. Um pagamento não concluído expira sozinho.',
+    howTitle: 'Como funciona o pagamento',
+    howSteps: [
+      'Escolha um passe e a criptomoeda com que quer pagar.',
+      'Envie o valor exato para o endereço mostrado, de qualquer carteira ou corretora.',
+      'Seu passe começa quando a rede confirma o pagamento, geralmente em alguns minutos.',
+    ],
     historyTitle: 'Histórico de pagamentos',
     historyEmpty: 'Nenhum pagamento ainda.',
     historyEmptyHint: 'Seus passes aparecem aqui depois da compra.',

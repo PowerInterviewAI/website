@@ -5,7 +5,7 @@ export const contact = {
   discord: { handle: 'Community server', blurb: 'Chat with other candidates and the team' },
   telegram: { blurb: 'Announcements and quick questions' },
   x: { blurb: 'Product updates' },
-  email: { name: 'Email', blurb: 'Detailed enquiries, billing, and refunds' },
+  email: { name: 'Email', blurb: 'Detailed inquiries, billing, and refunds' },
   github: { blurb: 'Releases, issues, and source' },
 };
 

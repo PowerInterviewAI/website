@@ -1,4 +1,4 @@
-import { DownloadCta } from '@/components/DownloadCta';
+import { StartCta } from '@/components/StartCta';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Reveal } from '@/components/ui/reveal';
@@ -77,13 +77,13 @@ export const PricingCards: React.FC<{ locale: Locale }> = ({ locale }) => {
               </div>
 
               {free || plan.plan === 'free' ? (
-                <DownloadCta
+                <StartCta
                   className="mt-auto w-full"
                   variant={plan.popular ? 'default' : 'outline'}
                   placement="pricing"
                 >
                   {copy.startFree}
-                </DownloadCta>
+                </StartCta>
               ) : (
                 // Straight to checkout for this pass. A signed-out visitor is sent through
                 // sign-in by src/proxy.ts and comes back here with the plan still chosen.
