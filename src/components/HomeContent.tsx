@@ -3,17 +3,14 @@ import { type ReactNode } from 'react';
 import { SkipToContent } from '@/components/SkipToContent';
 import { StickyDownloadBar } from '@/components/StickyDownloadBar';
 import {
-  CodingSection,
   FAQSection,
   FooterSection,
   Header,
   HeroSection,
   InstallPanel,
-  LanguageMarquee,
   LanguagesSection,
-  LiveSection,
+  LiveStorySection,
   ModesSection,
-  NotesSection,
   PracticeSection,
   RolesSection,
 } from '@/components/sections';
@@ -28,9 +25,9 @@ interface HomeContentProps {
 
 // The order follows a visitor's questions. What is it: the hero, with the 90-second tour, then two
 // modes of equal weight side by side, then one deep dive each - the mock interview (before the
-// call) and the live assistant (during it), with the coding helper and the notes it leaves as part
-// of live. Is it for me: my job, then my language. How do I start, what does it cost, what am I
-// still unsure of. Every section asks for the same next step, the free account (StartCta), and the
+// call) and the live assistant (during it), with the coding helper and the notes it leaves as tabs
+// of the live section, so the three take one screen rather than three. Is it for me: my job, then
+// my language. What does it cost, how do I start, what am I still unsure of. Every section asks for the same next step, the free account (StartCta), and the
 // solid button is kept for the two modes, the steps and the plans. Long reference material lives
 // on /mock-interview, /languages, /how-it-works, /team and the docs.
 export function HomeContent({
@@ -49,14 +46,11 @@ export function HomeContent({
         <HeroSection locale={locale} />
         <ModesSection locale={locale} />
         <PracticeSection locale={locale} />
-        <LiveSection locale={locale} />
-        <CodingSection locale={locale} />
-        <NotesSection locale={locale} />
+        <LiveStorySection locale={locale} />
         <RolesSection locale={locale} />
-        <LanguageMarquee />
         <LanguagesSection locale={locale} />
-        {howItWorksSection}
         {pricingSection}
+        {howItWorksSection}
         <FAQSection locale={locale} />
         <InstallPanel />
         {contactSection}

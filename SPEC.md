@@ -45,7 +45,7 @@ Every page lives under `src/app/[locale]/`. `src/config/routes.ts` is the single
 
 ## Home page composition
 
-`src/components/HomeContent.tsx` (Server Component) assembles, in order: `Header`, `HeroSection`, `ModesSection`, `PracticeSection`, `LiveSection`, `CodingSection`, `NotesSection`, `LanguageMarquee`, `LanguagesSection`, `RolesSection`, `AppShowcaseSection`, `HowItWorksSection`, `PricingSection`, `FAQSection`, `InstallPanel`, `ContactSection`, `FooterSection`.
+`src/components/HomeContent.tsx` (Server Component) assembles, in order: `Header`, `HeroSection`, `ModesSection`, `PracticeSection`, `LiveStorySection` (tabs: `LivePanel`, `CodingPanel`, `NotesPanel`), `RolesSection`, `LanguagesSection` (with `LanguageMarquee` on top), `PricingSection`, `HowItWorksSection`, `FAQSection`, `InstallPanel`, `ContactSection`, `FooterSection`.
 
 ## Documentation content
 
