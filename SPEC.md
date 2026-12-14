@@ -4,7 +4,7 @@
 
 Power Interview AI's marketing site, documentation and web account area: a Next.js App Router app with no database of its own, deployed to Vercel with normal server rendering.
 
-- **Package name**: `power-interview-hero` (`package.json`); the desktop app's version is tracked in the `client-app` repository, not here
+- **Package name**: `power-interview-ai-website` (`package.json`); the desktop app's version is tracked in the `client-app` repository, not here
 - **Stack**: React 18 + TypeScript + Next.js 16 (App Router) + Tailwind CSS 3
 - **Languages**: nine (`en`, `de`, `es`, `fr`, `pt`, `ru`, `ja`, `ko`, `zh`); English URLs carry no prefix
 - **Deployment**: Vercel, standard Next.js build; `vercel.json` sets the framework and limits automatic deployments to `main`
