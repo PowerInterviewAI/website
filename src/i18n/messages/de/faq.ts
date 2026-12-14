@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: 'Brauche ich spezielle Hardware für Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'Nein. Power Interview AI läuft auf den meisten modernen Windows- und Mac-Computern. Du brauchst ein funktionierendes Mikrofon, eine stabile Internetverbindung und Kopfhörer, damit das Mikrofon die Stimme der interviewenden Person nicht aufnimmt.',
+        'Nein. Power Interview AI läuft auf den meisten modernen Windows- und Mac-Computern. Du brauchst ein funktionierendes Mikrofon und eine stabile Internetverbindung.',
     },
     {
       question: 'Wie genau ist die KI-Transkription?',
       category: 'product',
       answer:
-        'Das hängt vor allem von der Audioqualität ab: Ein klares Mikrofon, Kopfhörer und eine stabile Verbindung liefern die besten Ergebnisse. Dein Mikrofon und der Ton des Anrufs werden als zwei getrennte Kanäle transkribiert, sodass jede Zeile der richtigen Person zugeordnet ist.',
+        'Das hängt vor allem von der Audioqualität ab: Ein klares Mikrofon und eine stabile Verbindung liefern die besten Ergebnisse. Dein Mikrofon und der Ton des Anrufs werden als zwei getrennte Kanäle transkribiert, sodass jede Zeile der richtigen Person zugeordnet ist.',
     },
     {
       question: 'Kann ich das für Programmierinterviews nutzen?',

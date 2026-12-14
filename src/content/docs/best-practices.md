@@ -42,10 +42,6 @@ The more aligned your context is to the actual interview, the more targeted and 
 
 ## Audio Setup
 
-### Wear Headphones
-
-On speakers, your microphone hears the interviewer as well as you do. The app then takes their question for something you said, and can stop answering it with no error to tell you why. It asks whether your headphones are on before every session for this reason.
-
 ### Use a Dedicated Microphone
 
 The built-in laptop microphone often picks up keyboard sounds, fan noise, and room echo, all of which reduce transcription accuracy. A USB headset or desktop microphone with noise cancellation produces significantly better results.
@@ -142,7 +138,7 @@ Before every interview, run through this checklist:
 - [ ] Context field has the correct job description for this role
 - [ ] A mock interview has been run against that context, and its report read
 - [ ] **Power Interview AI is started before joining the meeting**
-- [ ] Headphones are on, and the microphone is selected and tested
+- [ ] The microphone is selected and tested
 - [ ] Interview language is set to the language the interview will actually be conducted in
 - [ ] Power Interview AI window is positioned and hotkeys tested
 

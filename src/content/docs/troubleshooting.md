@@ -148,7 +148,7 @@ If the device you picked could not be opened - unplugged, held by another applic
 
 ### No reply suggestions are generated
 
-- Wear headphones. On speakers your microphone hears the interviewer too, and the app can take their question for your own words and not answer it.
+- On Windows 10 or a Mac, check whether the interviewer is playing on speakers. Your microphone can hear them too, and the app can take their question for your own words and not answer it. Turn the volume down, or listen through headphones. On Windows 11 the app removes their voice from your microphone.
 - A question asked while you are talking is answered once you pause. If you go on to answer it yourself, the suggestion is dropped.
 - Press `Ctrl+Shift+F11` to ask for a suggestion yourself at any point.
 - Confirm the backend is reachable (see [Cannot connect to the backend services](#cannot-connect-to-the-backend-services)).

@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: 'Eine Gesamtbewertung mit Stärken und Lücken, dann jede Frage einzeln bewertet, mit Begründung und einer stärkeren Version deiner Antwort.',
     },
   ],
-  headphones: {
-    badge: 'Kopfhörer',
-    text: 'Trag sie im Probeinterview. Über Lautsprecher kann das Ende einer gesprochenen Frage am Anfang der Antwort landen, die dein Mikrofon transkribiert.',
-  },
   details: {
     scored: {
       title: 'Bewertet an deinem eigenen Material',

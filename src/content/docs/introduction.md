@@ -138,4 +138,4 @@ Before getting started, ensure you have the following:
 
 - A Power Interview AI account (sign up in the application or on the website)
 - A Windows 10/11 PC or a Mac on macOS 14.4 or later (Apple Silicon or Intel)
-- A working microphone, and headphones so it does not pick up the interviewer
+- A working microphone

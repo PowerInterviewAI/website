@@ -22,10 +22,6 @@ export const mockInterview = {
       body: 'An overall score with your strengths and gaps, then every question scored on its own with why it landed where it did and a stronger version of the answer you gave.',
     },
   ],
-  headphones: {
-    badge: 'Headphones',
-    text: 'Wear them for a mock session. On speakers, the tail of a spoken question can land at the start of the answer your microphone is transcribing.',
-  },
   details: {
     scored: {
       title: 'Scored against your own material',

@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: '강점과 보완점이 담긴 종합 점수, 그리고 질문마다 따로 매긴 점수와 그 이유, 내 답변을 더 낫게 고친 버전을 받습니다.',
     },
   ],
-  headphones: {
-    badge: '헤드폰',
-    text: '모의 면접 때는 헤드폰을 쓰세요. 스피커를 쓰면 읽어 준 질문의 끝부분이 마이크가 전사하는 답변의 앞부분에 섞일 수 있습니다.',
-  },
   details: {
     scored: {
       title: '내 자료로 채점',

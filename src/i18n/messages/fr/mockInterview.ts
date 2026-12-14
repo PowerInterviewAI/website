@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: 'Une note globale avec vos points forts et vos lacunes, puis chaque question notée séparément, avec l’explication de la note et une version plus solide de votre réponse.',
     },
   ],
-  headphones: {
-    badge: 'Casque',
-    text: 'Portez-le pour un entretien d’entraînement. Avec des haut-parleurs, la fin d’une question parlée peut se retrouver au début de la réponse que votre micro transcrit.',
-  },
   details: {
     scored: {
       title: 'Noté à partir de votre propre matériel',

@@ -66,13 +66,13 @@ export const faq = {
       question: 'Do I need special hardware to run Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'No. Power Interview AI runs on most modern Windows and Mac computers. You need a working microphone and a stable internet connection, and headphones so the microphone does not pick up the interviewer.',
+        'No. Power Interview AI runs on most modern Windows and Mac computers. You need a working microphone and a stable internet connection.',
     },
     {
       question: 'How accurate is the AI transcription?',
       category: 'product',
       answer:
-        'It depends mostly on audio quality: a clear microphone, headphones and a stable connection give the best results. Your microphone and the call audio are transcribed as two separate channels, so each line carries the right speaker.',
+        'It depends mostly on audio quality: a clear microphone and a stable connection give the best results. Your microphone and the call audio are transcribed as two separate channels, so each line carries the right speaker.',
     },
     {
       question: 'Can I use this for coding interviews?',

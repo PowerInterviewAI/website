@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: '运行 Power Interview AI 需要特殊硬件吗？',
       category: 'gettingStarted',
       answer:
-        '不需要。Power Interview AI 可在大多数现代 Windows 电脑和 Mac 上运行。你需要一个正常工作的麦克风和稳定的网络连接，并戴上耳机，以免麦克风收录面试官的声音。',
+        '不需要。Power Interview AI 可在大多数现代 Windows 电脑和 Mac 上运行。你需要一个正常工作的麦克风和稳定的网络连接。',
     },
     {
       question: 'AI 转录的准确度如何？',
       category: 'product',
       answer:
-        '主要取决于音频质量：清晰的麦克风、耳机和稳定的网络连接效果最好。你的麦克风和通话音频作为两个独立通道转录，因此每句话都会标注正确的说话人。',
+        '主要取决于音频质量：清晰的麦克风和稳定的网络连接效果最好。你的麦克风和通话音频作为两个独立通道转录，因此每句话都会标注正确的说话人。',
     },
     {
       question: '可以用于编程面试吗？',

@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: 'Uma nota geral com pontos fortes e lacunas e, depois, cada pergunta avaliada separadamente, com o motivo da nota e uma versão mais forte da sua resposta.',
     },
   ],
-  headphones: {
-    badge: 'Fones de ouvido',
-    text: 'Use fones numa entrevista simulada. Com alto-falantes, o fim de uma pergunta falada pode cair no começo da resposta que seu microfone está transcrevendo.',
-  },
   details: {
     scored: {
       title: 'Avaliada com o seu próprio material',

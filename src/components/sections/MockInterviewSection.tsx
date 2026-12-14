@@ -5,7 +5,6 @@ import {
   ClipboardCheck,
   Coins,
   FileDown,
-  Headphones,
   Languages,
   type LucideIcon,
   Mic,
@@ -15,7 +14,6 @@ import {
 } from 'lucide-react';
 
 import { StartCta } from '@/components/StartCta';
-import { Badge } from '@/components/ui/badge';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
 import { LANGUAGE_COUNT, VOICE_LANGUAGE_COUNT } from '@/config/languages';
@@ -102,16 +100,6 @@ export const MockInterviewSection: React.FC<MockInterviewSectionProps> = ({
           );
         })}
       </ol>
-
-      <Reveal className="mx-auto mt-4 max-w-6xl">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-border-subtle bg-surface-1 px-5 py-4">
-          <Badge variant="outline" size="sm">
-            <Headphones aria-hidden="true" />
-            {copy.headphones.badge}
-          </Badge>
-          <p className="text-sm text-muted-foreground">{copy.headphones.text}</p>
-        </div>
-      </Reveal>
 
       <div className="mx-auto mt-6 grid max-w-6xl gap-4 sm:grid-cols-2">
         {details.map((detail, index) => (

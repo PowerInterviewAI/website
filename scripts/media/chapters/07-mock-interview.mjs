@@ -107,7 +107,7 @@ export default {
       hold: 1500,
     },
     {
-      say: 'Headphones on, and go!',
+      say: 'Ready? Then go!',
       do: async (d) => {
         const last = `[...document.querySelectorAll('[role=dialog] button')].filter((b) => __shown(b) && b.clientWidth > 60).at(-1)`;
         for (let i = 0; i < 3 && !['generating', 'speaking', 'listening'].includes(mock(d)); i++) {

@@ -54,13 +54,13 @@ export const faq: Faq = {
       question: 'Preciso de um hardware especial para usar o Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'Não. O Power Interview AI funciona na maioria dos computadores Windows e Mac modernos. Você precisa de um microfone funcionando e de uma conexão estável com a internet, além de fones para que o microfone não capte o entrevistador.',
+        'Não. O Power Interview AI funciona na maioria dos computadores Windows e Mac modernos. Você precisa de um microfone funcionando e de uma conexão estável com a internet.',
     },
     {
       question: 'Qual é a precisão da transcrição com IA?',
       category: 'product',
       answer:
-        'Depende principalmente da qualidade do áudio: um microfone limpo, fones e uma conexão estável dão os melhores resultados. Seu microfone e o áudio da chamada são transcritos em dois canais separados, então cada linha traz quem realmente falou.',
+        'Depende principalmente da qualidade do áudio: um microfone limpo e uma conexão estável dão os melhores resultados. Seu microfone e o áudio da chamada são transcritos em dois canais separados, então cada linha traz quem realmente falou.',
     },
     {
       question: 'Posso usar em entrevistas de programação?',

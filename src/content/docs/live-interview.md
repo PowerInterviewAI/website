@@ -10,7 +10,7 @@ If the interview has not happened yet, start with the [Mock Interview](/docs/moc
 
 1. Launch Power Interview AI.
 2. Review configuration and settings to ensure your profile is complete and devices are set up correctly.
-3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app first asks whether your job context is up to date, then whether your headphones are on: on speakers the microphone hears the interviewer too, and suggestions for that question can silently fail to appear. If other apps could capture the window, it tells you that as well.
+3. Click **Start live assistant** on the home screen to activate transcription and AI assistance. The app first asks whether your job context is up to date. If other apps could capture the window, it tells you that as well.
 
 Once started, the app begins capturing audio from your configured microphone (your voice) and the system audio loopback (the interviewer's voice). Both channels are transcribed in real time. The interviewer's words appear as chat bubbles, with the suggested answer beside each question.
 

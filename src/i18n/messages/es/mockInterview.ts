@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: 'Una puntuación global con tus fortalezas y carencias y, después, cada pregunta puntuada por separado, con el porqué y una versión más sólida de tu respuesta.',
     },
   ],
-  headphones: {
-    badge: 'Auriculares',
-    text: 'Úsalos en una entrevista de práctica. Con altavoces, el final de una pregunta hablada puede colarse al principio de la respuesta que transcribe tu micrófono.',
-  },
   details: {
     scored: {
       title: 'Puntuada con tu propio material',

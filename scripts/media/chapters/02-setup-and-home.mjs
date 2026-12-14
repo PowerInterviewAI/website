@@ -65,7 +65,7 @@ export default {
     },
     {
       pre: next,
-      say: 'Choose your microphone, and test it. And plug in headphones: on speakers, the app would hear the interviewer twice.',
+      say: 'Choose your microphone, and test it.',
       hold: 400,
     },
     {

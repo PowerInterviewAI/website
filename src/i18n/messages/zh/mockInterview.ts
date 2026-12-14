@@ -23,10 +23,6 @@ export const mockInterview: MockInterview = {
       body: '包含优势和不足的总分，然后每个问题单独评分，说明得分原因，并给出你回答的更有力版本。',
     },
   ],
-  headphones: {
-    badge: '耳机',
-    text: '模拟面试时请戴耳机。使用扬声器时，问题读出的尾音可能会混进麦克风正在转录的回答开头。',
-  },
   details: {
     scored: {
       title: '用你自己的资料评分',

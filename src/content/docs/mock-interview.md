@@ -22,7 +22,7 @@ Start here if your interview is still ahead: you can run a session tonight, and 
 
 If your name or profile is missing, the app says so and sends you to **Account** rather than starting a session you would have to abandon.
 
-**Wear headphones.** A mock interview never captures system audio, so the risk on speakers is not the echo a live session has to deal with - it is the tail of the spoken question arriving at the start of the answer your microphone is transcribing. The app shows a headphone notice before every session for exactly this, after asking whether your job context is up to date.
+The app asks whether your job context is up to date before every session.
 
 ---
 
