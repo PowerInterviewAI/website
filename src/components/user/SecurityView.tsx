@@ -12,7 +12,7 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import { MIN_PASSWORD_LENGTH, passwordTooLong, passwordTooShort } from '@/lib/api/types';
 
 import { errorMessage } from './errors';
 import { FormAlert, PasswordField, PasswordRule, SubmitButton } from './form';
@@ -46,6 +46,10 @@ const ChangePassword: React.FC = () => {
     event.preventDefault();
     setSaved(false);
     setError(null);
+    if (passwordTooShort(next)) {
+      setError(format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH }));
+      return;
+    }
     if (passwordTooLong(next)) {
       setError(t.errors.passwordTooLong);
       return;
@@ -110,7 +114,7 @@ const ChangePassword: React.FC = () => {
           required
           minLength={MIN_PASSWORD_LENGTH}
           hint={
-            <PasswordRule met={next.length >= MIN_PASSWORD_LENGTH}>
+            <PasswordRule met={!passwordTooShort(next)}>
               {format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
             </PasswordRule>
           }
@@ -150,18 +154,21 @@ const SignOutPanel: React.FC = () => {
   const { signOut, pending, failed } = useSignOut();
   return (
     <Panel split title={t.signOutTitle} description={t.signOutBody}>
-      <SubmitButton
-        type="button"
-        variant="outline"
-        pending={pending}
-        pendingLabel={t.signingOut}
-        onClick={signOut}
-        className="sm:w-fit"
-      >
-        <LogOut />
-        {t.signOut}
-      </SubmitButton>
-      <FormAlert className="mt-4 empty:mt-0">{failed ? menu.signOutFailed : null}</FormAlert>
+      {/* One grid item: `split` lays the panel's children out in two columns. */}
+      <div>
+        <SubmitButton
+          type="button"
+          variant="outline"
+          pending={pending}
+          pendingLabel={t.signingOut}
+          onClick={signOut}
+          className="sm:w-fit"
+        >
+          <LogOut />
+          {t.signOut}
+        </SubmitButton>
+        <FormAlert className="mt-4 empty:mt-0">{failed ? menu.signOutFailed : null}</FormAlert>
+      </div>
     </Panel>
   );
 };

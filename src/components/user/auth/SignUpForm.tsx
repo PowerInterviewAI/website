@@ -10,14 +10,20 @@ import { useUserMessages } from '@/i18n/UserMessagesProvider';
 import { LOCALE_META } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { ApiError, api } from '@/lib/api/client';
-import { MAX_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, passwordTooLong } from '@/lib/api/types';
+import {
+  MAX_USERNAME_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  passwordTooLong,
+  passwordTooShort,
+} from '@/lib/api/types';
 import { isMalformedEmail } from '@/lib/email';
 
-import { UserFacingError, errorMessage, isWrongPassword } from '../errors';
+import { UserFacingError, errorMessage } from '../errors';
 import { Field, FormAlert, PasswordField, PasswordRule, SubmitButton } from '../form';
 import { formatNodes } from '../formatNodes';
 import { AuthCard } from './AuthCard';
 import { CodeStep } from './CodeStep';
+import { signInAfterLostAnswer } from './recover';
 
 type Step = 'email' | 'code' | 'details';
 const STEPS: Step[] = ['email', 'code', 'details'];
@@ -170,8 +176,8 @@ const DetailsStep: React.FC<{
   onCodeExpired: () => void;
 }> = ({ email, code, name, onName, onDone, onCreated, onCodeExpired }) => {
   const t = useUserMessages();
-  // An earlier try may have created the account before its answer was lost.
-  const maybeCreated = useRef(false);
+  // Passwords of earlier tries that may have created the account before their answer was lost.
+  const maybeCreated = useRef<string[]>([]);
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [mismatch, setMismatch] = useState(false);
@@ -191,6 +197,10 @@ const DetailsStep: React.FC<{
       setError(format(t.overview.nameTooLong, { max: MAX_USERNAME_LENGTH }));
       return;
     }
+    if (passwordTooShort(password)) {
+      setError(format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH }));
+      return;
+    }
     if (passwordTooLong(password)) {
       setError(t.errors.passwordTooLong);
       return;
@@ -206,22 +216,19 @@ const DetailsStep: React.FC<{
     } catch (err) {
       const reason = err instanceof ApiError ? err.code : null;
       const codeExpired = reason === 'INVALID_VERIFICATION_CODE';
-      if (err instanceof ApiError && err.isAmbiguous) maybeCreated.current = true;
+      if (err instanceof ApiError && err.isAmbiguous) maybeCreated.current.push(password);
       // "Already registered" after a lost answer is most likely this very sign-up, and so is an
       // expired code, which the backend checks first. The password settles it: if it signs in, the
       // account is theirs and there is nothing to report.
-      if (maybeCreated.current && (codeExpired || reason === 'CONFLICT')) {
+      if (maybeCreated.current.length > 0 && (codeExpired || reason === 'CONFLICT')) {
         try {
-          await api.login(email, password);
-          return onDone();
+          // Refused, it is not this sign-up's account: what the backend said stands.
+          if (await signInAfterLostAnswer(email, password, maybeCreated.current)) return onDone();
         } catch (signInErr) {
-          // A refused password means it is not this sign-up's account: what the backend said stands.
-          // Any other failure settles nothing, so say that one and let the reader try again.
-          if (!isWrongPassword(signInErr)) {
-            setError(errorMessage(t, signInErr));
-            setPending(false);
-            return;
-          }
+          // Nothing settled, so say this one and let the reader try again.
+          setError(errorMessage(t, signInErr));
+          setPending(false);
+          return;
         }
       }
       if (codeExpired) return onCodeExpired();
@@ -260,7 +267,7 @@ const DetailsStep: React.FC<{
         required
         minLength={MIN_PASSWORD_LENGTH}
         hint={
-          <PasswordRule met={password.length >= MIN_PASSWORD_LENGTH}>
+          <PasswordRule met={!passwordTooShort(password)}>
             {format(t.fields.passwordHint, { min: MIN_PASSWORD_LENGTH })}
           </PasswordRule>
         }
