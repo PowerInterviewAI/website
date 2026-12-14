@@ -1,4 +1,3 @@
-export * from './CodingSection';
 export * from './ContactSection';
 export * from './FAQSection';
 export * from './FooterSection';
@@ -6,10 +5,9 @@ export * from './Header';
 export * from './HowItWorksSection';
 export * from './LanguageMarquee';
 export * from './LanguagesSection';
-export * from './LiveSection';
+export * from './LiveStorySection';
 export * from './MockInterviewSection';
 export * from './ModesSection';
-export * from './NotesSection';
 export * from './PracticeSection';
 export * from './PricingSection';
 export * from './RolesSection';

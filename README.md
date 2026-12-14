@@ -56,7 +56,7 @@ Every page is also served under a locale prefix (`/de`, `/es`, `/fr`, `/pt`, `/r
 
 `HowItWorksSection`, `PricingSection` and `FAQSection` appear on the home page and on a page of their own. Their `standalone` prop moves the heading from `h2` to `h1`, and on the home page `FAQSection` shows only the first two questions per category. `MockInterviewSection` and `TeamSection` render only on their own routes.
 
-The home page presents the two modes as equals, in the order a candidate meets them: `ModesSection` shows a Before (mock interview) and a During (live assistant) card side by side, followed by `PracticeSection` and `LiveSection`, and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that balance when adding sections (see `CLAUDE.md`).
+The home page presents the two modes as equals, in the order a candidate meets them: `ModesSection` shows a Before (mock interview) and a During (live assistant) card side by side, followed by `PracticeSection` and `LiveStorySection` (live help, coding and notes as tabs), and step three of `HowItWorksSection` is the rehearsal, step four the live call. Keep that balance when adding sections (see `CLAUDE.md`).
 
 ## 📚 Documentation content
 

@@ -60,7 +60,7 @@ export const story = {
     title: 'Talking points while the call is happening',
     description:
       'The app listens to both sides of the call and puts short, relevant points beside it, drawn from your CV and the job you applied for. No bot joins the meeting.',
-    /** Same order as the icons in LiveSection. `{count}` is LANGUAGE_COUNT. */
+    /** Same order as the icons in LivePanel. `{count}` is LANGUAGE_COUNT. */
     points: [
       {
         title: 'Both voices, transcribed',
@@ -155,7 +155,7 @@ export const story = {
     title: 'Your notes write themselves',
     description:
       'Nothing to type while you talk. When the call ends, the app turns the transcript into structured notes, so you remember what was asked and know what to do next.',
-    /** Same order as the icons in NotesSection. */
+    /** Same order as the icons in NotesPanel. */
     points: [
       {
         title: 'An AI summary of the call',

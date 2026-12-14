@@ -22,6 +22,7 @@ import { getMessages } from '@/i18n/messages';
 import { cn } from '@/lib/utils';
 
 import { LanguageChecker } from './LanguageChecker';
+import { LanguageMarquee } from './LanguageMarquee';
 
 /**
  * The full language list, rather than the count on its own.
@@ -135,6 +136,9 @@ export const LanguagesSection: React.FC<{ locale: Locale; standalone?: boolean }
           voices: VOICE_LANGUAGE_COUNT,
         })}
       />
+
+      {/* On home the marquee leads in from the heading; /languages lists the voiced tiles instead. */}
+      {!standalone && <LanguageMarquee className="mt-10" />}
 
       <LanguageChecker copy={story.checker} languages={checkerLanguages} />
 

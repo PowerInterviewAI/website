@@ -42,18 +42,21 @@ const Row: React.FC<{ languages: readonly InterviewLanguage[]; reverse?: boolean
 );
 
 /**
- * Every interview language by its own name, drifting past in two rows - a
- * break in the run of card sections and a lead-in to LanguagesSection.
+ * Every interview language by its own name, drifting past in two rows - the
+ * top of LanguagesSection on the home page, under its heading.
  *
  * Decorative and `aria-hidden`: the same names follow as a real, searchable
  * list in LanguagesSection, so a screen reader would otherwise hear all 97
  * twice. Voiced languages carry the accent border, matching the tiles below.
  * Paused on hover; frozen by the global prefers-reduced-motion rule.
  */
-export const LanguageMarquee: React.FC = () => (
+export const LanguageMarquee: React.FC<{ className?: string }> = ({ className }) => (
   <div
     aria-hidden="true"
-    className="relative flex flex-col gap-3 overflow-hidden border-y border-border bg-surface-1 py-6 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
+    className={cn(
+      'relative flex flex-col gap-3 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]',
+      className
+    )}
     dir="ltr"
   >
     <Row languages={ROWS[0]} />
