@@ -46,9 +46,21 @@ After launching the app for the first time:
 2. **Follow the setup wizard.** Its eight steps are the app language, your profile (name and CV), the job context, the interview language, your microphone, the suggestion style, live suggestions in mock interviews, and the interface size.
 3. **Change anything later**: your profile and job context are in **Account**, the rest is in **Configuration**, which can also run the setup again.
 
-On macOS, the app needs microphone and screen recording permission to hear the call, and checks both when you start a live session.
-
 After setup, the home screen offers **Start mock interview** and **Start live assistant**.
+
+![The home screen on macOS](/media/docs/macos/home.jpg)
+
+### Permissions on macOS
+
+A live session on macOS needs three permissions. The app checks them when you click **Start live assistant** and shows what is missing:
+
+- **Microphone**, to hear you.
+- **Screen Recording**, for code suggestions from a screenshot and for the sound of the call. macOS applies it after you restart the app.
+- **System Audio**, to hear the interviewer. Click **Grant Access**: the app plays a short, quiet tone and listens for it. If macOS asks, allow access.
+
+![The three macOS permissions, with System Audio still to be granted](/media/docs/macos/permissions.jpg)
+
+When all three show **Access granted**, click **Start**. If one does not, see [macOS Permissions](/docs/troubleshooting#macos-permissions).
 
 ---
 

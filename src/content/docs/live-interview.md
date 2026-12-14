@@ -18,6 +18,10 @@ To stop the session at any time, click **Stop** on the control bar or press `Ctr
 
 ![Power Interview AI during a sample live session](/media/docs/app/overview.jpg)
 
+On macOS it works the same way. Here it runs beside a page of interview notes:
+
+![A sample live session on macOS, beside interview notes](/media/docs/macos/interview.jpg)
+
 ---
 
 ## Transcription
@@ -133,9 +137,11 @@ Click the stealth button on the control bar or press `Ctrl+Shift+M` to enter ste
 
 While it is active, the suggestions stay on screen and the control bar gives way to a slim status line: the running state, your plan or free time left, the suggestion style, the connection, whether the window can be captured, and **Show Hotkeys**.
 
+![Stealth mode on macOS: the suggestions float over a browser window that keeps the focus](/media/docs/macos/stealth.jpg)
+
 ### Opacity
 
-Press `Ctrl+Shift+N` to cycle the window's opacity in stealth mode through 95, 75, 55 and 35%, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window. Outside stealth, the opacity during a live interview is set from the control bar or in **Configuration**, from 15% to fully opaque (95% by default).
+Press `Ctrl+Shift+N` to cycle the window's opacity in stealth mode through 80, 60, 40 and 20%, letting you glance at suggestions through a semi-transparent window without switching focus away from your active window. Outside stealth, the opacity during a live interview is set from the control bar or in **Configuration**, from 20% to fully opaque in steps of 20% (80% by default).
 
 ### Hint-only and Full-sentence Suggestions
 

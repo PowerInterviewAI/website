@@ -31,6 +31,16 @@ This typically means the renderer process failed to load.
 
 ## macOS Permissions
 
+### System Audio says the tone was not heard
+
+When you click **Grant Access** beside System Audio, the app plays a short, quiet tone and listens for it. If it hears nothing, macOS is not letting the app hear the sound of this computer:
+
+1. Open **System Settings → Privacy & Security → Screen & System Audio Recording** and turn on **Power Interview AI**.
+2. Go back to the app and click **Check Again**.
+3. If it is still not heard, quit the app, open it again and start the session once more.
+
+You can start without it, but the interviewer may not be heard.
+
 ### Screen Recording stops working after updating the app on macOS
 
 This affects updates from a release older than v1.9.5. Those builds were each signed independently, so macOS treats the updated app as a different app for permission purposes: the **Screen Recording** grant from the old version no longer applies to the new one, and the app will show a **Permissions Required** dialog with Screen Recording marked as denied.
@@ -105,7 +115,8 @@ The waiting screen tells you when this happens: "We can hear you, but not the in
 
 1. Make sure the call is playing on this computer and through its default playback device, not on a phone or a secondary device.
 2. Check your system volume mixer: the video call app's audio level should not be muted or at zero.
-3. Restart the session once you can hear the call.
+3. On macOS, check that **Power Interview AI** is turned on in **System Settings → Privacy & Security → Screen & System Audio Recording**.
+4. Restart the session once you can hear the call.
 
 ### Transcription is inaccurate or garbled
 

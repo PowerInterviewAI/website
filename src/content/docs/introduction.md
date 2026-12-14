@@ -68,7 +68,7 @@ The model is provided for you - there is nothing to connect or configure. New ac
 - Some employers and assessment platforms do not allow AI assistance. Check the rules for each interview and use live help only where it is permitted
 - Available while a live interview runs, stealth mode makes the window a click-through overlay with no taskbar button, so your keyboard and mouse stay locked on your coding challenge or video call
 - The control bar gives way to a slim status line with the running state, your plan or free time left, the suggestion style and the hotkeys
-- A hotkey cycles the window through four opacity levels (95, 75, 55 and 35%), so you can glance at suggestions without switching focus
+- A hotkey cycles the window through four opacity levels (80, 60, 40 and 20%), so you can glance at suggestions without switching focus
 - Entire workflow controllable by keyboard shortcuts - no mouse required, no lost focus
 
 ### Smart Meeting Notes & Export
