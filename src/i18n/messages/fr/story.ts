@@ -84,6 +84,10 @@ export const story: Story = {
     eyebrow: 'Tous les métiers',
     title: 'Votre poste. Vos questions.',
     description: 'Ajoutez votre CV et l’offre. Chaque question est écrite pour le poste visé.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Questions et conseils pour l’entretien',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Préparation aux entretiens par métier',
     controls: {
       previous: 'Métier précédent',
       next: 'Métier suivant',

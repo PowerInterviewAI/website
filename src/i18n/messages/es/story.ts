@@ -88,6 +88,10 @@ export const story: Story = {
     eyebrow: 'Cualquier trabajo',
     title: 'Tu puesto. Tus preguntas.',
     description: 'Añade tu CV y la oferta. Cada pregunta se escribe para el puesto que quieres.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Preguntas y consejos para la entrevista',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Preparación de entrevistas por puesto',
     controls: {
       previous: 'Puesto anterior',
       next: 'Puesto siguiente',

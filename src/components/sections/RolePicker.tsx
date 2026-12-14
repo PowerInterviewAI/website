@@ -2,9 +2,11 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 
 import { AmbientVideo } from '@/components/ui/ambient-video';
+import { rolePath } from '@/config/routes';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { format } from '@/i18n/format';
 import type { Story } from '@/i18n/messages/en/story';
 import { track } from '@/lib/analytics';
@@ -186,6 +188,19 @@ export const RolePicker: React.FC<{ copy: Story['roles'] }> = ({ copy }) => {
                   <p className="mt-1 text-balance text-lg font-semibold leading-snug">
                     {copy.items[id].question}
                   </p>
+                  {/* Off-screen slides are inert, so only the showing role's link is reachable. */}
+                  <LocalizedLink
+                    href={rolePath(id)}
+                    prefetch={false}
+                    onClick={() => track('role_page_open', { role: id })}
+                    className={cn(
+                      'mt-2 inline-flex items-center gap-1.5 rounded text-sm font-medium text-primary underline-offset-4 hover:underline',
+                      FOCUS
+                    )}
+                  >
+                    {copy.link}
+                    <ArrowRight className="size-4 rtl:rotate-180" aria-hidden="true" />
+                  </LocalizedLink>
                 </figcaption>
               </figure>
             );

@@ -89,6 +89,10 @@ export const story = {
     title: 'Your role. Your questions.',
     description:
       'Add your CV and the job description. Every question is written for the position you want.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Interview questions and tips',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Interview prep for every role',
     /** Slide-show controls; `{n}` and `{total}` are filled in by RolePicker. */
     controls: {
       previous: 'Previous role',

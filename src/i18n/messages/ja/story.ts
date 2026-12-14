@@ -84,6 +84,10 @@ export const story: Story = {
     eyebrow: 'あらゆる職種',
     title: 'あなたの職種に、あなたの質問を。',
     description: '履歴書と求人情報を追加すると、志望職種に合わせた質問を作成します。',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: '面接の質問とコツ',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: '職種別の面接対策',
     controls: {
       previous: '前の職種',
       next: '次の職種',

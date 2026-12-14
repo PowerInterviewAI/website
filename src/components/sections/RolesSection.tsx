@@ -2,7 +2,8 @@ import React from 'react';
 
 import { Backdrop } from '@/components/ui/backdrop';
 import { Section, SectionHeading } from '@/components/ui/section';
-import { SECTIONS } from '@/config/routes';
+import { ROUTES, SECTIONS } from '@/config/routes';
+import { LocalizedLink } from '@/i18n/LocalizedLink';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 
@@ -23,6 +24,15 @@ export const RolesSection: React.FC<{ locale: Locale }> = ({ locale }) => {
         description={copy.description}
       />
       <RolePicker copy={copy} />
+      <p className="mt-6 text-center">
+        <LocalizedLink
+          href={ROUTES.interviewPrep}
+          prefetch={false}
+          className="text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-primary"
+        >
+          {copy.allRoles}
+        </LocalizedLink>
+      </p>
     </Section>
   );
 };

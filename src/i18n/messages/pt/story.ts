@@ -85,6 +85,10 @@ export const story: Story = {
     title: 'Seu cargo. Suas perguntas.',
     description:
       'Adicione seu currículo e a vaga. Cada pergunta é escrita para o cargo que você quer.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Perguntas e dicas para a entrevista',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Preparação para entrevistas por cargo',
     controls: {
       previous: 'Cargo anterior',
       next: 'Próximo cargo',

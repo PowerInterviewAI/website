@@ -89,6 +89,10 @@ export const story: Story = {
     title: 'Deine Rolle. Deine Fragen.',
     description:
       'Füge Lebenslauf und Stellenbeschreibung hinzu. Jede Frage wird für die Position geschrieben, die du willst.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Interviewfragen und Tipps',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Interviewvorbereitung für alle Berufe',
     controls: {
       previous: 'Vorherige Rolle',
       next: 'Nächste Rolle',

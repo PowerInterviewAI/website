@@ -88,6 +88,10 @@ export const story: Story = {
     eyebrow: 'Любая работа',
     title: 'Ваша роль. Ваши вопросы.',
     description: 'Добавьте резюме и описание вакансии. Каждый вопрос пишется под нужную должность.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: 'Вопросы и советы к собеседованию',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: 'Подготовка к собеседованию по профессиям',
     controls: {
       previous: 'Предыдущая роль',
       next: 'Следующая роль',

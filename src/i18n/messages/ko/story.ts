@@ -79,6 +79,10 @@ export const story: Story = {
     eyebrow: '모든 직무',
     title: '내 직무, 내 질문.',
     description: '이력서와 채용 공고를 추가하면 원하는 직무에 맞는 질문을 만듭니다.',
+    /** Each slide's link to its interview-prep page, which is in English for now. */
+    link: '면접 질문과 팁',
+    /** Under the slide show, to /interview-prep. */
+    allRoles: '직무별 면접 준비',
     controls: {
       previous: '이전 직무',
       next: '다음 직무',
