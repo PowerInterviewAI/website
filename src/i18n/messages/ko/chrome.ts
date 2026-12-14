@@ -39,6 +39,15 @@ export const chrome: Chrome = {
     product: '제품',
     resources: '자료',
     legal: '법적 고지',
+    interviewPrep: '면접 준비',
+    /** Footer links to the interview-prep pages; same names as the home page's role slides. */
+    roles: {
+      sales: '영업',
+      nurse: '간호사',
+      teacher: '교사',
+      finance: '재무',
+      developer: '개발자',
+    },
     mockInterview: '모의 면접',
     howItWorks: '사용 방법',
     features: '기능',

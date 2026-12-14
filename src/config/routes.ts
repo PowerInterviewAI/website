@@ -22,6 +22,7 @@ export const ROUTES = {
   faq: '/faq',
   team: '/team',
   docs: '/docs',
+  interviewPrep: '/interview-prep',
   privacy: '/privacy',
   terms: '/terms',
   signIn: '/sign-in',
@@ -67,6 +68,18 @@ export const SECTIONS = {
 
 /** Builds the URL of a single documentation page. */
 export const docPath = (slug: string) => `${ROUTES.docs}/${slug}`;
+
+/**
+ * The roles with an interview-prep page of their own, in the home page's slide-show order. The
+ * pages' copy is `src/content/roles.ts`; the slugs live here because the sitemap, the footer and
+ * next.config.ts read this file and it must stay free of imports.
+ */
+export const ROLE_SLUGS = ['sales', 'nurse', 'teacher', 'finance', 'developer'] as const;
+
+export type RoleSlug = (typeof ROLE_SLUGS)[number];
+
+/** Builds the URL of one role's interview-prep page. */
+export const rolePath = (slug: RoleSlug) => `${ROUTES.interviewPrep}/${slug}`;
 
 /** Builds the absolute URL of a home-page section. */
 export const homeAnchor = (section: (typeof SECTIONS)[keyof typeof SECTIONS]) => `/#${section}`;
@@ -137,13 +150,19 @@ export const NAV_LINKS: readonly NavLinkDef[] = [
 ] as const;
 
 /**
- * Pages whose body is still English under every locale: the two legal texts
- * and the documentation (markdown in src/content/docs). Their chrome - header,
+ * Pages whose body is still English under every locale: the two legal texts,
+ * the documentation (markdown in src/content/docs) and the interview-prep pages
+ * (src/content/roles.ts). Their chrome - header,
  * footer, sidebar - is translated, but their metadata canonicalises to the
  * English URL and the sitemap lists only the English one. A page leaves this
  * list the day its text is translated.
  */
-export const ENGLISH_ONLY_ROUTES: readonly string[] = [ROUTES.privacy, ROUTES.terms, ROUTES.docs];
+export const ENGLISH_ONLY_ROUTES: readonly string[] = [
+  ROUTES.privacy,
+  ROUTES.terms,
+  ROUTES.docs,
+  ROUTES.interviewPrep,
+];
 
 export const isEnglishOnly = (path: string): boolean =>
   ENGLISH_ONLY_ROUTES.some((route) => path === route || path.startsWith(`${route}/`));
@@ -160,6 +179,8 @@ export const SITEMAP_ROUTES: readonly string[] = [
   ROUTES.privacy,
   ROUTES.terms,
   ROUTES.docs,
+  ROUTES.interviewPrep,
+  ...ROLE_SLUGS.map(rolePath),
 ] as const;
 
 /**

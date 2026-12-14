@@ -39,6 +39,15 @@ export const chrome: Chrome = {
     product: 'Producto',
     resources: 'Recursos',
     legal: 'Legal',
+    interviewPrep: 'Preparación de entrevistas',
+    /** Footer links to the interview-prep pages; same names as the home page's role slides. */
+    roles: {
+      sales: 'Ventas',
+      nurse: 'Enfermería',
+      teacher: 'Docencia',
+      finance: 'Finanzas',
+      developer: 'Desarrollo',
+    },
     mockInterview: 'Entrevista de práctica',
     howItWorks: 'Cómo funciona',
     features: 'Funciones',

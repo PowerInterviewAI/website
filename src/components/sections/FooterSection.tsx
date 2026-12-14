@@ -9,7 +9,15 @@ import Image from 'next/image';
 import Container from '@/components/Container';
 import { NavLink } from '@/components/NavLink';
 import { StartCta } from '@/components/StartCta';
-import { DOWNLOAD_HREF, ROUTES, SECTIONS, docPath, homeAnchor } from '@/config/routes';
+import {
+  DOWNLOAD_HREF,
+  ROLE_SLUGS,
+  ROUTES,
+  SECTIONS,
+  docPath,
+  homeAnchor,
+  rolePath,
+} from '@/config/routes';
 import { DISCORD_URL, SUPPORT_EMAIL } from '@/config/site';
 import { useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
@@ -69,7 +77,7 @@ export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true 
 
       <footer className="border-t border-border py-12 md:py-14" role="contentinfo">
         <Container>
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]">
             <div>
               <LocalizedLink href={ROUTES.home} className="mb-4 flex w-fit items-center gap-2.5">
                 <Image
@@ -220,6 +228,27 @@ export const FooterSection: React.FC<{ showCta?: boolean }> = ({ showCta = true 
                     prefetch={false}
                   />
                 </li>
+              </ul>
+            </nav>
+
+            <nav aria-labelledby="footer-interview-prep">
+              <h3 id="footer-interview-prep" className="mb-4 text-sm font-semibold">
+                <LocalizedLink
+                  href={ROUTES.interviewPrep}
+                  prefetch={false}
+                  className="hover:text-primary"
+                >
+                  {t.interviewPrep}
+                </LocalizedLink>
+              </h3>
+              <ul className="space-y-2.5">
+                {ROLE_SLUGS.map((slug) => (
+                  <li key={slug}>
+                    <LocalizedLink href={rolePath(slug)} prefetch={false} className={LINK_CLASS}>
+                      {t.roles[slug]}
+                    </LocalizedLink>
+                  </li>
+                ))}
               </ul>
             </nav>
 

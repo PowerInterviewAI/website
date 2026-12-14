@@ -21,6 +21,17 @@ The complete English reference - product summary, plans, the full language list,
 - [Team](https://www.powerinterviewai.com/team): the developers building Power Interview AI.
 - [Contact](https://www.powerinterviewai.com/#contact): support and community channels (email, GitHub, Telegram, X, Discord).
 
+## Interview prep by role
+
+English only. Common questions for each role, what a strong answer covers, tips, and how the mock interview and live help apply. The app writes its own questions from the user's CV and job description, so it works for any role.
+
+- [Interview practice by role](https://www.powerinterviewai.com/interview-prep)
+- [Sales interview practice](https://www.powerinterviewai.com/interview-prep/sales)
+- [Nursing interview practice](https://www.powerinterviewai.com/interview-prep/nurse)
+- [Teacher interview practice](https://www.powerinterviewai.com/interview-prep/teacher)
+- [Finance interview practice](https://www.powerinterviewai.com/interview-prep/finance)
+- [Developer interview practice](https://www.powerinterviewai.com/interview-prep/developer)
+
 ## Account
 
 - [Account](https://www.powerinterviewai.com/account): sign-in required. Buying or extending a pass, the payment history (including resuming a payment still in progress) and changing the password all happen here, on the website; the desktop app shows the plan and links to these pages. From the app, the browser opens on a confirmation that names the account before it signs in, unless it is already signed in to that same account.
