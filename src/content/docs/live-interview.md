@@ -24,7 +24,7 @@ To stop the session at any time, click **Stop** on the control bar or press `Ctr
 
 ### How It Works
 
-- Your voice is captured through your selected physical microphone.
+- Your voice is captured through the microphone you select.
 - The interviewer's voice is captured automatically via system audio loopback (whatever this computer is playing, through headphones or speakers). No additional device configuration is needed.
 - Both streams are sent to the transcription service and returned as live transcription.
 - What the interviewer says appears on screen word by word, grouped into turns the way a chat groups messages. A question and its suggested answer stay together.
@@ -182,7 +182,7 @@ This is your interview configuration, not general account info (like your email 
 
 | Setting            | Where to configure           | Description                                             |
 | ------------------ | ---------------------------- | ------------------------------------------------------- |
-| Microphone         | Audio Options (mic icon)     | Physical microphone for your voice                      |
+| Microphone         | Audio Options (mic icon)     | The microphone you speak into                           |
 | Interview language | Language button (`EN`, `ES`) | Transcription, suggestion, and exported report language |
 
 Both can be changed **while a session is running**. The microphone swap is instant and leaves the transcript unbroken; the language switch reconnects transcription and costs a second or two. See [Interview Language](#interview-language) for what happens on each half.

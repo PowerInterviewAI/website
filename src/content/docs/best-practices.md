@@ -56,7 +56,7 @@ Run a short test session a few minutes before the interview starts:
 
 - Speak a few sentences and check that the meter beside **Listening** on the control bar moves. Your own words are not shown during a session; they are in the saved report.
 - Play a short clip of someone talking on this computer and check that the words appear as an interviewer bubble.
-- If the meter stays still, re-check that your physical microphone is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
+- If the meter stays still, re-check that the microphone you speak into is selected in **Audio Options**. The **Test** button beside the microphone in **Configuration** shows a level meter before any session starts.
 
 ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 

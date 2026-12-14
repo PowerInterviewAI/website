@@ -91,7 +91,7 @@ The app checks connectivity to backend services on startup and periodically duri
 ### No transcription appearing at all
 
 1. Confirm the session is **running**: the control bar shows **Stop** and a green **Listening** indicator.
-2. Open **Audio Options** from the control bar (microphone icon) and verify your physical microphone is selected.
+2. Open **Audio Options** from the control bar (microphone icon) and verify that the microphone you speak into is selected.
 
    ![Audio Options - verify the correct microphone is selected](/media/docs/app/audio-options.png)
 
