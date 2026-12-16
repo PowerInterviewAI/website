@@ -119,7 +119,7 @@ Releases from v1.9.5 are signed and notarized by Apple, so they open normally. I
 
 ## Run from Source
 
-For developers. A development build talks to a backend on `http://localhost:8080`, not to the hosted service, so use the installer if you only want the app.
+For developers. A development build talks to a backend on `http://localhost` (port 80), not to the hosted service, so use the installer if you only want the app.
 
 ### System Requirements
 
