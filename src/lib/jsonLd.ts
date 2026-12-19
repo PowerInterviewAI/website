@@ -16,6 +16,7 @@
  * Search policy violation, and the penalty lands on the whole domain.
  */
 import { getFaqItems } from '@/config/faq';
+import { LIVE_CALL_IMAGE, MODE_VIDEOS } from '@/config/homeMedia';
 import { LANGUAGE_COUNT, VOICE_LANGUAGE_COUNT } from '@/config/languages';
 import { DOWNLOAD_HREF, ROUTES } from '@/config/routes';
 import {
@@ -74,13 +75,11 @@ export function buildSoftwareApplicationJsonLd(plans: Plan[] | null, locale: Loc
     // The Organization block in the root layout carries the full record.
     author: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
-    // Frames of the real app UI, recorded with sample data.
-    screenshot: [
-      `${SITE_URL}/media/demos/mock.webp`,
-      `${SITE_URL}/media/demos/report.webp`,
-      `${SITE_URL}/media/demos/live.webp`,
-      `${SITE_URL}/media/demos/coding.webp`,
-    ],
+    // Frames of the real app UI, recorded with sample data: the ones the home page shows, from
+    // the same list its sections render, so the markup never names a picture the page lacks.
+    screenshot: [MODE_VIDEOS.mock.poster, MODE_VIDEOS.live.poster, LIVE_CALL_IMAGE].map(
+      absoluteUrl
+    ),
     // One Offer per plan the pricing section renders, so an assistant asked
     // "how much is it?" reads the actual price list rather than a range.
     ...(validPlans.length > 0 && {

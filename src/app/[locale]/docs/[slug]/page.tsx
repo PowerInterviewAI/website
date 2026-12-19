@@ -256,7 +256,7 @@ export default async function DocPage({ params }: DocPageProps) {
         })}
       />
       {/* One VideoObject per clip the page embeds, named by its caption. */}
-      {getDocMedia(slug).videos.map(({ src, alt }) => {
+      {getDocMedia(slug).videos.map(({ src, alt, description }) => {
         const poster = getVideoPoster(src);
         const video =
           poster &&
@@ -264,7 +264,7 @@ export default async function DocPage({ params }: DocPageProps) {
             src,
             poster,
             name: alt,
-            description: alt,
+            description,
             inLanguage: TUTORIALS.find((tutorial) => tutorial.src === src)?.lang ?? 'en',
           });
         return video ? <JsonLd key={src} data={video} /> : null;

@@ -4,7 +4,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'build', '.next', '**/*.config.js', '**/*.config.ts'] },
+  { ignores: ['dist', 'node_modules', 'build', '.next', '.next-verify', '**/*.config.js', '**/*.config.ts'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

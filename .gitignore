@@ -35,6 +35,7 @@ lerna-debug.log*
 
 # Next.js
 .next
+.next-verify
 out
 next-env.d.ts
 
@@ -47,3 +48,4 @@ coverage
 
 # Claude Code local-only config (shared skills/commands/agents stay tracked)
 .claude/settings.local.json
+.vercel

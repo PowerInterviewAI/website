@@ -298,7 +298,14 @@ export interface DocMedia {
   src: string;
   /** The alt text, which the page also shows as the figure's caption. */
   alt: string;
+  /**
+   * What the reader is told about it: the paragraph just above it in the same section, as plain
+   * text, without a trailing length such as "(2 minutes)". Falls back to the alt text.
+   */
+  description: string;
 }
+
+const MEDIA_PATTERN = /!\[([^\]]*)\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
 
 /**
  * The images and videos a doc embeds, in page order, read from its markdown (`![alt](src)`,
@@ -306,14 +313,38 @@ export interface DocMedia {
  * come from here, so they list exactly what the page renders. External URLs are left out.
  */
 export function getDocMedia(slug: string): { images: DocMedia[]; videos: DocMedia[] } {
-  const raw = (getDocContent(slug) ?? '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
   const images: DocMedia[] = [];
   const videos: DocMedia[] = [];
   const seen = new Set<string>();
-  for (const [, alt, src] of raw.matchAll(/!\[([^\]]*)\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/g)) {
-    if (seen.has(src)) continue;
-    seen.add(src);
-    (src.endsWith('.mp4') ? videos : images).push({ src, alt: alt.trim() });
+  let fence: string | null = null;
+  // The last paragraph line in the current section; a heading starts a new section.
+  let paragraph = '';
+
+  for (const line of (getDocContent(slug) ?? '').split(/\r?\n/)) {
+    const marker = line.trim().match(/^(```|~~~)/)?.[1];
+    if (marker && (fence === null || fence === marker)) {
+      fence = fence === null ? marker : null;
+      continue;
+    }
+    if (fence !== null) continue;
+
+    if (/^#{1,6}\s/.test(line)) {
+      paragraph = '';
+      continue;
+    }
+    const media = [...line.matchAll(MEDIA_PATTERN)];
+    if (media.length === 0) {
+      const text = stripMarkdown(line);
+      if (text && !/^([-*_])\1{2,}$/.test(line.trim())) paragraph = text;
+      continue;
+    }
+    const description = paragraph.replace(/\s*\(\d+ minutes?\)$/, '');
+    for (const [, rawAlt, src] of media) {
+      if (seen.has(src)) continue;
+      seen.add(src);
+      const alt = rawAlt.trim();
+      (src.endsWith('.mp4') ? videos : images).push({ src, alt, description: description || alt });
+    }
   }
   return { images, videos };
 }

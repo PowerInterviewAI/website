@@ -37,6 +37,9 @@ function docDates(): Record<string, string> {
 }
 
 const nextConfig: NextConfig = {
+  // `NEXT_DIST_DIR=.next-verify pnpm build` builds beside a running `pnpm dev` instead of
+  // overwriting the `.next` it is serving from (see CLAUDE.md).
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
   env: { DOC_DATES: JSON.stringify(docDates()) },
   // `next dev` otherwise writes an AGENTS.md whenever an AI agent starts it. CLAUDE.md already
   // carries this repo's instructions, so the generated file is only untracked noise.

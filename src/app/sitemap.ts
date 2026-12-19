@@ -101,7 +101,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
       ...(images.length > 0 && { images: images.map(({ src }) => absolute(src)) }),
       ...(videos.length > 0 && {
-        videos: videos.flatMap(({ src, alt }) => videoEntry(src, getVideoPoster(src), alt, alt)),
+        videos: videos.flatMap(({ src, alt, description }) =>
+          videoEntry(src, getVideoPoster(src), alt, description)
+        ),
       }),
     };
   });
