@@ -1,0 +1,54 @@
+# Tell IndexNow (Bing and the engines that share it) which pages changed.
+#
+# Runs when Vercel reports a production deployment as successful, the same
+# trigger as prune-deployments.yml. That workflow deletes older GitHub
+# deployment records, so the last commit reported here is remembered in the
+# Actions cache instead. scripts/indexnow.mjs decides which URLs to send.
+# No secrets needed: the IndexNow key is public (public/<key>.txt).
+name: IndexNow
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Restores the newest `indexnow-last-*` entry: the commit reported last time.
+      - name: Restore the last reported commit
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-last
+          key: indexnow-last-${{ github.event.deployment.sha }}
+          restore-keys: indexnow-last-
+
+      - name: Submit changed URLs
+        run: |
+          previous=$(cat .indexnow-last 2>/dev/null || true)
+          node scripts/indexnow.mjs "$previous" "${{ github.event.deployment.sha }}"
+          echo "${{ github.event.deployment.sha }}" > .indexnow-last
+
+      - name: Remember this commit
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-last
+          key: indexnow-last-${{ github.event.deployment.sha }}
