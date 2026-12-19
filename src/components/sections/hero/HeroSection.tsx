@@ -5,6 +5,7 @@ import { Check, Download } from 'lucide-react';
 import Container from '@/components/Container';
 import { DownloadCta } from '@/components/DownloadCta';
 import { Backdrop } from '@/components/ui/backdrop';
+import { TOUR_VIDEO } from '@/config/homeMedia';
 import { LANGUAGE_COUNT } from '@/config/languages';
 import { SECTIONS } from '@/config/routes';
 import type { Locale } from '@/i18n/config';
@@ -95,8 +96,8 @@ export const HeroSection: React.FC<{ locale: Locale }> = ({ locale }) => {
 
         <figure id={SECTIONS.tour} className="mt-4 min-w-0 scroll-mt-20 lg:mt-8">
           <TourPlayer
-            src="/media/demos/tour.mp4"
-            poster="/media/demos/tour.webp"
+            src={TOUR_VIDEO.src}
+            poster={TOUR_VIDEO.poster}
             title={tour.title}
             play={tour.play}
           />

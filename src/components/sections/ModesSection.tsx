@@ -6,6 +6,7 @@ import { AmbientVideo } from '@/components/ui/ambient-video';
 import { Backdrop } from '@/components/ui/backdrop';
 import { Reveal } from '@/components/ui/reveal';
 import { Section, SectionHeading } from '@/components/ui/section';
+import { MODE_VIDEOS } from '@/config/homeMedia';
 import { ROUTES, SECTIONS, docPath } from '@/config/routes';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import type { Locale } from '@/i18n/config';
@@ -16,12 +17,12 @@ const MODES = [
   {
     id: 'mock',
     href: ROUTES.mockInterview,
-    video: { src: '/media/demos/mock.mp4', poster: '/media/demos/mock.webp' },
+    video: MODE_VIDEOS.mock,
   },
   {
     id: 'live',
     href: docPath('live-interview'),
-    video: { src: '/media/demos/live.mp4', poster: '/media/demos/live.webp' },
+    video: MODE_VIDEOS.live,
   },
 ] as const;
 

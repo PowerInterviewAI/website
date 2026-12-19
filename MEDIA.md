@@ -71,6 +71,10 @@ app at 75% over a video call in a real browser window.
 transcribed back by Deepgram, which gives the word times for the subtitles and reports a line that
 was not said as written. **Music** was generated locally with ACE-Step 1.5.
 
+## Search: video length, date and the sitemap
+
+Every page lists the images and videos it shows in `/sitemap.xml`, and each video also gets a `VideoObject` block. The home page's come from `src/config/homeMedia.ts`, which its sections render, and a doc's from its own markdown. Length and first-publish date come from `src/config/videos.ts`, which `node scripts/media/video-meta.mjs` writes (it needs ffprobe and a full clone): run it after adding or replacing any `.mp4` and commit the result. A video missing there is left out of both rather than given a guessed date. Lifestyle and role loops stay out of `HOME_IMAGES`: they show fictional people.
+
 ## Video tutorials
 
 `media/tutorials/NN-<slug>.mp4` are the twelve narrated tutorials on `/docs/video-tutorials`: ten in

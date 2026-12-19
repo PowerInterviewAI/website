@@ -12,6 +12,7 @@ import { DocsLayout } from '@/components/docs/DocsLayout';
 import { DocsPager } from '@/components/docs/DocsPager';
 import { DocsToc, DocsTocInline } from '@/components/docs/DocsToc';
 import { MarkdownImage } from '@/components/docs/MarkdownImage';
+import { TUTORIALS } from '@/components/sections/hero/constants';
 import { ROUTES, docPath } from '@/config/routes';
 import { format } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
@@ -21,13 +22,14 @@ import {
   getDocContent,
   getDocDescription,
   getDocLastModified,
+  getDocMedia,
   getDocNavGroups,
   getDocNeighbours,
   getDocSections,
   getDocSlugs,
   getDocTitle,
 } from '@/lib/docs';
-import { buildBreadcrumbJsonLd, buildDocArticleJsonLd } from '@/lib/jsonLd';
+import { buildBreadcrumbJsonLd, buildDocArticleJsonLd, buildVideoJsonLd } from '@/lib/jsonLd';
 import { getMediaSize, getVideoPoster } from '@/lib/media';
 import { buildMetadata } from '@/lib/metadata';
 import { applyReleaseTokens, getLatestVersion } from '@/lib/release';
@@ -253,6 +255,20 @@ export default async function DocPage({ params }: DocPageProps) {
           dateModified: updated,
         })}
       />
+      {/* One VideoObject per clip the page embeds, named by its caption. */}
+      {getDocMedia(slug).videos.map(({ src, alt }) => {
+        const poster = getVideoPoster(src);
+        const video =
+          poster &&
+          buildVideoJsonLd({
+            src,
+            poster,
+            name: alt,
+            description: alt,
+            inLanguage: TUTORIALS.find((tutorial) => tutorial.src === src)?.lang ?? 'en',
+          });
+        return video ? <JsonLd key={src} data={video} /> : null;
+      })}
       <div className="mx-auto max-w-3xl">
         <DocsBreadcrumb current={title} />
         {toc.length > 1 && <DocsTocInline items={toc} className="xl:hidden" />}

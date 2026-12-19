@@ -292,3 +292,28 @@ export function getDocNeighbours(slug: string): DocNeighbours {
     next: items[index + 1] ?? null,
   };
 }
+
+export interface DocMedia {
+  /** Site path, as written in the markdown. */
+  src: string;
+  /** The alt text, which the page also shows as the figure's caption. */
+  alt: string;
+}
+
+/**
+ * The images and videos a doc embeds, in page order, read from its markdown (`![alt](src)`,
+ * outside code blocks). The sitemap's image and video entries and the page's VideoObject blocks
+ * come from here, so they list exactly what the page renders. External URLs are left out.
+ */
+export function getDocMedia(slug: string): { images: DocMedia[]; videos: DocMedia[] } {
+  const raw = (getDocContent(slug) ?? '').replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
+  const images: DocMedia[] = [];
+  const videos: DocMedia[] = [];
+  const seen = new Set<string>();
+  for (const [, alt, src] of raw.matchAll(/!\[([^\]]*)\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+    if (seen.has(src)) continue;
+    seen.add(src);
+    (src.endsWith('.mp4') ? videos : images).push({ src, alt: alt.trim() });
+  }
+  return { images, videos };
+}

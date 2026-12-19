@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { StartCta } from '@/components/StartCta';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHeading } from '@/components/ui/section';
+import { LIVE_CALL_IMAGE } from '@/config/homeMedia';
 import { LANGUAGE_COUNT } from '@/config/languages';
 import type { Locale } from '@/i18n/config';
 import { format } from '@/i18n/format';
@@ -60,7 +61,7 @@ export const LivePanel: React.FC<{ locale: Locale }> = ({ locale }) => {
       <Reveal className="min-w-0 lg:order-first">
         <figure className="surface-card tilt-media tilt-media-right overflow-hidden rounded-2xl">
           <Image
-            src="/media/demos/live-call.webp"
+            src={LIVE_CALL_IMAGE}
             alt={copy.imageAlt}
             width={1600}
             height={900}
