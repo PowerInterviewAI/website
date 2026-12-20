@@ -165,7 +165,7 @@ Never nest a `<Button>` inside a `<Link>` - that renders a `<button>` inside an 
 
 ## 📦 Deployment
 
-This project deploys to [Vercel](https://vercel.com), which runs the standard Next.js build. `vercel.json` sets the framework and limits automatic deployments to `main`.
+This project deploys to [Vercel](https://vercel.com), which runs the standard Next.js build. `vercel.json` sets the framework and limits automatic deployments to `main`. After each production deploy, a GitHub Action tells IndexNow which pages changed; the search engine accounts, verification files and routine checks are in [`SEO.md`](SEO.md).
 
 ## 🔧 Configuration
 

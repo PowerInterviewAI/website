@@ -8,6 +8,8 @@ public/
   favicon.ico, apple-touch-icon.png   Paths browsers request by convention
   manifest.json, llms.txt             Files that crawlers and browsers expect at the root
   google*.html                        Search Console verification, do not move
+  yandex_*.html                       Yandex Webmaster verification, do not move
+  <32 hex>.txt                        IndexNow key, do not move (see SEO.md)
   brand/                              Logo, favicons, Open Graph card
   media/
     demos/                            Product demos and their posters
