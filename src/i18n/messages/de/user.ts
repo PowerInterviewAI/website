@@ -249,7 +249,7 @@ export const user: User = {
     close: 'Schließen',
     buyingFor: 'Kauf für {email}.',
     buyingForUnknown:
-      'Wir konnten nicht bestätigen, um welches Konto es geht. Prüfe es unter Konto, bevor du bezahlst.',
+      'Wir konnten nicht bestätigen, um welches Konto es geht. Prüfe es unter Übersicht, bevor du bezahlst.',
     notYou: 'Nicht du? Konto wechseln',
     summary: '{price} für {months}',
     months: { one: '{count} Monat', other: '{count} Monate' },

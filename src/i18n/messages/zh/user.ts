@@ -239,7 +239,7 @@ export const user: User = {
     title: '{plan}通行证',
     close: '关闭',
     buyingFor: '为 {email} 购买。',
-    buyingForUnknown: '无法确认这是哪个账户。付款前请在账户中查看。',
+    buyingForUnknown: '无法确认这是哪个账户。付款前请在“概览”页面查看。',
     notYou: '不是你？切换账户',
     summary: '{price} / {months}',
     months: { one: '{count} 个月', other: '{count} 个月' },

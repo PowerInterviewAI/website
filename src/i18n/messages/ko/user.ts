@@ -251,7 +251,7 @@ export const user: User = {
     close: '닫기',
     buyingFor: '{email} 계정으로 구매합니다.',
     buyingForUnknown:
-      '어떤 계정인지 확인하지 못했습니다. 결제하기 전에 계정 페이지에서 확인하세요.',
+      '어떤 계정인지 확인하지 못했습니다. 결제하기 전에 개요 페이지에서 확인하세요.',
     notYou: '본인이 아닌가요? 계정 전환',
     summary: '{months} {price}',
     months: { one: '{count}개월', other: '{count}개월' },

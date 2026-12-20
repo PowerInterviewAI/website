@@ -253,7 +253,7 @@ export const user: User = {
     close: '閉じる',
     buyingFor: '{email} のアカウントで購入します。',
     buyingForUnknown:
-      'どのアカウントか確認できませんでした。お支払いの前に「アカウント」ページでご確認ください。',
+      'どのアカウントか確認できませんでした。お支払いの前に「概要」ページでご確認ください。',
     notYou: '別のアカウントですか？切り替える',
     summary: '{months}で {price}',
     months: { one: '{count} か月', other: '{count} か月' },

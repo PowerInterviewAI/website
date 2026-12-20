@@ -254,7 +254,7 @@ export const user = {
     title: '{plan} pass',
     close: 'Close',
     buyingFor: 'Buying for {email}.',
-    buyingForUnknown: 'We could not confirm which account this is. Check Account before you pay.',
+    buyingForUnknown: 'We could not confirm which account this is. Check Overview before you pay.',
     notYou: 'Not you? Switch account',
     summary: '{price} for {months}',
     months: { one: '{count} month', other: '{count} months' } as PluralForms,
