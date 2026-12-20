@@ -15,6 +15,17 @@ export const docs: Docs = {
     close: '关闭文档菜单',
     groups: { start: '快速入门', use: '使用应用', reference: '参考与帮助' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: '简介',
+    'video-tutorials': '视频教程',
+    installation: '安装',
+    'mock-interview': '模拟面试',
+    'live-interview': '实时面试',
+    'best-practices': '最佳实践',
+    'how-it-works': '工作原理',
+    troubleshooting: '故障排除',
+  },
   search: {
     open: '搜索文档',
     placeholder: '搜索指南、快捷键或错误',
@@ -22,7 +33,7 @@ export const docs: Docs = {
     all: '全部指南',
     results: '搜索结果',
     empty: '没有找到“{query}”的结果',
-    emptyHint: '请尝试更短的英文词，或直接联系我们。',
+    emptyHint: '请尝试更短的词，或直接联系我们。',
     failed: '搜索加载失败。请检查网络连接后重试。',
   },
   toc: '本页内容',

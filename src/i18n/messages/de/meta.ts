@@ -73,6 +73,11 @@ export const meta: Meta = {
     description:
       'Antworten zu Power Interview AI: Plattformen, Sprachen, Datenschutz, Probeinterviews, Live-Hilfe, Abrechnung und Abonnements.',
   },
+  docs: {
+    title: 'Doku: Installation, Übung, Live-Hilfe',
+    description:
+      'Anleitungen und Referenz für Power Interview AI: Installation, Probeinterviews, Live-Interviews, Tastenkürzel, Best Practices und Fehlerbehebung.',
+  },
   team: {
     title: 'Lerne das Team kennen',
     description:

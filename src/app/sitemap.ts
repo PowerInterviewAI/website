@@ -6,15 +6,15 @@ import { absoluteUrl as absolute } from '@/config/site';
 import { VIDEO_META } from '@/config/videos';
 import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale, localizePath } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
-import { getDocLastModified, getDocMedia, getDocSlugs } from '@/lib/docs';
+import { getDocLastModified, getDocLocales, getDocMedia, getDocSlugs } from '@/lib/docs';
 import { getVideoPoster } from '@/lib/media';
 
 type SitemapVideo = NonNullable<MetadataRoute.Sitemap[number]['videos']>[number];
 
 /** hreflang map for a translated page, `x-default` pointing at the English URL. */
-const languagesFor = (route: string) => ({
+const languagesFor = (route: string, locales: readonly Locale[] = LOCALES) => ({
   ...Object.fromEntries(
-    LOCALES.map((locale) => [LOCALE_META[locale].htmlLang, absolute(localizePath(locale, route))])
+    locales.map((locale) => [LOCALE_META[locale].htmlLang, absolute(localizePath(locale, route))])
   ),
   'x-default': absolute(localizePath(DEFAULT_LOCALE, route)),
 });
@@ -90,22 +90,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  // lastModified is the last commit to the markdown (see getDocLastModified),
-  // and is left out when git cannot say, rather than claiming today.
-  const docEntries: MetadataRoute.Sitemap = getDocSlugs().map((slug) => {
-    const { images, videos } = getDocMedia(slug);
-    return {
-      url: absolute(docPath(slug)),
-      lastModified: getDocLastModified(slug),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-      ...(images.length > 0 && { images: images.map(({ src }) => absolute(src)) }),
-      ...(videos.length > 0 && {
-        videos: videos.flatMap(({ src, alt, description }) =>
-          videoEntry(src, getVideoPoster(src), alt, description)
-        ),
-      }),
-    };
+  // Each doc once per language it is written in (English, plus every translation), each entry
+  // carrying the hreflang set of those languages; an untranslated locale is not listed, since its
+  // URL shows the English text and canonicalises to it. lastModified is the last commit to that
+  // language's markdown (see getDocLastModified), and is left out when git cannot say.
+  const docEntries: MetadataRoute.Sitemap = getDocSlugs().flatMap((slug) => {
+    const locales = getDocLocales(slug, LOCALES);
+    return locales.map((locale) => {
+      const { images, videos } = getDocMedia(slug, locale);
+      return {
+        url: absolute(localizePath(locale, docPath(slug))),
+        lastModified: getDocLastModified(slug, locale),
+        changeFrequency: 'monthly' as const,
+        priority: 0.5,
+        ...(locales.length > 1 && {
+          alternates: { languages: languagesFor(docPath(slug), locales) },
+        }),
+        ...(images.length > 0 && { images: images.map(({ src }) => absolute(src)) }),
+        ...(videos.length > 0 && {
+          videos: videos.flatMap(({ src, alt, description }) =>
+            videoEntry(src, getVideoPoster(src), alt, description)
+          ),
+        }),
+      };
+    });
   });
 
   return [...staticEntries, ...docEntries];

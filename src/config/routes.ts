@@ -137,13 +137,13 @@ export const NAV_LINKS: readonly NavLinkDef[] = [
 ] as const;
 
 /**
- * Pages whose body is still English under every locale: the two legal texts
- * and the documentation (markdown in src/content/docs). Their chrome - header,
- * footer, sidebar - is translated, but their metadata canonicalises to the
- * English URL and the sitemap lists only the English one. A page leaves this
- * list the day its text is translated.
+ * Pages whose body is still English under every locale: the two legal texts. Their chrome -
+ * header, footer - is translated, but their metadata canonicalises to the English URL and the
+ * sitemap lists only the English one. A page leaves this list the day its text is translated.
+ * The docs are not here: each doc is translated or not on its own, which src/lib/docs.ts decides
+ * from the files present (`getDocLocale`).
  */
-export const ENGLISH_ONLY_ROUTES: readonly string[] = [ROUTES.privacy, ROUTES.terms, ROUTES.docs];
+export const ENGLISH_ONLY_ROUTES: readonly string[] = [ROUTES.privacy, ROUTES.terms];
 
 export const isEnglishOnly = (path: string): boolean =>
   ENGLISH_ONLY_ROUTES.some((route) => path === route || path.startsWith(`${route}/`));

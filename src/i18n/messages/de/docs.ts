@@ -15,6 +15,17 @@ export const docs: Docs = {
     close: 'Dokumentationsmenü schließen',
     groups: { start: 'Erste Schritte', use: 'Die App nutzen', reference: 'Referenz und Hilfe' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: 'Einführung',
+    'video-tutorials': 'Video-Tutorials',
+    installation: 'Installation',
+    'mock-interview': 'Probeinterview',
+    'live-interview': 'Live-Interview',
+    'best-practices': 'Best Practices',
+    'how-it-works': 'Funktionsweise',
+    troubleshooting: 'Fehlerbehebung',
+  },
   search: {
     open: 'Doku durchsuchen',
     placeholder: 'Anleitung, Tastenkürzel oder Fehler suchen',
@@ -22,7 +33,7 @@ export const docs: Docs = {
     all: 'Alle Anleitungen',
     results: 'Suchergebnisse',
     empty: 'Keine Treffer für „{query}“',
-    emptyHint: 'Versuch ein kürzeres englisches Wort oder frag uns direkt.',
+    emptyHint: 'Versuch ein kürzeres Wort oder frag uns direkt.',
     failed:
       'Die Suche konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.',
   },

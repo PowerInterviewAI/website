@@ -15,12 +15,12 @@ import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { FileText, Hash, Search, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
-import type { DocSearchEntry } from '@/app/docs-search.json/route';
+import type { DocSearchEntry } from '@/app/docs-search/[file]/route';
 import { docPath } from '@/config/routes';
 import { SUPPORT_EMAIL } from '@/config/site';
-import { useMessages } from '@/i18n/LocaleProvider';
+import { useLocale, useMessages } from '@/i18n/LocaleProvider';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
-import { stripLocale } from '@/i18n/config';
+import { type Locale, stripLocale } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
@@ -30,20 +30,24 @@ import { findInDocs, highlight, searchTerms, snippet } from './searchDocs';
 
 const OpenSearch = createContext<() => void>(() => undefined);
 
-// One request per visit, shared by every opening of the dialog. A failed one is forgotten, so
-// opening the dialog again retries.
-let indexRequest: Promise<DocSearchEntry[]> | null = null;
-const loadIndex = (): Promise<DocSearchEntry[]> => {
-  indexRequest ??= fetch('/docs-search.json')
-    .then((response) => {
-      if (!response.ok) throw new Error(String(response.status));
-      return response.json() as Promise<DocSearchEntry[]>;
-    })
-    .catch((error: unknown) => {
-      indexRequest = null;
-      throw error;
-    });
-  return indexRequest;
+// One request per language per visit, shared by every opening of the dialog. A failed one is
+// forgotten, so opening the dialog again retries.
+const indexRequests = new Map<Locale, Promise<DocSearchEntry[]>>();
+const loadIndex = (locale: Locale): Promise<DocSearchEntry[]> => {
+  let request = indexRequests.get(locale);
+  if (!request) {
+    request = fetch(`/docs-search/${locale}.json`)
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json() as Promise<DocSearchEntry[]>;
+      })
+      .catch((error: unknown) => {
+        indexRequests.delete(locale);
+        throw error;
+      });
+    indexRequests.set(locale, request);
+  }
+  return request;
 };
 
 /**
@@ -139,6 +143,7 @@ const SearchPanel: React.FC<{ groups: DocNavGroup[]; onClose: () => void }> = ({
   onClose,
 }) => {
   const t = useMessages().docs;
+  const locale = useLocale();
   const pathname = stripLocale(usePathname());
   const listId = useId();
   const listRef = useRef<HTMLDivElement>(null);
@@ -149,13 +154,13 @@ const SearchPanel: React.FC<{ groups: DocNavGroup[]; onClose: () => void }> = ({
 
   useEffect(() => {
     let cancelled = false;
-    loadIndex()
+    loadIndex(locale)
       .then((entries) => !cancelled && setIndex(entries))
       .catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [locale]);
 
   const terms = useMemo(() => searchTerms(query), [query]);
   const searching = terms.length > 0;

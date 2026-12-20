@@ -15,6 +15,17 @@ export const docs: Docs = {
     close: '문서 메뉴 닫기',
     groups: { start: '시작하기', use: '앱 사용하기', reference: '참고 자료와 도움말' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: '소개',
+    'video-tutorials': '동영상 튜토리얼',
+    installation: '설치',
+    'mock-interview': '모의 면접',
+    'live-interview': '실시간 면접',
+    'best-practices': '모범 사례',
+    'how-it-works': '작동 방식',
+    troubleshooting: '문제 해결',
+  },
   search: {
     open: '문서 검색',
     placeholder: '가이드, 단축키, 오류 검색',
@@ -22,7 +33,7 @@ export const docs: Docs = {
     all: '모든 가이드',
     results: '검색 결과',
     empty: '"{query}"에 대한 결과가 없습니다',
-    emptyHint: '더 짧은 영어 단어로 검색하거나 직접 문의해 주세요.',
+    emptyHint: '더 짧은 단어로 검색하거나 직접 문의해 주세요.',
     failed: '검색을 불러오지 못했습니다. 연결을 확인하고 다시 시도해 주세요.',
   },
   toc: '이 페이지의 내용',

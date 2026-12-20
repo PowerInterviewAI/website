@@ -19,6 +19,17 @@ export const docs: Docs = {
       reference: 'Référence et aide',
     },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: 'Introduction',
+    'video-tutorials': 'Tutoriels vidéo',
+    installation: 'Installation',
+    'mock-interview': 'Entretien simulé',
+    'live-interview': 'Entretien en direct',
+    'best-practices': 'Bonnes pratiques',
+    'how-it-works': 'Fonctionnement',
+    troubleshooting: 'Dépannage',
+  },
   search: {
     open: 'Rechercher dans la doc',
     placeholder: 'Cherchez un guide, un raccourci ou une erreur',
@@ -26,7 +37,7 @@ export const docs: Docs = {
     all: 'Tous les guides',
     results: 'Résultats de la recherche',
     empty: 'Aucun résultat pour « {query} »',
-    emptyHint: 'Essayez un mot anglais plus court, ou écrivez-nous directement.',
+    emptyHint: 'Essayez un mot plus court, ou écrivez-nous directement.',
     failed: 'La recherche n’a pas pu se charger. Vérifiez votre connexion et réessayez.',
   },
   toc: 'Sur cette page',

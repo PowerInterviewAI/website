@@ -166,9 +166,9 @@ export const buildBreadcrumbJsonLd = (items: BreadcrumbItem[], locale: Locale) =
 });
 
 /**
- * TechArticle for a documentation page. The docs are English under every
- * locale, so the article's language and URL are always the English ones,
- * matching the page's canonical. `dateModified` is the last commit to the
+ * TechArticle for a documentation page, in the language its text is in: a translated doc's own
+ * URL and language, or the English ones for a doc not yet translated (matching the page's
+ * canonical). `dateModified` is the last commit to the
  * markdown and is left out when git cannot say (see getDocLastModified): the
  * file's mtime on a fresh build clone is the build time, and a date that moves
  * on every deploy is a claim, not a fact.
@@ -177,11 +177,15 @@ export const buildDocArticleJsonLd = ({
   title,
   description,
   path,
+  inLanguage = 'en',
   dateModified,
 }: {
   title: string;
   description: string;
+  /** The page's own path, locale prefix included. */
   path: string;
+  /** BCP 47 tag of the text, as `LOCALE_META[...].htmlLang`. */
+  inLanguage?: string;
   dateModified?: Date;
 }) => ({
   '@context': 'https://schema.org',
@@ -190,7 +194,7 @@ export const buildDocArticleJsonLd = ({
   description,
   url: absoluteUrl(path),
   mainEntityOfPage: absoluteUrl(path),
-  inLanguage: 'en',
+  inLanguage,
   image: `${SITE_URL}/brand/open-graph.jpg`,
   author: { '@id': ORGANIZATION_ID },
   publisher: { '@id': ORGANIZATION_ID },

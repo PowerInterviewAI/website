@@ -1,4 +1,4 @@
-import type { DocSearchEntry } from '@/app/docs-search.json/route';
+import type { DocSearchEntry } from '@/app/docs-search/[file]/route';
 
 const MAX_RESULTS = 12;
 const SNIPPET_LENGTH = 150;

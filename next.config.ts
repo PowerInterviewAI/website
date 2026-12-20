@@ -1,8 +1,7 @@
+import type { NextConfig } from 'next';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-
-import type { NextConfig } from 'next';
 
 import {
   LEGACY_ANCHOR_REDIRECTS,
@@ -25,10 +24,21 @@ function docDates(): Record<string, string> {
   const dates: Record<string, string> = {};
   try {
     const shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false';
-    for (const file of fs.readdirSync(dir).filter((name) => name.endsWith('.md'))) {
-      const [date, ...parents] = git(['log', '-1', '--format=%cI %P', '--', path.join(dir, file)]).split(' ');
+    // English at `<slug>.md`, keyed `<slug>`; translations at `<locale>/<slug>.md`, keyed so.
+    const files = fs
+      .readdirSync(dir, { recursive: true, encoding: 'utf8' })
+      .filter((name) => name.endsWith('.md'));
+    for (const file of files) {
+      const [date, ...parents] = git([
+        'log',
+        '-1',
+        '--format=%cI %P',
+        '--',
+        path.join(dir, file),
+      ]).split(' ');
       if (!date || (parents.filter(Boolean).length === 0 && shallow)) continue;
-      if (!Number.isNaN(new Date(date).getTime())) dates[file.replace(/\.md$/, '')] = date;
+      const key = file.split(path.sep).join('/').replace(/\.md$/, '');
+      if (!Number.isNaN(new Date(date).getTime())) dates[key] = date;
     }
   } catch {
     // No git where this ran: the docs go without a date rather than a wrong one.

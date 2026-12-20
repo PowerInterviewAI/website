@@ -73,6 +73,11 @@ export const meta: Meta = {
     description:
       'Power Interview AI 작동 방식: 지원 플랫폼, 언어, 개인정보와 데이터, 모의 면접, 실시간 도움, 결제와 구독에 대한 답변입니다.',
   },
+  docs: {
+    title: '문서: 설치, 연습, 실시간 도움',
+    description:
+      'Power Interview AI 가이드와 참고 자료: 설치, 모의 면접, 실시간 면접, 단축키, 모범 사례, 문제 해결 방법을 한곳에서 확인하세요.',
+  },
   team: {
     title: '팀 소개',
     description:

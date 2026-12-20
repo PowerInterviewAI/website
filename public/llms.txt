@@ -45,15 +45,15 @@ The complete English reference - product summary, plans, the full language list,
 
 ## Other languages
 
-The product pages are also published in German, Spanish, French, Brazilian Portuguese, Russian, Japanese, Korean and Simplified Chinese, each under its own prefix (/de, /es, /fr, /pt, /ru, /ja, /ko, /zh). Every translated page has an English counterpart at the same path without the prefix, linked with hreflang. The documentation and the legal pages are English only for now.
+The product pages are also published in German, Spanish, French, Brazilian Portuguese, Russian, Japanese, Korean and Simplified Chinese, each under its own prefix (/de, /es, /fr, /pt, /ru, /ja, /ko, /zh). Every translated page has an English counterpart at the same path without the prefix, linked with hreflang. The documentation is translated too, at the same paths under each prefix (for example /de/docs/installation, /ja/docs/troubleshooting). The legal pages are English only for now.
 
-- [German (Deutsch)](https://www.powerinterviewai.com/de): also https://www.powerinterviewai.com/de/how-it-works, /de/mock-interview, /de/languages, /de/pricing, /de/faq and /de/team.
-- [Spanish (Español)](https://www.powerinterviewai.com/es): also https://www.powerinterviewai.com/es/how-it-works, /es/mock-interview, /es/languages, /es/pricing, /es/faq and /es/team.
-- [French (Français)](https://www.powerinterviewai.com/fr): also https://www.powerinterviewai.com/fr/how-it-works, /fr/mock-interview, /fr/languages, /fr/pricing, /fr/faq and /fr/team.
-- [Portuguese, Brazilian (Português)](https://www.powerinterviewai.com/pt): also https://www.powerinterviewai.com/pt/how-it-works, /pt/mock-interview, /pt/languages, /pt/pricing, /pt/faq and /pt/team.
-- [Japanese (日本語)](https://www.powerinterviewai.com/ja): also https://www.powerinterviewai.com/ja/how-it-works, /ja/mock-interview, /ja/languages, /ja/pricing, /ja/faq and /ja/team.
-- [Korean (한국어)](https://www.powerinterviewai.com/ko): also https://www.powerinterviewai.com/ko/how-it-works, /ko/mock-interview, /ko/languages, /ko/pricing, /ko/faq and /ko/team.
-- [Chinese, Simplified (中文)](https://www.powerinterviewai.com/zh): also https://www.powerinterviewai.com/zh/how-it-works, /zh/mock-interview, /zh/languages, /zh/pricing, /zh/faq and /zh/team.
+- [German (Deutsch)](https://www.powerinterviewai.com/de): also https://www.powerinterviewai.com/de/how-it-works, /de/mock-interview, /de/languages, /de/pricing, /de/faq and /de/team., /de/docs
+- [Spanish (Español)](https://www.powerinterviewai.com/es): also https://www.powerinterviewai.com/es/how-it-works, /es/mock-interview, /es/languages, /es/pricing, /es/faq and /es/team., /es/docs
+- [French (Français)](https://www.powerinterviewai.com/fr): also https://www.powerinterviewai.com/fr/how-it-works, /fr/mock-interview, /fr/languages, /fr/pricing, /fr/faq and /fr/team., /fr/docs
+- [Portuguese, Brazilian (Português)](https://www.powerinterviewai.com/pt): also https://www.powerinterviewai.com/pt/how-it-works, /pt/mock-interview, /pt/languages, /pt/pricing, /pt/faq and /pt/team., /pt/docs
+- [Japanese (日本語)](https://www.powerinterviewai.com/ja): also https://www.powerinterviewai.com/ja/how-it-works, /ja/mock-interview, /ja/languages, /ja/pricing, /ja/faq and /ja/team., /ja/docs
+- [Korean (한국어)](https://www.powerinterviewai.com/ko): also https://www.powerinterviewai.com/ko/how-it-works, /ko/mock-interview, /ko/languages, /ko/pricing, /ko/faq and /ko/team., /ko/docs
+- [Chinese, Simplified (中文)](https://www.powerinterviewai.com/zh): also https://www.powerinterviewai.com/zh/how-it-works, /zh/mock-interview, /zh/languages, /zh/pricing, /zh/faq and /zh/team., /zh/docs
 
 ## Russian (Русский)
 
@@ -64,3 +64,4 @@ The product pages are also published in German, Spanish, French, Brazilian Portu
 - [Цены](https://www.powerinterviewai.com/ru/pricing): 15 бесплатных минут, месячная, квартальная и годовая подписка и оплата криптовалютой.
 - [Вопросы и ответы](https://www.powerinterviewai.com/ru/faq): платформы, конфиденциальность, оплата и использование.
 - [Команда](https://www.powerinterviewai.com/ru/team): разработчики Power Interview AI.
+- [Документация](https://www.powerinterviewai.com/ru/docs): установка, пробное и живое собеседование, горячие клавиши, советы и устранение неполадок.

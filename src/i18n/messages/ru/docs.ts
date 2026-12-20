@@ -15,6 +15,17 @@ export const docs: Docs = {
     close: 'Закрыть меню документации',
     groups: { start: 'Начало работы', use: 'Работа с приложением', reference: 'Справка и помощь' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: 'Введение',
+    'video-tutorials': 'Видеоуроки',
+    installation: 'Установка',
+    'mock-interview': 'Пробное собеседование',
+    'live-interview': 'Собеседование вживую',
+    'best-practices': 'Советы',
+    'how-it-works': 'Как это работает',
+    troubleshooting: 'Устранение неполадок',
+  },
   search: {
     open: 'Поиск по документации',
     placeholder: 'Руководство, сочетание клавиш или ошибка',
@@ -22,7 +33,7 @@ export const docs: Docs = {
     all: 'Все руководства',
     results: 'Результаты поиска',
     empty: 'Ничего не найдено по запросу «{query}»',
-    emptyHint: 'Попробуйте более короткое слово на английском или напишите нам.',
+    emptyHint: 'Попробуйте более короткое слово или напишите нам.',
     failed: 'Не удалось загрузить поиск. Проверьте соединение и попробуйте ещё раз.',
   },
   toc: 'На этой странице',

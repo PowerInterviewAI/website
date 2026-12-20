@@ -73,6 +73,11 @@ export const meta: Meta = {
     description:
       '关于 Power Interview AI 的常见问题：支持 Windows 与 macOS、面试语言、隐私与数据、模拟面试如何评分、实时帮助如何工作，以及免费 15 分钟和订阅如何计费。',
   },
+  docs: {
+    title: '文档：安装、练习与实时帮助',
+    description:
+      'Power Interview AI 指南与参考：安装、模拟面试、实时面试、快捷键、最佳实践和故障排除，一站式查阅。',
+  },
   team: {
     title: '团队介绍',
     description:

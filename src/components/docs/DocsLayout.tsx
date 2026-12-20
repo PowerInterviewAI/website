@@ -21,6 +21,8 @@ interface DocsLayoutProps {
   groups: DocNavGroup[];
   /** The page's table of contents, in a column of its own on wide screens. */
   toc?: React.ReactNode;
+  /** The page's text is English under another locale (a doc not translated yet): say so. */
+  englishOnly?: boolean;
   children?: React.ReactNode;
 }
 
@@ -28,7 +30,12 @@ interface DocsLayoutProps {
  * Sidebar, article, table of contents. Below `lg` the sidebar moves into a drawer, opened from a
  * bar that stays under the header with the search beside it, so neither is ever a scroll away.
  */
-export const DocsLayout: React.FC<DocsLayoutProps> = ({ groups, toc, children }) => {
+export const DocsLayout: React.FC<DocsLayoutProps> = ({
+  groups,
+  toc,
+  englishOnly = false,
+  children,
+}) => {
   const t = useMessages().docs.sidebar;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -77,7 +84,7 @@ export const DocsLayout: React.FC<DocsLayoutProps> = ({ groups, toc, children })
                 restyles every ol/ul/a underneath it. The docs chrome (breadcrumb, pager, index
                 cards) lives here; only the rendered markdown opts into it. */}
             <main id="main" className="min-w-0 scroll-mt-20">
-              <EnglishOnlyNotice className="mb-6" />
+              {englishOnly && <EnglishOnlyNotice className="mb-6" />}
               {children}
             </main>
 

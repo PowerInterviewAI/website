@@ -3,7 +3,7 @@
  *
  * Keep each description to roughly 120-160 characters: Google truncates the
  * snippet around there. Only pages translated into every locale appear here;
- * the legal pages and the docs are English-only for now and use their English
+ * the legal pages are English-only for now and use their English
  * metadata under every locale (see `translated` in src/lib/metadata.ts).
  */
 export const meta = {
@@ -83,6 +83,11 @@ export const meta = {
     title: 'FAQ: Mock Interviews, Live Help, Plans',
     description:
       'Answers on how Power Interview AI works: platform support, languages, privacy and your data, mock interviews, live help, billing and subscriptions.',
+  },
+  docs: {
+    title: 'Docs: Install, Practice, Live Help',
+    description:
+      'Guides and reference for Power Interview AI: installation, mock interviews, live interview sessions, hotkeys, best practices and troubleshooting.',
   },
   team: {
     title: 'Meet the Team',

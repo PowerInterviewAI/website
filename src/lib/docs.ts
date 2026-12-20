@@ -1,6 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { DEFAULT_LOCALE, type Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+
+import { createHeadingIds, splitHeadingId, stripMarkdown } from './headingIds';
+
+export { createHeadingIds, splitHeadingId };
+
 // Canonical grouping and order for every doc surface: the sidebar, the index page, the search
 // dialog and the previous/next pager. Previously the index page and sidebar each hardcoded their
 // own list and had drifted out of sync - this is the single source of truth for all of them.
@@ -41,8 +48,36 @@ export function getDocSlugs(): string[] {
     .sort((a, b) => bySlugOrder({ slug: a }, { slug: b }));
 }
 
-export function getDocContent(slug: string): string | null {
-  const filePath = path.join(DOCS_DIR, `${slug}.md`);
+/**
+ * Where a doc's markdown lives: English at `src/content/docs/<slug>.md`, every other language at
+ * `src/content/docs/<locale>/<slug>.md`. A translation keeps the English headings' anchors by
+ * ending each heading with `{#english-id}` (see `splitHeadingId`), so a link to
+ * `/docs/troubleshooting#hotkeys-are-not-working` lands on the same section in every language.
+ */
+const docFile = (slug: string, locale: Locale) =>
+  locale === DEFAULT_LOCALE
+    ? path.join(DOCS_DIR, `${slug}.md`)
+    : path.join(DOCS_DIR, locale, `${slug}.md`);
+
+/** Whether `slug` has its own text in `locale`; English always does when the doc exists. */
+export function isDocTranslated(slug: string, locale: Locale): boolean {
+  return fs.existsSync(docFile(slug, locale));
+}
+
+/**
+ * The language a doc is shown in under `locale`: that language when it is translated, otherwise
+ * English, which the page then marks (`lang="en"`, the English-only notice, an English canonical).
+ */
+export const getDocLocale = (slug: string, locale: Locale): Locale =>
+  isDocTranslated(slug, locale) ? locale : DEFAULT_LOCALE;
+
+/** The locales `slug` is written in, English first: the page's hreflang set and sitemap entries. */
+export const getDocLocales = (slug: string, locales: readonly Locale[]): Locale[] =>
+  locales.filter((locale) => locale === DEFAULT_LOCALE || isDocTranslated(slug, locale));
+
+/** A doc's markdown in `locale`, or in English when it has no translation; null if no such doc. */
+export function getDocContent(slug: string, locale: Locale = DEFAULT_LOCALE): string | null {
+  const filePath = docFile(slug, getDocLocale(slug, locale));
   if (!fs.existsSync(filePath)) return null;
   return fs.readFileSync(filePath, 'utf-8');
 }
@@ -64,36 +99,19 @@ const DOC_DATES: Record<string, string> = (() => {
   }
 })();
 
-export function getDocLastModified(slug: string): Date | undefined {
-  const date = DOC_DATES[slug];
+/** Keyed `<slug>` for English and `<locale>/<slug>` for a translation, as next.config.ts writes them. */
+export function getDocLastModified(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE
+): Date | undefined {
+  const shown = getDocLocale(slug, locale);
+  const date = DOC_DATES[shown === DEFAULT_LOCALE ? slug : `${shown}/${slug}`];
   return date ? new Date(date) : undefined;
 }
 
 export function getDocTitle(slug: string, raw: string): string {
   const titleMatch = raw.match(/^#\s+(.+)$/m);
-  return titleMatch ? titleMatch[1].trim() : slug.replace(/-/g, ' ');
-}
-
-// Excerpts render as plain text on the index cards, so the markdown has to come
-// off them first - best-practices.md opens with a blockquote and was printing a
-// literal `> **Be Careful:** > >` onto its card.
-function stripMarkdown(text: string): string {
-  // Inline code is set aside first: what is in it is literal, not markup.
-  const code: string[] = [];
-  return (
-    text
-      .replace(/`([^`]*)`/g, (_, literal: string) => `\uE000${code.push(literal) - 1}\uE000`)
-      .replace(/^\s*>\s?/gm, '') // blockquote markers
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links keep their text
-      .replace(/\*\*(.*?)\*\*/g, '$1') // bold
-      .replace(/\*(.*?)\*/g, '$1') // italic
-      // Underscores only around whole words, as in markdown: `t.me/power_interview_ai` keeps its own.
-      .replace(/(?<![\p{L}\p{N}_])(__?)(?=\S)(.*?\S)\1(?![\p{L}\p{N}_])/gu, '$2')
-      .replace(/\uE000(\d+)\uE000/g, (_, index: string) => code[Number(index)])
-      .replace(/\s+/g, ' ')
-      .trim()
-  );
+  return titleMatch ? splitHeadingId(titleMatch[1]).text.trim() : slug.replace(/-/g, ' ');
 }
 
 function getDocExcerpt(raw: string, title: string, titleMatched: boolean): string {
@@ -124,8 +142,8 @@ function getDocExcerpt(raw: string, title: string, titleMatched: boolean): strin
  * characters of nothing, identical in shape across all seven pages, which is a
  * snippet Google will discard in favour of scraping the page itself.
  */
-export function getDocDescription(slug: string): string {
-  const raw = getDocContent(slug);
+export function getDocDescription(slug: string, locale: Locale = DEFAULT_LOCALE): string {
+  const raw = getDocContent(slug, locale);
   if (!raw) return 'Power Interview AI documentation.';
 
   const titleMatch = raw.match(/^#\s+(.+)$/m);
@@ -138,20 +156,25 @@ export function getDocDescription(slug: string): string {
   return `${cut.slice(0, cut.lastIndexOf(' ')).trim()}...`;
 }
 
-export function getAllDocs(): DocListItem[] {
+export function getAllDocs(locale: Locale = DEFAULT_LOCALE): (DocListItem & { locale: Locale })[] {
   return getDocSlugs().map((slug) => {
-    const raw = getDocContent(slug) ?? '';
+    const raw = getDocContent(slug, locale) ?? '';
     const titleMatch = raw.match(/^#\s+(.+)$/m);
     const title = getDocTitle(slug, raw);
-    return { slug, title, excerpt: getDocExcerpt(raw, title, Boolean(titleMatch)) };
+    return {
+      slug,
+      title,
+      excerpt: getDocExcerpt(raw, title, Boolean(titleMatch)),
+      locale: getDocLocale(slug, locale),
+    };
   });
 }
 
-// Sidebar nav titles are slug-derived (not the doc's H1), matching the
-// original DocsSidebar behavior - this can differ from getAllDocs()'s
-// H1-extracted titles shown on the index page.
-export function getDocNavItems(): { slug: string; title: string }[] {
-  return getDocSlugs().map((slug) => ({ slug, title: slug.replace(/-/g, ' ') }));
+// Sidebar and pager titles are short labels from the catalogue (`docs.pages`), not the doc's H1,
+// which is the longer title the index cards show. A doc missing there falls back to its slug.
+export function getDocNavItems(locale: Locale = DEFAULT_LOCALE): { slug: string; title: string }[] {
+  const pages: Record<string, string> = getMessages(locale).docs.pages;
+  return getDocSlugs().map((slug) => ({ slug, title: pages[slug] ?? slug.replace(/-/g, ' ') }));
 }
 
 /** `items` under their group. A doc missing from GROUPS lands in the last one, so it still shows. */
@@ -168,26 +191,8 @@ export function groupDocs<T extends { slug: string }>(
   }));
 }
 
-export const getDocNavGroups = () => groupDocs(getDocNavItems());
-
-/** Heading text to a URL-friendly id. Letters of any script survive, so a Japanese heading has one. */
-const slugifyHeading = (text: string): string =>
-  text
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\p{M}_\s-]/gu, '')
-    .trim()
-    .replace(/\s+/g, '-');
-
-/** Hands out heading ids in document order, numbering a repeat so no two share one. */
-export function createHeadingIds(): (text: string) => string {
-  const seen = new Map<string, number>();
-  return (text) => {
-    const base = slugifyHeading(text) || 'section';
-    const count = seen.get(base) ?? 0;
-    seen.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count}`;
-  };
-}
+export const getDocNavGroups = (locale: Locale = DEFAULT_LOCALE) =>
+  groupDocs(getDocNavItems(locale));
 
 export interface DocSection {
   /** 1 for the page title and the text under it, then 2 and 3. Deeper headings stay in the text. */
@@ -221,8 +226,9 @@ export function getDocSections(raw: string): DocSection[] {
     }
     const match = inFence ? null : /^(#{1,6})\s+(.+?)\s*$/.exec(line);
     if (match) {
-      const title = stripMarkdown(match[2]);
-      const id = nextId(title);
+      const plain = stripMarkdown(match[2]);
+      const id = nextId(plain);
+      const title = splitHeadingId(plain).text;
       const depth = match[1].length;
       if (depth === 1 || depth === 2 || depth === 3) {
         sections.push({ depth, id, title, runs: [] });
@@ -261,12 +267,14 @@ const POPULAR_PROBLEMS = [
 ];
 
 /** Throws at build time when an entry was renamed, rather than shipping a link to nowhere. */
-export function getPopularProblems(): { slug: string; id: string; title: string }[] {
+export function getPopularProblems(
+  locale: Locale = DEFAULT_LOCALE
+): { slug: string; id: string; title: string }[] {
   const slug = 'troubleshooting';
-  const sections = getDocSections(getDocContent(slug) ?? '');
+  const sections = getDocSections(getDocContent(slug, locale) ?? '');
   return POPULAR_PROBLEMS.map((id) => {
     const section = sections.find((s) => s.id === id);
-    if (!section) throw new Error(`docs: no heading #${id} in ${slug}.md`);
+    if (!section) throw new Error(`docs: no heading #${id} in ${locale}/${slug}.md`);
     return { slug, id, title: section.title };
   });
 }
@@ -282,8 +290,8 @@ export interface DocNeighbours {
  * loops back to the introduction reads like a bug to a reader working through
  * the set in order.
  */
-export function getDocNeighbours(slug: string): DocNeighbours {
-  const items = getDocNavItems();
+export function getDocNeighbours(slug: string, locale: Locale = DEFAULT_LOCALE): DocNeighbours {
+  const items = getDocNavItems(locale);
   const index = items.findIndex((item) => item.slug === slug);
   if (index === -1) return { previous: null, next: null };
 
@@ -312,7 +320,10 @@ const MEDIA_PATTERN = /!\[([^\]]*)\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/g;
  * outside code blocks). The sitemap's image and video entries and the page's VideoObject blocks
  * come from here, so they list exactly what the page renders. External URLs are left out.
  */
-export function getDocMedia(slug: string): { images: DocMedia[]; videos: DocMedia[] } {
+export function getDocMedia(
+  slug: string,
+  locale: Locale = DEFAULT_LOCALE
+): { images: DocMedia[]; videos: DocMedia[] } {
   const images: DocMedia[] = [];
   const videos: DocMedia[] = [];
   const seen = new Set<string>();
@@ -320,7 +331,7 @@ export function getDocMedia(slug: string): { images: DocMedia[]; videos: DocMedi
   // The last paragraph line in the current section; a heading starts a new section.
   let paragraph = '';
 
-  for (const line of (getDocContent(slug) ?? '').split(/\r?\n/)) {
+  for (const line of (getDocContent(slug, locale) ?? '').split(/\r?\n/)) {
     const marker = line.trim().match(/^(```|~~~)/)?.[1];
     if (marker && (fence === null || fence === marker)) {
       fence = fence === null ? marker : null;

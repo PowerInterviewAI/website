@@ -1,6 +1,6 @@
 /**
- * The documentation's own chrome. The guides themselves are markdown in
- * src/content/docs and are still English only.
+ * The documentation's own chrome. The guides themselves are markdown: English in
+ * src/content/docs, each translation in src/content/docs/<locale>.
  */
 export const docs = {
   breadcrumb: {
@@ -17,6 +17,17 @@ export const docs = {
     close: 'Close documentation menu',
     groups: { start: 'Get started', use: 'Use the app', reference: 'Reference and help' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: 'Introduction',
+    'video-tutorials': 'Video Tutorials',
+    installation: 'Installation',
+    'mock-interview': 'Mock Interview',
+    'live-interview': 'Live Interview',
+    'best-practices': 'Best Practices',
+    'how-it-works': 'How It Works',
+    troubleshooting: 'Troubleshooting',
+  },
   search: {
     open: 'Search docs',
     placeholder: 'Search guides, hotkeys or an error',
@@ -24,7 +35,7 @@ export const docs = {
     all: 'All guides',
     results: 'Search results',
     empty: 'No results for "{query}"',
-    emptyHint: 'Try a shorter word in English, or ask us directly.',
+    emptyHint: 'Try a shorter word, or ask us directly.',
     failed: 'Search could not load. Check your connection and try again.',
   },
   toc: 'On this page',

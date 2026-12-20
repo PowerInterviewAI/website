@@ -73,6 +73,11 @@ export const meta: Meta = {
     description:
       'Power Interview AI のしくみ：対応プラットフォーム、言語、プライバシーとデータ、模擬面接、ライブサポート、請求とサブスクリプションについて回答します。',
   },
+  docs: {
+    title: 'ドキュメント：インストール・練習・本番支援',
+    description:
+      'Power Interview AI のガイドとリファレンス。インストール、模擬面接、ライブ面接、ホットキー、ベストプラクティス、トラブルシューティングをまとめています。',
+  },
   team: {
     title: 'チーム紹介',
     description:

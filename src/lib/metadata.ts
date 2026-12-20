@@ -25,6 +25,11 @@ interface PageMetadataInput {
    * compete with each other.
    */
   translated?: boolean;
+  /**
+   * The locales the page is written in, for its hreflang set: a doc translated into some
+   * languages lists only those. Defaults to every locale.
+   */
+  locales?: readonly Locale[];
   /** Keep the page out of the index - for a URL that renders a "not found" body. */
   noindex?: boolean;
 }
@@ -48,6 +53,7 @@ export function buildMetadata({
   locale = DEFAULT_LOCALE,
   absoluteTitle = false,
   translated = true,
+  locales = LOCALES,
   noindex = false,
 }: PageMetadataInput): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} - ${SITE_NAME}`;
@@ -59,7 +65,7 @@ export function buildMetadata({
         canonical,
         languages: {
           ...Object.fromEntries(
-            LOCALES.map((alt) => [LOCALE_META[alt].htmlLang, localizePath(alt, path)])
+            locales.map((alt) => [LOCALE_META[alt].htmlLang, localizePath(alt, path)])
           ),
           'x-default': localizePath(DEFAULT_LOCALE, path),
         },
@@ -79,7 +85,7 @@ export function buildMetadata({
       url: canonical,
       locale: LOCALE_META[pageLocale].ogLocale,
       alternateLocale: translated
-        ? LOCALES.filter((alt) => alt !== pageLocale).map((alt) => LOCALE_META[alt].ogLocale)
+        ? locales.filter((alt) => alt !== pageLocale).map((alt) => LOCALE_META[alt].ogLocale)
         : undefined,
       images: [
         {

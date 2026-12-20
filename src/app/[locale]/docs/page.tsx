@@ -16,20 +16,24 @@ import type { Metadata } from 'next';
 import { DocsHelp } from '@/components/docs/DocsHelp';
 import { DocsLayout } from '@/components/docs/DocsLayout';
 import { DocsSearchButton } from '@/components/docs/DocsSearch';
-import { docPath } from '@/config/routes';
+import { ROUTES, docPath } from '@/config/routes';
 import { LocalizedLink } from '@/i18n/LocalizedLink';
 import { getMessages } from '@/i18n/messages';
 import { type LocaleParams, getLocale } from '@/i18n/server';
-import { getAllDocs, getDocNavGroups, getPopularProblems, groupDocs } from '@/lib/docs';
+import {
+  getAllDocs,
+  getDocLocale,
+  getDocNavGroups,
+  getPopularProblems,
+  groupDocs,
+} from '@/lib/docs';
 import { buildMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = buildMetadata({
-  title: 'Documentation',
-  description:
-    'Guides and reference for Power Interview AI: installation, mock interviews, live interview sessions, hotkeys, best practices and troubleshooting.',
-  path: '/docs',
-  translated: false,
-});
+export async function generateMetadata(props: LocaleParams): Promise<Metadata> {
+  const locale = await getLocale(props);
+  const t = getMessages(locale).meta.docs;
+  return buildMetadata({ title: t.title, description: t.description, path: ROUTES.docs, locale });
+}
 
 const ICONS: Record<string, LucideIcon> = {
   introduction: Compass,
@@ -47,7 +51,7 @@ export default async function DocsIndexPage(props: LocaleParams) {
   const t = getMessages(locale).docs;
 
   return (
-    <DocsLayout groups={getDocNavGroups()}>
+    <DocsLayout groups={getDocNavGroups(locale)}>
       <h1 className="mb-3 font-display text-3xl font-semibold tracking-tight md:text-4xl">
         {t.index.title}
       </h1>
@@ -56,7 +60,7 @@ export default async function DocsIndexPage(props: LocaleParams) {
       </p>
       <DocsSearchButton size="lg" className="max-w-2xl" />
 
-      {groupDocs(getAllDocs()).map((group) => (
+      {groupDocs(getAllDocs(locale)).map((group) => (
         <section key={group.key} aria-labelledby={`guides-${group.key}`} className="mt-10">
           <h2 id={`guides-${group.key}`} className="mb-4 text-lg font-semibold">
             {t.sidebar.groups[group.key]}
@@ -72,7 +76,8 @@ export default async function DocsIndexPage(props: LocaleParams) {
                     className="surface-card flex h-full gap-4 rounded-2xl p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                    <span lang={locale === 'en' ? undefined : 'en'}>
+                    {/* A doc not translated yet shows its English title and opening. */}
+                    <span lang={doc.locale === locale ? undefined : doc.locale}>
                       <span className="block font-semibold">{doc.title}</span>
                       <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">
                         {doc.excerpt}
@@ -90,8 +95,11 @@ export default async function DocsIndexPage(props: LocaleParams) {
         <h2 id="popular-problems" className="mb-2 text-lg font-semibold">
           {t.index.popular}
         </h2>
-        <ul className="grid sm:grid-cols-2 sm:gap-x-8" lang={locale === 'en' ? undefined : 'en'}>
-          {getPopularProblems().map((problem) => (
+        <ul
+          className="grid sm:grid-cols-2 sm:gap-x-8"
+          lang={getDocLocale('troubleshooting', locale) === locale ? undefined : 'en'}
+        >
+          {getPopularProblems(locale).map((problem) => (
             <li key={problem.id} className="border-b border-border">
               <LocalizedLink
                 href={`${docPath(problem.slug)}#${problem.id}`}

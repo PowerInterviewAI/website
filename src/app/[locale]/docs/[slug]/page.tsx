@@ -14,6 +14,7 @@ import { DocsToc, DocsTocInline } from '@/components/docs/DocsToc';
 import { MarkdownImage } from '@/components/docs/MarkdownImage';
 import { TUTORIALS } from '@/components/sections/hero/constants';
 import { ROUTES, docPath } from '@/config/routes';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale, localizePath } from '@/i18n/config';
 import { format } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
 import { getLocale } from '@/i18n/server';
@@ -22,12 +23,15 @@ import {
   getDocContent,
   getDocDescription,
   getDocLastModified,
+  getDocLocale,
+  getDocLocales,
   getDocMedia,
   getDocNavGroups,
   getDocNeighbours,
   getDocSections,
   getDocSlugs,
   getDocTitle,
+  splitHeadingId,
 } from '@/lib/docs';
 import { buildBreadcrumbJsonLd, buildDocArticleJsonLd, buildVideoJsonLd } from '@/lib/jsonLd';
 import { getMediaSize, getVideoPoster } from '@/lib/media';
@@ -43,8 +47,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: DocPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const raw = getDocContent(slug);
+  const { locale: localeParam, slug } = await params;
+  const locale = await getLocale({ params: Promise.resolve({ locale: localeParam }) });
+  const raw = getDocContent(slug, locale);
   if (!raw) {
     return buildMetadata({
       title: 'Not Found',
@@ -54,12 +59,16 @@ export async function generateMetadata({ params }: DocPageProps): Promise<Metada
       noindex: true,
     });
   }
-  const title = getDocTitle(slug, raw);
+  // A translated doc is its own page with hreflang to the languages it exists in; an untranslated
+  // one shows the English text and canonicalises to the English URL.
+  const translated = getDocLocale(slug, locale) === locale;
   return buildMetadata({
-    title,
-    description: getDocDescription(slug),
+    title: getDocTitle(slug, raw),
+    description: getDocDescription(slug, locale),
     path: docPath(slug),
-    translated: false,
+    locale,
+    translated,
+    locales: getDocLocales(slug, LOCALES),
   });
 }
 
@@ -79,17 +88,41 @@ const nodeText = (node: MarkdownNode): string =>
 /**
  * Gives every heading its id on the parsed document, before rendering: from its whole text (a
  * heading holding inline code used to get the id "object-object"), and numbered in document order,
- * the same ids `getDocSections` puts in the table of contents and the search index.
+ * the same ids `getDocSections` puts in the table of contents and the search index. A translated
+ * heading's trailing `{#id}` gives the id and is taken off the text the reader sees.
  */
+const lastText = (node: MarkdownNode): MarkdownNode | undefined => {
+  if (node.type === 'text') return node;
+  const children = node.children ?? [];
+  for (let i = children.length - 1; i >= 0; i -= 1) {
+    const found = lastText(children[i]);
+    if (found) return found;
+  }
+  return undefined;
+};
+
 const remarkHeadingIds = () => (tree: MarkdownNode) => {
   const nextId = createHeadingIds();
   for (const node of tree.children ?? []) {
     if (node.type !== 'heading') continue;
-    node.data = {
-      ...node.data,
-      hProperties: { ...node.data?.hProperties, id: nextId(nodeText(node)) },
-    };
+    const id = nextId(nodeText(node));
+    const tail = lastText(node);
+    if (tail?.value) tail.value = splitHeadingId(tail.value).text;
+    node.data = { ...node.data, hProperties: { ...node.data?.hProperties, id } };
   }
+};
+
+/**
+ * A link inside the markdown, in the reader's language: `/docs/live-interview#hotkeys` becomes
+ * `/ru/docs/live-interview#hotkeys` on a Russian page. Files (`/media/...`, a sample `.docx`) and
+ * other sites are left alone.
+ */
+const localizeHref = (href: string | undefined, locale: Locale): string | undefined => {
+  if (!href || locale === DEFAULT_LOCALE || !href.startsWith('/') || href.startsWith('//'))
+    return href;
+  const pathname = href.split(/[?#]/)[0];
+  if (pathname.startsWith('/media/') || /\.[a-z0-9]+$/i.test(pathname)) return href;
+  return localizePath(locale, href);
 };
 
 const heading =
@@ -116,7 +149,7 @@ const KEY_COMBO = /^(?:(?:Ctrl|Control|Alt|Shift|Cmd|Win)\b|[⌃⌥⌘⇧])/;
 // A bare link to a binary gives no hint that clicking it starts a download.
 const DOWNLOAD_EXTENSIONS = ['.docx', '.pdf', '.zip', '.md'];
 
-const buildMarkdownComponents = (linkLabel: string) => ({
+const buildMarkdownComponents = (linkLabel: string, locale: Locale) => ({
   h1: heading('h1', linkLabel),
   h2: heading('h2', linkLabel),
   h3: heading('h3', linkLabel),
@@ -181,7 +214,7 @@ const buildMarkdownComponents = (linkLabel: string) => ({
 
     return (
       <a
-        href={href}
+        href={localizeHref(href, locale)}
         download={download || undefined}
         target={external ? '_blank' : undefined}
         rel={external ? 'noopener noreferrer' : undefined}
@@ -215,8 +248,11 @@ export default async function DocPage({ params }: DocPageProps) {
   const { locale: localeParam, slug } = await params;
   const locale = await getLocale({ params: Promise.resolve({ locale: localeParam }) });
   const t = getMessages(locale).docs;
-  const content = getDocContent(slug);
-  const groups = getDocNavGroups();
+  const content = getDocContent(slug, locale);
+  const groups = getDocNavGroups(locale);
+  // The language the text is in: the reader's, or English when this doc has no translation yet.
+  const docLocale = getDocLocale(slug, locale);
+  const englishOnly = docLocale !== locale;
 
   if (!content) {
     notFound();
@@ -226,16 +262,20 @@ export default async function DocPage({ params }: DocPageProps) {
   // 404s the day the next release ships. See src/lib/release.ts.
   const rendered = applyReleaseTokens(content, await getLatestVersion());
 
-  const { previous, next } = getDocNeighbours(slug);
+  const { previous, next } = getDocNeighbours(slug, locale);
   const title = getDocTitle(slug, content);
-  const updated = getDocLastModified(slug);
+  const updated = getDocLastModified(slug, locale);
   const toc = getDocSections(rendered).flatMap(({ id, title: name, depth }) =>
     depth === 1 ? [] : [{ id, title: name, depth }]
   );
   const crumbs = t.breadcrumb;
 
   return (
-    <DocsLayout groups={groups} toc={toc.length > 1 ? <DocsToc items={toc} /> : undefined}>
+    <DocsLayout
+      groups={groups}
+      englishOnly={englishOnly}
+      toc={toc.length > 1 ? <DocsToc items={toc} /> : undefined}
+    >
       {/* Mirrors the visible DocsBreadcrumb trail. */}
       <JsonLd
         data={buildBreadcrumbJsonLd(
@@ -250,13 +290,14 @@ export default async function DocPage({ params }: DocPageProps) {
       <JsonLd
         data={buildDocArticleJsonLd({
           title,
-          description: getDocDescription(slug),
-          path: docPath(slug),
+          description: getDocDescription(slug, locale),
+          path: localizePath(docLocale, docPath(slug)),
+          inLanguage: LOCALE_META[docLocale].htmlLang,
           dateModified: updated,
         })}
       />
       {/* One VideoObject per clip the page embeds, named by its caption. */}
-      {getDocMedia(slug).videos.map(({ src, alt, description }) => {
+      {getDocMedia(slug, locale).videos.map(({ src, alt, description }) => {
         const poster = getVideoPoster(src);
         const video =
           poster &&
@@ -273,12 +314,12 @@ export default async function DocPage({ params }: DocPageProps) {
         <DocsBreadcrumb current={title} />
         {toc.length > 1 && <DocsTocInline items={toc} className="xl:hidden" />}
 
-        {/* The docs are English under every locale; say so, so a /ru page's
-            English body isn't read (or spoken) as Russian. */}
-        <article className="markdown-body" lang={locale === 'en' ? undefined : 'en'}>
+        {/* An untranslated doc says its body is English, so a /ru page's English text isn't read
+            (or spoken) as Russian. */}
+        <article className="markdown-body" lang={englishOnly ? 'en' : undefined}>
           <ReactMarkdown
             remarkPlugins={[remarkGfm, remarkHeadingIds]}
-            components={buildMarkdownComponents(t.linkToSection)}
+            components={buildMarkdownComponents(t.linkToSection, locale)}
           >
             {rendered}
           </ReactMarkdown>

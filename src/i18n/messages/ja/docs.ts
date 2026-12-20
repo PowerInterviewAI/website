@@ -15,6 +15,17 @@ export const docs: Docs = {
     close: 'ドキュメントメニューを閉じる',
     groups: { start: 'はじめに', use: 'アプリを使う', reference: 'リファレンスとヘルプ' },
   },
+  /** Short names for the sidebar and the pager, by slug (src/lib/docs.ts GROUPS). */
+  pages: {
+    introduction: 'はじめに',
+    'video-tutorials': '動画チュートリアル',
+    installation: 'インストール',
+    'mock-interview': '模擬面接',
+    'live-interview': 'ライブ面接',
+    'best-practices': 'ベストプラクティス',
+    'how-it-works': '仕組み',
+    troubleshooting: 'トラブルシューティング',
+  },
   search: {
     open: 'ドキュメントを検索',
     placeholder: 'ガイド、ショートカット、エラーを検索',
@@ -22,7 +33,7 @@ export const docs: Docs = {
     all: 'すべてのガイド',
     results: '検索結果',
     empty: '「{query}」に一致する結果はありません',
-    emptyHint: '短めの英単語で試すか、直接お問い合わせください。',
+    emptyHint: '短めの言葉で試すか、直接お問い合わせください。',
     failed: '検索を読み込めませんでした。接続を確認して、もう一度お試しください。',
   },
   toc: 'このページの内容',
