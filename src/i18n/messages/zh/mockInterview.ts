@@ -26,7 +26,7 @@ export const mockInterview: MockInterview = {
   details: {
     scored: {
       title: '基于你自己的资料评分',
-      body: '出题和评分都基于你账户中保存的个人资料和职位背景，因此模拟面试练的正是你真正要应聘的岗位。',
+      body: '出题和评分都基于你账户中保存的个人资料和面试背景，因此模拟面试练的正是你真正要应聘的岗位。',
     },
     languages: {
       title: '全部 {count} {noun}',

@@ -168,8 +168,8 @@ Power Interview AI 常见问题的解决方法：启动和登录错误、转录�
 ### 建议太泛，与面试无关 {#suggestions-are-generic-and-not-relevant-to-the-interview}
 
 - 你的**个人资料**字段可能过于简略。补充更多关于你的经历、任职履历和技能的细节。
-- 你的**背景信息**字段可能与当前面试不符。在面试开始前，用实际的职位描述更新它。
-- 如果你应聘的是技术岗位，请在背景信息字段中写明具体的技术栈。
+- 你的**面试背景**字段可能与当前面试不符。在面试开始前，用实际的职位描述更新它。
+- 如果你应聘的是技术岗位，请在面试背景字段中写明具体的技术栈。
 
 ### 建议在句子中途被截断 {#suggestions-are-cut-off-mid-sentence}
 
@@ -234,7 +234,7 @@ Power Interview AI 常见问题的解决方法：启动和登录错误、转录�
 
 ### 我想退出登录并删除账户数据 {#i-want-to-sign-out-and-remove-my-account-data}
 
-打开账户菜单（导航栏底部你的首字母，或标题栏中的 ☰），选择**退出登录**。会话令牌和设备设置等本地数据由 Electron Store 管理，保存在你的用户配置文件夹中（Windows 上为 `%AppData%\power-interview-ai`，macOS 上为 `~/Library/Application Support/power-interview-ai`）。退出登录后，你可以手动删除这个文件夹，以移除所有本地存储的数据。你的面试配置（全名、个人资料/简历、背景信息）与账户一起保存，而不在那个文件夹中，所以下次登录时会恢复。
+打开账户菜单（导航栏底部你的首字母，或标题栏中的 ☰），选择**退出登录**。会话令牌和设备设置等本地数据由 Electron Store 管理，保存在你的用户配置文件夹中（Windows 上为 `%AppData%\power-interview-ai`，macOS 上为 `~/Library/Application Support/power-interview-ai`）。退出登录后，你可以手动删除这个文件夹，以移除所有本地存储的数据。你的面试配置（姓名、个人资料/简历、面试背景）与账户一起保存，而不在那个文件夹中，所以下次登录时会恢复。
 
 ### 应用自动让我退出登录 {#the-app-is-logging-me-out-automatically}
 
