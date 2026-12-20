@@ -3,7 +3,7 @@ import type { Hero } from '../en/hero';
 export const hero: Hero = {
   title: '면접은 미리 연습하고, 실전에서는 든든한 지원을 받으세요.',
   subtitle:
-    '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 전사와 답변 포인트를 띄워 두세요. 어떤 직무든, 내 언어로.',
+    '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 대화 기록과 답변 포인트를 띄워 두세요. 어떤 직무든, 내 언어로.',
   free: '15분 무료',
   noCard: '신용카드 불필요',
 
@@ -15,7 +15,7 @@ export const hero: Hero = {
     rolesLabel: '직무',
     roles: 'IT뿐 아니라 모든 직무',
     privacyLabel: '개인정보',
-    privacy: '전사 기록은 저장하지 않음',
+    privacy: '대화 기록은 저장하지 않음',
   },
 
   account: {

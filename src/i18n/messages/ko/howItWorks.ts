@@ -20,7 +20,7 @@ export const howItWorks: HowItWorks = {
     },
     {
       title: '그다음 실제 면접',
-      body: '실제 면접에서는 같은 앱이 Zoom, Google Meet, Teams 옆에서 통화를 전사하고 답변 포인트를 제안합니다. 실시간 도움은 기업이 AI 도구를 허용하는 경우에만 사용하세요.',
+      body: '실제 면접에서는 같은 앱이 Zoom, Google Meet, Teams 옆에서 통화 내용을 받아 적고 답변 포인트를 제안합니다. 실시간 도움은 기업이 AI 도구를 허용하는 경우에만 사용하세요.',
     },
   ],
   homeDescription:
