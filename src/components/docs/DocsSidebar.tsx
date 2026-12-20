@@ -37,7 +37,10 @@ const linkClass = (active: boolean) =>
 /** Every doc under its group, the same list in the desktop column and the phone's drawer. */
 export const DocsSidebar: React.FC<DocsSidebarProps> = ({ groups, className, onLinkClick }) => {
   const pathname = stripLocale(usePathname());
-  const t = useMessages().docs.sidebar;
+  const { sidebar: t, pages } = useMessages().docs;
+  // Named from the reader's catalogue here, not only on the server: the docs 404 receives no
+  // locale, so the names it passes in are English.
+  const nameOf = (doc: DocNavItem) => (pages as Record<string, string>)[doc.slug] ?? doc.title;
   const atRoot = pathname === ROUTES.docs;
 
   return (
@@ -71,9 +74,9 @@ export const DocsSidebar: React.FC<DocsSidebarProps> = ({ groups, className, onL
                     prefetch={false}
                     onClick={onLinkClick}
                     aria-current={active ? 'page' : undefined}
-                    className={cn(linkClass(active), 'capitalize')}
+                    className={linkClass(active)}
                   >
-                    {doc.title}
+                    {nameOf(doc)}
                   </LocalizedLink>
                 </li>
               );

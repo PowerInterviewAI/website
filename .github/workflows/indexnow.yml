@@ -1,9 +1,16 @@
 # Tell IndexNow (Bing and the engines that share it) which pages changed.
 #
 # Runs when Vercel reports a production deployment as successful, the same
-# trigger as prune-deployments.yml. That workflow deletes older GitHub
-# deployment records, so the last commit reported here is remembered in the
-# Actions cache instead. scripts/indexnow.mjs decides which URLs to send.
+# trigger as prune-deployments.yml. scripts/indexnow.mjs decides which URLs to
+# send from the diff since the last commit reported here.
+#
+# That commit is kept in the repository itself, at refs/indexnow/last: a ref
+# that is neither a branch nor a tag, so it shows nowhere and deploys nothing.
+# Not the Actions cache: Vercel's deployments carry a commit SHA as their ref,
+# so each run's cache would sit in its own scope and the next run would find
+# nothing, resubmitting the whole sitemap every time. Not GitHub's deployment
+# records either: prune-deployments.yml deletes the older ones.
+#
 # No secrets needed: the IndexNow key is public (public/<key>.txt).
 name: IndexNow
 
@@ -11,7 +18,7 @@ on:
   deployment_status:
 
 permissions:
-  contents: read
+  contents: write # to move refs/indexnow/last
 
 concurrency:
   group: indexnow
@@ -23,6 +30,8 @@ jobs:
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
+    env:
+      DEPLOYED: ${{ github.event.deployment.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,22 +42,16 @@ jobs:
         with:
           node-version: 24
 
-      # Restores the newest `indexnow-last-*` entry: the commit reported last time.
-      - name: Restore the last reported commit
-        uses: actions/cache/restore@v4
-        with:
-          path: .indexnow-last
-          key: indexnow-last-${{ github.event.deployment.sha }}
-          restore-keys: indexnow-last-
-
       - name: Submit changed URLs
         run: |
-          previous=$(cat .indexnow-last 2>/dev/null || true)
-          node scripts/indexnow.mjs "$previous" "${{ github.event.deployment.sha }}"
-          echo "${{ github.event.deployment.sha }}" > .indexnow-last
+          set -euo pipefail
+          previous=""
+          if git fetch --quiet origin +refs/indexnow/last:refs/indexnow/last 2>/dev/null; then
+            previous=$(git rev-parse refs/indexnow/last)
+          fi
+          echo "Last reported: ${previous:-none}; deployed: ${DEPLOYED}"
+          node scripts/indexnow.mjs "$previous" "$DEPLOYED"
 
+      # Only after a successful submission, so a failed one is retried next deploy.
       - name: Remember this commit
-        uses: actions/cache/save@v4
-        with:
-          path: .indexnow-last
-          key: indexnow-last-${{ github.event.deployment.sha }}
+        run: git push --force --quiet origin "${DEPLOYED}:refs/indexnow/last"

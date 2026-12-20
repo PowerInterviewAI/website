@@ -13,7 +13,9 @@ import { LocalizedLink } from '@/i18n/LocalizedLink';
 /**
  * Body of the docs 404. A client component because not-found files receive no
  * route params; the locale comes from the provider. The suggestion list is
- * resolved on the server (it reads the docs directory) and passed in.
+ * resolved on the server (it reads the docs directory) and passed in; each is
+ * named here from the reader's catalogue (`docs.pages`), since the server side
+ * of a 404 does not know the locale.
  */
 export const DocsNotFoundBody: React.FC<{ suggestions: { slug: string; title: string }[] }> = ({
   suggestions,
@@ -52,7 +54,9 @@ export const DocsNotFoundBody: React.FC<{ suggestions: { slug: string; title: st
               href={docPath(doc.slug)}
               className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/40"
             >
-              <span className="font-medium capitalize text-foreground">{doc.title}</span>
+              <span className="font-medium text-foreground">
+                {(t.pages as Record<string, string>)[doc.slug] ?? doc.title}
+              </span>
             </LocalizedLink>
           </li>
         ))}

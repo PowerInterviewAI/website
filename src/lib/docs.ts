@@ -59,9 +59,17 @@ const docFile = (slug: string, locale: Locale) =>
     ? path.join(DOCS_DIR, `${slug}.md`)
     : path.join(DOCS_DIR, locale, `${slug}.md`);
 
+/**
+ * Whether `slug` names a doc: a plain slug with an English original. The slug comes from the URL,
+ * so without this `/docs/ru%2Fintroduction` would decode to `ru/introduction` and serve a
+ * translation at an English URL, and `..` could reach other markdown files.
+ */
+const isDocSlug = (slug: string): boolean =>
+  /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) && fs.existsSync(docFile(slug, DEFAULT_LOCALE));
+
 /** Whether `slug` has its own text in `locale`; English always does when the doc exists. */
 export function isDocTranslated(slug: string, locale: Locale): boolean {
-  return fs.existsSync(docFile(slug, locale));
+  return isDocSlug(slug) && fs.existsSync(docFile(slug, locale));
 }
 
 /**
@@ -77,6 +85,7 @@ export const getDocLocales = (slug: string, locales: readonly Locale[]): Locale[
 
 /** A doc's markdown in `locale`, or in English when it has no translation; null if no such doc. */
 export function getDocContent(slug: string, locale: Locale = DEFAULT_LOCALE): string | null {
+  if (!isDocSlug(slug)) return null;
   const filePath = docFile(slug, getDocLocale(slug, locale));
   if (!fs.existsSync(filePath)) return null;
   return fs.readFileSync(filePath, 'utf-8');
