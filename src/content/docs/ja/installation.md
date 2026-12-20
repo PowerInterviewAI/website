@@ -1,26 +1,26 @@
 # インストール {#installation}
 
-Windows または macOS に、用意されたインストーラで Power Interview AI をインストールし、初回のセットアップを済ませます。コマンドラインでのインストールとソースからのビルドは最後に説明します。
+Windows または macOS に、用意されたインストーラーで Power Interview AI をインストールし、初回のセットアップを済ませます。コマンドラインでのインストールとソースからのビルドは最後に説明します。
 
 ---
 
-## インストーラをダウンロードする（おすすめ） {#download-the-installer-recommended}
+## インストーラーをダウンロードする（おすすめ） {#download-the-installer-recommended}
 
-| お使いのパソコン                  | 必要な環境                      | ダウンロード                                               |
-| --------------------------------- | ------------------------------- | ---------------------------------------------------------- |
-| Windows                           | Windows 10 または 11、64 ビット | [Windows インストーラ（.exe）]({{downloadWindows}})        |
-| Apple シリコン搭載 Mac（M1 以降） | macOS 14.4 以降                 | [Apple シリコン用インストーラ（.dmg）]({{downloadMacArm}}) |
-| Intel プロセッサ搭載 Mac          | macOS 14.4 以降                 | [Intel 用インストーラ（.dmg）]({{downloadMacIntel}})       |
+| お使いのパソコン                  | 必要な環境                      | ダウンロード                                                 |
+| --------------------------------- | ------------------------------- | ------------------------------------------------------------ |
+| Windows                           | Windows 10 または 11、64 ビット | [Windows インストーラー（.exe）]({{downloadWindows}})        |
+| Apple シリコン搭載 Mac（M1 以降） | macOS 14.4 以降                 | [Apple シリコン用インストーラー（.dmg）]({{downloadMacArm}}) |
+| Intel プロセッサ搭載 Mac          | macOS 14.4 以降                 | [Intel 用インストーラー（.dmg）]({{downloadMacIntel}})       |
 
-お使いの Mac がどちらかわからない場合は、Apple メニューを開いて「**この Mac について**」を選びます。「**チップ**」の欄に Apple M2 などと表示されていれば Apple シリコンです。「**プロセッサ**」の欄に Intel と表示されていれば、Intel 用インストーラを選んでください。
+お使いの Mac がどちらかわからない場合は、Apple メニューを開いて「**この Mac について**」を選びます。「**チップ**」の欄に Apple M2 などと表示されていれば Apple シリコンです。「**プロセッサ**」の欄に Intel と表示されていれば、Intel 用インストーラーを選んでください。
 
 ### Windows の場合 {#on-windows}
 
 1. ダウンロードした `.exe` ファイルを開きます。
-2. 「**Windows によって PC が保護されました**」と表示されたら、「**詳細情報**」をクリックし、「**実行**」をクリックします。インストーラにまだコード署名がなく、Windows が発行元を認識できないため、この画面が表示されます。
-3. インストーラの指示に従い、**Power Interview AI** を開きます。
+2. 「**Windows によって PC が保護されました**」と表示されたら、「**詳細情報**」をクリックし、「**実行**」をクリックします。インストーラーにまだコード署名がなく、Windows が発行元を認識できないため、この画面が表示されます。
+3. インストーラーの指示に従い、**Power Interview AI** を開きます。
 
-![Windows インストーラを実行しているところ](/media/docs/install/windows.png)
+![Windows インストーラーを実行しているところ](/media/docs/install/windows.png)
 
 ### macOS の場合 {#on-macos}
 
@@ -28,7 +28,7 @@ Windows または macOS に、用意されたインストーラで Power Intervi
 2. **Power Interview AI** を「**アプリケーション**」にドラッグします。
 3. 「**アプリケーション**」から開きます。
 
-![Power Interview AI をアプリケーションフォルダにドラッグしているところ](/media/docs/install/macos.png)
+![Power Interview AI をアプリケーションフォルダーにドラッグしているところ](/media/docs/install/macos.png)
 
 ### アップデート {#updates}
 
@@ -66,7 +66,7 @@ macOS でライブセッションを行うには、3 つの権限が必要です
 
 ## コマンドラインからインストールする {#install-from-the-command-line}
 
-次のコマンドは、同じインストーラをダウンロードして開きます。そのあとは、上の [Windows](#on-windows) または [macOS](#on-macos) の手順に従ってください。
+次のコマンドは、同じインストーラーをダウンロードして開きます。そのあとは、上の [Windows](#on-windows) または [macOS](#on-macos) の手順に従ってください。
 
 ### Windows（PowerShell） {#windows-powershell}
 
@@ -118,7 +118,7 @@ v1.9.5 以降のリリースは Apple による署名と公証を受けている
 
 ## ソースから実行する {#run-from-source}
 
-開発者向けです。開発ビルドは、提供中のサービスではなく `http://localhost`（ポート 80）のバックエンドに接続します。アプリを使いたいだけなら、インストーラを使ってください。
+開発者向けです。開発ビルドは、提供中のサービスではなく `http://localhost`（ポート 80）のバックエンドに接続します。アプリを使いたいだけなら、インストーラーを使ってください。
 
 ### システム要件 {#system-requirements}
 

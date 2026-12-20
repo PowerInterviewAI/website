@@ -206,7 +206,7 @@ export const user: User = {
     plansTitle: 'パスを選ぶ',
     current: '現在のプラン',
     buy: '{plan}パスを選ぶ',
-    extendCurrent: '延長する',
+    extendCurrent: '延長',
     extends: 'パスの有効期間中に購入すると、その期間が現在の終了日のあとに追加されます。',
     pendingTitle: '進行中のお支払いがあります',
     pendingBody: '{plan}パス、{amount}、{date} に開始',

@@ -98,7 +98,7 @@ export const hero: Hero = {
       'アプリをダウンロードして履歴書を追加すれば、今夜にも最初の模擬面接を受けられます。',
     more: 'その他のインストール方法',
     tabCli: 'コマンドライン',
-    tabInstaller: 'インストーラ',
+    tabInstaller: 'インストーラー',
     tabSource: 'ソースから',
     windows: 'Windows',
     macos: 'macOS',
@@ -106,7 +106,7 @@ export const hero: Hero = {
     copied: 'コピーしました',
     versionAgnostic:
       'バージョンに依存しないコマンドを表示しています。最新リリースはインストール時に取得されます。',
-    windowsInstaller: 'Windows インストーラ',
+    windowsInstaller: 'Windows インストーラー',
     latestRelease: '最新リリース',
     macArm: 'macOS - Apple シリコン',
     macIntel: 'macOS - Intel',
