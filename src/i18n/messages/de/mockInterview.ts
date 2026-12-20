@@ -2,7 +2,7 @@ import type { MockInterview } from '../en/mockInterview';
 
 export const mockInterview: MockInterview = {
   eyebrow: 'Probeinterview',
-  title: 'Probe das Interview, bevor du es führst',
+  title: 'Üben, bevor es ernst wird',
   description:
     'Ein gesprochenes Probeinterview in derselben Desktop-App. Es fragt, du antwortest laut, und du bekommst einen bewerteten Bericht über das, was du tatsächlich gesagt hast.',
   steps: [
@@ -12,11 +12,11 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Der Interviewer spricht',
-      body: 'Verhaltens-, Fach-, Situations- und Abschlussfragen, laut gestellt in deiner Interviewsprache. Eine dünne Antwort zieht bis zu zwei Nachfragen zur selben Frage nach sich, so wie ein echter Interviewer nachhakt.',
+      body: 'Verhaltens-, Fach-, Situations- und Abschlussfragen, laut gestellt in deiner Interviewsprache. Auf eine vage Antwort folgen bis zu zwei Nachfragen zur selben Frage - so wie ein echter Interviewer nachhakt.',
     },
     {
       title: 'Du antwortest laut',
-      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du gehst weiter, wenn du bereit bist. Nach jeder Frage erscheint ein Vorschlag des Live-Assistenten zum Vergleich mit deiner Antwort. Schalte die Vorschläge aus, wenn du ganz allein denken willst.',
+      body: 'Dein Mikrofon wird beim Sprechen transkribiert, und du machst weiter, sobald du bereit bist. Nach jeder Frage erscheint ein Vorschlag des Live-Assistenten, den du mit deiner eigenen Antwort vergleichen kannst. Schalte die Vorschläge aus, wenn du ganz ohne Hilfe antworten willst.',
     },
     {
       title: 'Du bekommst eine Auswertung',
@@ -25,8 +25,8 @@ export const mockInterview: MockInterview = {
   ],
   details: {
     scored: {
-      title: 'Bewertet an deinem eigenen Material',
-      body: 'Fragen und Bewertung nutzen beide das Profil und den Stellenkontext in deinem Konto, sodass ein Probeinterview genau die Rolle probt, für die du dich bewirbst.',
+      title: 'Bewertet anhand deiner eigenen Unterlagen',
+      body: 'Fragen und Bewertung nutzen beide das Profil und den Stellenkontext in deinem Konto, sodass du im Probeinterview genau die Rolle übst, für die du dich bewirbst.',
     },
     languages: {
       title: 'Alle {count} {noun}',
@@ -34,11 +34,11 @@ export const mockInterview: MockInterview = {
     },
     pricing: {
       title: 'Unbegrenzt mit Abonnement',
-      body: 'Ein Abonnement deckt Probe- und Live-Interviews gleichermaßen ab, ohne Limit. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, und wenn sie endet, endet das Interview dort und du bekommst trotzdem deinen Bericht.',
+      body: 'Ein Abonnement deckt Probe- und Live-Interviews gleichermaßen ab, ohne Limit. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise. Ist sie aufgebraucht, endet das Interview an dieser Stelle, und deinen Bericht bekommst du trotzdem.',
     },
     report: {
       title: 'Der Bericht gehört dir',
-      body: 'Exportiere ihn als DOCX oder Markdown, in der Sprache deines Interviews, und leg ihn neben die Notizen aus deinen echten Gesprächen.',
+      body: 'Exportiere ihn als DOCX oder Markdown, in der Sprache deines Interviews, und bewahre ihn zusammen mit den Notizen aus deinen echten Gesprächen auf.',
     },
   },
   cta: 'Vor dem echten Interview üben',

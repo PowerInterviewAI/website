@@ -7,7 +7,7 @@ export const contact: Contact = {
     'Fragen, Abrechnung oder ein Fehler mitten im Gespräch - nimm den Kanal, der dir passt.',
   discord: {
     handle: 'Community-Server',
-    blurb: 'Tausch dich mit anderen Kandidat:innen und dem Team aus',
+    blurb: 'Tausch dich mit der Community und dem Team aus',
   },
   telegram: { blurb: 'Neuigkeiten und kurze Fragen' },
   x: { blurb: 'Produkt-Updates' },

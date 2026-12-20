@@ -159,7 +159,7 @@ Ließ sich das gewählte Gerät nicht öffnen - abgezogen, von einer anderen Anw
 
 ### Es werden keine Antwortvorschläge erzeugt {#no-reply-suggestions-are-generated}
 
-- Prüfe unter Windows 10 oder auf einem Mac, ob der Interviewer über Lautsprecher läuft. Dein Mikrofon kann ihn dann auch hören, und die App kann seine Frage für deine eigenen Worte halten und sie nicht beantworten. Dreh die Lautstärke herunter oder hör über Kopfhörer. Unter Windows 11 entfernt die App seine Stimme aus deinem Mikrofon.
+- Prüfe unter Windows 10 oder auf einem Mac, ob du den Interviewer über Lautsprecher hörst. Dein Mikrofon kann ihn dann auch hören, und die App kann seine Frage für deine eigenen Worte halten und sie nicht beantworten. Dreh die Lautstärke herunter oder hör über Kopfhörer. Unter Windows 11 entfernt die App seine Stimme aus deinem Mikrofon.
 - Eine Frage, die gestellt wird, während du sprichst, wird beantwortet, sobald du eine Pause machst. Beantwortest du sie dann selbst, wird der Vorschlag verworfen.
 - Drücke `Ctrl+Shift+F11`, um jederzeit selbst einen Vorschlag abzurufen.
 - Prüfe, ob das Backend erreichbar ist (siehe [Keine Verbindung zu den Backend-Diensten](#cannot-connect-to-the-backend-services)).
@@ -183,13 +183,13 @@ Ließ sich das gewählte Gerät nicht öffnen - abgezogen, von einer anderen Anw
 ### Die Bildschirmaufnahme liefert ein leeres oder schwarzes Bild {#screenshot-capture-produces-a-blank-or-black-image}
 
 - Manche Anwendungen nutzen Hardwarebeschleunigung, die eine Bildschirmaufnahme per Software verhindert.
-  - In Chrome/Edge: Schalte die Grafikbeschleunigung (Hardwarebeschleunigung) in den Systemeinstellungen des Browsers aus und starte den Browser neu.
+  - In Chrome/Edge: Schalte in den Browsereinstellungen unter „System“ die Grafikbeschleunigung (Hardwarebeschleunigung) aus und starte den Browser neu.
   - Bei anderen Apps: Mach zuerst einen Screenshot mit dem Screenshot-Werkzeug deines Betriebssystems, um zu prüfen, ob das Problem an der Anwendung liegt.
 - Stell sicher, dass das Zielfenster nicht minimiert ist, wenn du `Ctrl+Shift+F9` drückst.
 
 ### Der Codevorschlag ist falsch oder geht an der Aufgabe vorbei {#code-suggestion-is-incorrect-or-does-not-address-the-problem}
 
-- Nimm zusätzliche Screenshots mit Grenzfällen, Einschränkungen oder Beispiel-Ein- und -Ausgaben auf (`Ctrl+Shift+F9` für jeden).
+- Nimm zusätzliche Screenshots mit Grenzfällen, Randbedingungen oder Beispiel-Ein- und -Ausgaben auf (`Ctrl+Shift+F9` für jeden).
 - Lösche die vorherigen Screenshots (`Ctrl+Shift+F10`), bevor du Bilder für eine neue Aufgabe aufnimmst.
 - Zoome vor der Aufnahme auf den relevanten Teil der Aufgabe, damit das Modell Text in höherer Auflösung bekommt.
 
@@ -203,7 +203,7 @@ Die Tastenkürzel auf dieser Seite sind in ihrer Windows-Form geschrieben. Unter
 
 - Power Interview AI registriert globale Tastenkürzel über Electron. Eine andere Anwendung nutzt vielleicht schon dieselbe Tastenkombination.
   - Prüfe, ob Anwendungen in Konflikt stehen: Bildschirmrekorder, Spiel-Overlays, andere Produktivitätstools.
-  - Beende mögliche Konfliktkandidaten und teste, ob die Tastenkürzel registriert werden.
+  - Beende Programme, die infrage kommen, und teste, ob die Tastenkürzel dann registriert werden.
 - Starte Power Interview AI neu, um die Tastenkürzel neu zu registrieren.
 
 ### `Ctrl+Shift+Q` schließt den Browser-Tab statt des Assistenten {#pressing-ctrlshiftq-closes-the-browser-tab-instead-of-the-assistant}

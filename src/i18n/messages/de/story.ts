@@ -5,40 +5,40 @@ export const story: Story = {
     eyebrow: 'Probeinterview',
     title: 'Hör, wie eine stärkere Antwort klingt',
     description:
-      'Antworte laut. Der Bericht zeigt, warum deine Antwort so ankam, und formuliert aus deiner eigenen Erfahrung eine stärkere Version.',
-    question: 'Erzählen Sie von einer schwierigen Deadline.',
+      'Antworte laut. Der Bericht zeigt, warum deine Antwort so bewertet wurde, und formuliert aus deiner eigenen Erfahrung eine stärkere Version.',
+    question: 'Erzählen Sie von einer Situation, in der Sie eine knappe Deadline meistern mussten.',
     weakLabel: 'Dein erster Versuch',
     strongLabel: 'Verbesserte Antwort',
     weak: 'Wir hatten mal eine knappe Deadline, also hat das Team viel gearbeitet und am Ende hat es geklappt.',
     strong:
-      'Als ein Kunde unseren Launch um zwei Wochen vorzog, reduzierte ich den Umfang auf drei nötige Funktionen, plante zwei Personen um, und wir lieferten pünktlich.',
+      'Als ein Kunde unseren Launch um zwei Wochen vorzog, beschränkte ich den Umfang auf die drei Funktionen, die er wirklich brauchte, plante zwei Leute um, und wir lieferten zum neuen Termin.',
     scoreLabel: 'Antwortbewertung',
     replay: 'Wiederholen',
     points: [
       'Bewertung pro Frage',
-      'Nachfragen bei dünnen Antworten',
+      'Nachfragen bei vagen Antworten',
       'Export als DOCX oder Markdown',
     ],
   },
   tour: {
     title: 'Alles in 90 Sekunden',
     description:
-      'Probeinterviews, Live-Hilfe, Coding-Runden und der smarte Bericht nach dem Gespräch, auf Englisch gesprochen. Die Personen darin sind fiktiv.',
+      'Probeinterviews, Live-Hilfe, Coding-Runden und der intelligente Bericht nach dem Gespräch, auf Englisch gesprochen. Die Personen darin sind fiktiv.',
     play: 'Die 90-Sekunden-Tour abspielen',
   },
   modes: {
     eyebrow: 'Eine App, zwei Modi',
     title: 'Vor dem Gespräch und währenddessen',
     description:
-      'Übe mit einem KI-Interviewer, der dich bewertet, und lass im echten Call die Live-Hilfe offen. Nutze eins davon oder beides.',
+      'Übe mit einem KI-Interviewer, der dich bewertet, und lass im echten Call die Live-Hilfe offen. Nutze einen Modus oder beide.',
     shared:
       'Beide Modi lesen denselben Lebenslauf und dieselbe Stellenbeschreibung, und beide sind in jedem Abo unbegrenzt.',
     mock: {
       tag: 'Vorher',
       title: 'Probeinterview',
-      body: 'Ein KI-Interviewer stellt seine Fragen laut, hakt bei dünnen Antworten nach und bewertet jede Antwort.',
+      body: 'Ein KI-Interviewer stellt seine Fragen laut, hakt bei vagen Antworten nach und bewertet jede Antwort.',
       points: [
-        'Fragen für deine Rolle und dein Level',
+        'Fragen passend zu Rolle und Erfahrungsstufe',
         'Bis zu zwei Nachfragen pro Frage',
         'Bewerteter Bericht mit einer stärkeren Antwort zu jeder Frage',
       ],
@@ -64,7 +64,7 @@ export const story: Story = {
     points: [
       {
         title: 'Beide Stimmen transkribiert',
-        body: 'Dein Mikrofon und der Ton des Calls, nach Sprecher beschriftet, während ihr redet.',
+        body: 'Dein Mikrofon und der Ton des Calls, nach Sprecher getrennt, noch während ihr sprecht.',
       },
       {
         title: 'Vorschläge aus deiner Erfahrung',
@@ -88,7 +88,7 @@ export const story: Story = {
     eyebrow: 'Jeder Job',
     title: 'Deine Rolle. Deine Fragen.',
     description:
-      'Füge Lebenslauf und Stellenbeschreibung hinzu. Jede Frage wird für die Position geschrieben, die du willst.',
+      'Füge Lebenslauf und Stellenbeschreibung hinzu. Jede Frage wird für die Stelle geschrieben, die du anstrebst.',
     controls: {
       previous: 'Vorherige Rolle',
       next: 'Nächste Rolle',
@@ -103,7 +103,7 @@ export const story: Story = {
       },
       sales: {
         label: 'Vertrieb',
-        question: 'Wie retten Sie einen Deal, der kurz vor Quartalsende still geworden ist?',
+        question: 'Wie retten Sie einen Deal, der kurz vor Quartalsende ins Stocken geraten ist?',
       },
       nurse: {
         label: 'Pflege',
@@ -123,15 +123,15 @@ export const story: Story = {
     eyebrow: 'Für Entwickler',
     title: 'Bereit für die Live-Coding-Runde',
     description:
-      'Mach aus jeder Coding-Aufgabe eine geführte Lösung und übe, sie so zu erklären, wie Interviewer es erwarten.',
+      'Mach aus jeder Coding-Aufgabe eine Schritt-für-Schritt-Lösung und übe, sie so zu erklären, wie Interviewer es erwarten.',
     steps: [
       {
         title: 'Aufgabe erfassen',
-        body: 'Füge bis zu sechs Screenshots von Aufgabe, Vorgaben und Beispielen hinzu.',
+        body: 'Füge bis zu sechs Screenshots von Aufgabenstellung, Randbedingungen und Beispielen hinzu.',
       },
       {
         title: 'Ansatz sehen',
-        body: 'Erhalte einen Lösungsvorschlag mit Syntaxhervorhebung.',
+        body: 'Ein Lösungsvorschlag erscheint live, mit Syntaxhervorhebung.',
       },
       {
         title: 'Selbst erklären',
@@ -141,7 +141,7 @@ export const story: Story = {
     panel: 'Code-Vorschlag',
     approachLabel: 'Ansatz',
     approach:
-      'Nach Start sortieren, dann jedes überlappende Intervall mit dem letzten zusammenführen.',
+      'Nach Startwert sortieren, dann jedes Intervall, das sich mit dem letzten überschneidet, mit diesem zusammenführen.',
     complexityLabel: 'Komplexität',
     note: 'Nutze es zum Üben und in Interviews, die KI-Tools erlauben. Beachte immer die Regeln des Arbeitgebers.',
     cta: 'Coding-Interviews üben',
@@ -150,7 +150,7 @@ export const story: Story = {
     eyebrow: 'Interview-Notizen',
     title: 'Deine Notizen schreiben sich selbst',
     description:
-      'Nichts mitschreiben, während du sprichst. Nach dem Gespräch macht die App aus dem Transkript strukturierte Notizen, damit du weißt, was gefragt wurde und was als Nächstes zu tun ist.',
+      'Du musst nichts mitschreiben, während du sprichst. Nach dem Gespräch macht die App aus dem Transkript strukturierte Notizen, damit du weißt, was gefragt wurde und was als Nächstes zu tun ist.',
     points: [
       {
         title: 'Eine KI-Zusammenfassung des Gesprächs',
@@ -162,11 +162,11 @@ export const story: Story = {
       },
       {
         title: 'Deine Live-Vorschläge',
-        body: 'Die Gesprächspunkte, die du gesehen hast, neben der Frage, auf die sie antworten.',
+        body: 'Die Stichpunkte, die du gesehen hast, jeweils neben der Frage, auf die sie sich beziehen.',
       },
       {
         title: 'Word oder Markdown',
-        body: 'Wird beim Beenden der Sitzung angeboten und immer, bevor sie verworfen würde.',
+        body: 'Wird beim Beenden der Sitzung angeboten - und immer, bevor etwas sie verwerfen würde.',
       },
     ],
     panel: 'Interview-Notizen',
@@ -182,21 +182,21 @@ export const story: Story = {
       },
       nextSteps: {
         heading: 'Nächste Schritte',
-        items: ['Beispiel für den Rettungsplan senden', 'Kennzahlen zur Verlängerung vorbereiten'],
+        items: ['Beispiel für den Maßnahmenplan senden', 'Kennzahlen zur Verlängerung vorbereiten'],
       },
       transcriptHeading: 'Transkript',
       transcript: [
         {
           speaker: 'Interviewer',
-          text: 'Erzählen Sie von einem Mal, als Sie einen unzufriedenen Kunden zurückgewonnen haben.',
+          text: 'Erzählen Sie von einer Situation, in der Sie einen unzufriedenen Kunden zurückgewonnen haben.',
         },
         {
           speaker: 'Alex Rivera',
-          text: 'Unser größter Kunde war wegen einer verspäteten Lieferung verärgert. Ich habe noch am selben Tag angerufen und einen Rettungsplan vereinbart.',
+          text: 'Unser größter Kunde war wegen einer verspäteten Lieferung verärgert. Ich habe noch am selben Tag angerufen und mit ihm einen Maßnahmenplan vereinbart.',
         },
       ],
     },
-    cta: 'Notizen aus deinem nächsten Gespräch',
+    cta: 'Notizen fürs nächste Gespräch holen',
     note: 'Die Notizen entstehen in einer Live-Sitzung: Nutze sie nur in Interviews, die KI-Tools erlauben, und beachte die Regeln des Arbeitgebers.',
   },
   checker: {
@@ -204,6 +204,6 @@ export const story: Story = {
     placeholder: 'Sprache eingeben, z. B. Tamil oder தமிழ்',
     voice: 'Gesprochen und geschrieben',
     written: 'Schriftliche Fragen',
-    none: 'Kein Treffer. Versuche den englischen oder eigenen Namen.',
+    none: 'Kein Treffer. Versuch es mit dem englischen Namen oder der Eigenbezeichnung.',
   },
 };

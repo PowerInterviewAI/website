@@ -3,7 +3,7 @@ import type { Hero } from '../en/hero';
 export const hero: Hero = {
   title: 'Erst üben. Dann mit Rückendeckung ins echte Gespräch.',
   subtitle:
-    'Übe laut mit einem KI-Interviewer, der jede Antwort bewertet, und hab im echten Call Live-Transkription und Stichpunkte neben Zoom, Meet oder Teams. Für jeden Job, in deiner Sprache.',
+    'Übe laut mit einem KI-Interviewer, der jede Antwort bewertet. Im echten Call hast du dann Live-Transkription und Stichpunkte direkt neben Zoom, Meet oder Teams. Für jeden Job, in deiner Sprache.',
   free: '15 Minuten gratis',
   noCard: 'Keine Kreditkarte',
 
@@ -84,8 +84,8 @@ export const hero: Hero = {
       'Ein Diagramm erklären',
       'Probeinterview und Bericht',
       'Sprachen und Einstellungen',
-      'Fenster-Shortcuts und Hotkeys',
-      'Pläne, Website und Hinweise',
+      'Fenstersteuerung und Tastenkürzel',
+      'Tarife, Website und Hinweise',
       'Das Live-Interview auf Spanisch',
       'Das Live-Interview auf Japanisch',
     ],
@@ -95,7 +95,7 @@ export const hero: Hero = {
     eyebrow: 'Installation',
     title: 'Starte deine 15 Gratisminuten',
     description:
-      'Lade die App herunter, füge deinen Lebenslauf hinzu und führe noch heute dein erstes Probeinterview.',
+      'Lade die App herunter, füge deinen Lebenslauf hinzu und mach noch heute Abend dein erstes Probeinterview.',
     more: 'Weitere Installationswege',
     tabCli: 'Kommandozeile',
     tabInstaller: 'Installer',

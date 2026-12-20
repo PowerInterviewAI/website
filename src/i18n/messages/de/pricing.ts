@@ -4,7 +4,7 @@ export const pricing: Pricing = {
   eyebrow: 'Preise',
   title: '15 Minuten gratis, danach unbegrenzt',
   description:
-    'Starte mit 15 Gratisminuten mit dem Lite-Modell und allen Funktionen. Wenn du mehr willst, abonniere unbegrenzte Live- und Probeinterviews mit dem Max-Modell - {monthly} im Monat oder {yearly} im Monat bei jährlicher Zahlung.',
+    'Starte mit 15 Gratisminuten im Lite-Modell, inklusive aller Funktionen. Brauchst du mehr, schließ ein Abo ab: unbegrenzte Live- und Probeinterviews mit dem Max-Modell für {monthly} im Monat oder {yearly} im Monat bei jährlicher Zahlung.',
   monthNoun: { one: 'Monat', other: 'Monate' },
   coinsBadge: 'Nur Krypto - keine Karte, kein PayPal, keine Bankdaten',
 
@@ -15,7 +15,7 @@ export const pricing: Pricing = {
       'Live- und Probeinterviews verbrauchen sie minutenweise. Wenn sie aufgebraucht sind, endet die Sitzung, und ein Probeinterview liefert trotzdem seinen Bericht.',
     paid: 'Ein Abonnement',
     paidText:
-      'Zahl einmal in Krypto für einen Monat, ein Quartal oder ein Jahr. Nichts verlängert sich automatisch: Kauf einen weiteren Pass, wann du willst, und seine Laufzeit wird an dein aktuelles Enddatum angehängt.',
+      'Zahle einmalig per Krypto für einen Monat, ein Quartal oder ein Jahr. Nichts verlängert sich automatisch: Kauf einen weiteren Pass, wann immer du willst - seine Laufzeit wird an dein aktuelles Enddatum angehängt.',
   },
 
   plans: {
@@ -24,7 +24,7 @@ export const pricing: Pricing = {
     quarterly: 'Für eine aktive Jobsuche',
     yearly: 'Für eine längere Jobsuche',
   },
-  included: { every: 'In jedem Plan enthalten', paid: 'Mit jedem bezahlten Plan' },
+  included: { every: 'In jedem Tarif enthalten', paid: 'In jedem bezahlten Tarif' },
   popular: 'Empfohlen',
   save: '{percent} % sparen',
   planNames: {
@@ -34,7 +34,7 @@ export const pricing: Pricing = {
     yearly: 'Jährlich',
   },
   perMonth: '/ Monat',
-  freeLine: '15 Minuten Interviews, einmalig',
+  freeLine: '15 Minuten Interviewzeit, einmalig',
   billedAs: '{price} einmalig für {months} {monthNoun}',
   features: {
     suggestions: 'Live-Vorschläge und Vorschläge auf Abruf',

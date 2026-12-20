@@ -6,11 +6,11 @@ Installiere Power Interview AI unter Windows oder macOS mit dem fertigen Install
 
 ## Installationsprogramm herunterladen (empfohlen) {#download-the-installer-recommended}
 
-| Dein Computer                         | Voraussetzung             | Download                                                     |
-| ------------------------------------- | ------------------------- | ------------------------------------------------------------ |
-| Windows                               | Windows 10 oder 11, 64 Bit | [Windows-Installationsprogramm (.exe)]({{downloadWindows}})  |
-| Mac mit Apple Silicon (M1 und neuer)  | macOS 14.4 oder neuer     | [Installationsprogramm für Apple Silicon (.dmg)]({{downloadMacArm}}) |
-| Mac mit Intel-Prozessor               | macOS 14.4 oder neuer     | [Installationsprogramm für Intel (.dmg)]({{downloadMacIntel}}) |
+| Dein Computer                        | Voraussetzung              | Download                                                             |
+| ------------------------------------ | -------------------------- | -------------------------------------------------------------------- |
+| Windows                              | Windows 10 oder 11, 64 Bit | [Windows-Installationsprogramm (.exe)]({{downloadWindows}})          |
+| Mac mit Apple Silicon (M1 und neuer) | macOS 14.4 oder neuer      | [Installationsprogramm für Apple Silicon (.dmg)]({{downloadMacArm}}) |
+| Mac mit Intel-Prozessor              | macOS 14.4 oder neuer      | [Installationsprogramm für Intel (.dmg)]({{downloadMacIntel}})       |
 
 Du weißt nicht, welchen Mac du hast? Öffne das Apple-Menü und wähle **Über diesen Mac**. Steht dort ein **Chip**, etwa Apple M2, ist es Apple Silicon. Steht dort ein Intel-**Prozessor**, nimm das Installationsprogramm für Intel.
 
@@ -119,15 +119,15 @@ Versionen ab v1.9.5 sind von Apple signiert und notarisiert und öffnen sich dah
 
 ## Aus dem Quellcode starten {#run-from-source}
 
-Für Entwickler:innen. Ein Entwicklungs-Build spricht mit einem Backend auf `http://localhost` (Port 80), nicht mit dem gehosteten Dienst. Wenn du nur die App willst, nimm also das Installationsprogramm.
+Nur für die Entwicklung. Ein Entwicklungs-Build spricht mit einem Backend auf `http://localhost` (Port 80), nicht mit dem gehosteten Dienst. Wenn du nur die App willst, nimm also das Installationsprogramm.
 
 ### Systemvoraussetzungen {#system-requirements}
 
-| Voraussetzung    | Mindestversion                                        |
-| ---------------- | ----------------------------------------------------- |
-| Betriebssystem   | Windows 10/11 oder macOS 14.4+                        |
-| Node.js          | 22.15+                                                |
-| pnpm             | 11+ (verwaltet über `packageManager` in `package.json`) |
+| Voraussetzung  | Mindestversion                                          |
+| -------------- | ------------------------------------------------------- |
+| Betriebssystem | Windows 10/11 oder macOS 14.4+                          |
+| Node.js        | 22.15+                                                  |
+| pnpm           | 11+ (verwaltet über `packageManager` in `package.json`) |
 
 ### Einrichtung {#setup}
 

@@ -80,7 +80,7 @@ Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten
 ### Tarife und Zahlungen {#plans-payments}
 
 - 15 Gratisminuten für jedes neue Konto, mit dem Lite-Modell und allen Funktionen, minutenweise verbraucht über Live- und Probeinterviews hinweg
-- Ein Abonnement - $25 im Monat, $60 im Quartal oder $180 im Jahr - macht jede Sitzung unbegrenzt mit dem Max-Modell
+- Ein Abonnement - 25 $ im Monat, 60 $ im Quartal oder 180 $ im Jahr - macht jede Sitzung unbegrenzt mit dem Max-Modell
 - Pässe werden im Voraus in Kryptowährung bezahlt und verlängern sich nie von selbst
 - Dein Tarif und sein Enddatum oder deine verbleibende Gratiszeit werden live in der App angezeigt
 - Abonniere über die Seite **Abonnement** in der App. Sie öffnet den Kauf in deinem [Konto](/account/billing) auf der Website, wo auch dein Zahlungsverlauf und der Zahlungsstatus liegen
@@ -89,22 +89,22 @@ Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten
 
 Die Steuerelemente, die du im Interview brauchst, funktionieren aus jedem Fenster per Tastenkürzel:
 
-| Aktion                                            | Windows                         | macOS         |
-| ------------------------------------------------- | ------------------------------- | ------------- |
-| Sitzung stoppen und Tarnmodus beenden             | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
-| Tarnmodus ein-/ausschalten                        | `Ctrl+Shift+M`                  | `⌃⌥M`         |
-| Deckkraft im Tarnmodus wechseln                   | `Ctrl+Shift+N`                  | `⌃⌥N`         |
-| Stichpunkte / Ganze Sätze umschalten              | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
-| Fenster platzieren (Ziffernblock-Raster)          | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
-| Fenster verschieben                               | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |
-| Fenstergröße ändern                               | `Ctrl+Win+Shift+Arrow`          | `⌃⌥⌘Arrow`    |
-| Zoom vergrößern/verkleinern oder zurücksetzen     | `Ctrl+Shift+[=, -, 0]`          | `⌃⌥[=, -, 0]` |
+| Aktion                                             | Windows                         | macOS         |
+| -------------------------------------------------- | ------------------------------- | ------------- |
+| Sitzung stoppen und Tarnmodus beenden              | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
+| Tarnmodus ein-/ausschalten                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
+| Deckkraft im Tarnmodus wechseln                    | `Ctrl+Shift+N`                  | `⌃⌥N`         |
+| Stichpunkte / Ganze Sätze umschalten               | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
+| Fenster platzieren (Ziffernblock-Raster)           | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
+| Fenster verschieben                                | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |
+| Fenstergröße ändern                                | `Ctrl+Win+Shift+Arrow`          | `⌃⌥⌘Arrow`    |
+| Zoom vergrößern/verkleinern oder zurücksetzen      | `Ctrl+Shift+[=, -, 0]`          | `⌃⌥[=, -, 0]` |
 | Bereich der Live-Vorschläge scrollen (ab/auf/Ende) | `Ctrl+Shift+[J, K, L]`          | `⌃⌥[J, K, L]` |
-| Bereich der Vorschläge auf Abruf scrollen         | `Ctrl+Shift+[U, I, O]`          | `⌃⌥[U, I, O]` |
-| Bildschirm aufnehmen                              | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
-| Aufnahmen löschen                                 | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
-| Vorschlag abrufen                                 | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
-| Aufnehmen, falls keine wartet, dann abrufen       | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
+| Bereich der Vorschläge auf Abruf scrollen          | `Ctrl+Shift+[U, I, O]`          | `⌃⌥[U, I, O]` |
+| Bildschirm aufnehmen                               | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
+| Aufnahmen löschen                                  | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
+| Vorschlag abrufen                                  | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
+| Aufnehmen, falls keine wartet, dann abrufen        | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
 
 Unter macOS ist der Grundmodifikator **Control+Option** (`⌃⌥`) statt `Ctrl+Shift`, weil `Ctrl+Shift`-Kombinationen dort mit Systemkürzeln kollidieren. `⇧` ist Shift (Umschalt) und `⌘` ist Command (Befehl).
 
@@ -114,11 +114,11 @@ Unter macOS ist der Grundmodifikator **Control+Option** (`⌃⌥`) statt `Ctrl+S
 
 Power Interview AI besteht aus drei Schichten, zwei auf deinem Rechner und eine in der Cloud:
 
-| Schicht              | Technologie                   | Zweck                                                   |
-| -------------------- | ----------------------------- | ------------------------------------------------------- |
-| Desktop-Oberfläche   | Electron + React + TypeScript | Benutzeroberfläche und Konfiguration                    |
-| Desktop-Laufzeit     | Electron                      | Oberfläche, lokale Audioaufnahme und Systemintegration  |
-| Backend-Dienste      | Cloud (separat)               | Transkription und KI-Vorschläge                         |
+| Schicht            | Technologie                   | Zweck                                                  |
+| ------------------ | ----------------------------- | ------------------------------------------------------ |
+| Desktop-Oberfläche | Electron + React + TypeScript | Benutzeroberfläche und Konfiguration                   |
+| Desktop-Laufzeit   | Electron                      | Oberfläche, lokale Audioaufnahme und Systemintegration |
+| Backend-Dienste    | Cloud (separat)               | Transkription und KI-Vorschläge                        |
 
 Der Desktop-Client kommuniziert über sichere Kanäle mit den Cloud-Diensten. Während eine Sitzung läuft, wird der Ton zur Transkription an das Backend gestreamt, das Transkript geht mit jeder Vorschlagsanfrage mit, und Screenshots werden hochgeladen, wenn du sie aufnimmst. Ton und Transkripte werden nicht auf unseren Servern gespeichert; Screenshots werden vorübergehend aufbewahrt und innerhalb von sechs Stunden automatisch gelöscht. Deine Interviewkonfiguration (vollständiger Name, Profil/Lebenslauf, Kontext) wird in deinem Konto gespeichert, damit sie auf jedem Gerät verfügbar ist, an dem du dich anmeldest.
 

@@ -50,7 +50,7 @@ Eine Übungssitzung einrichten, gesprochene Fragen laut beantworten und den bewe
 
 ## 8. Sprachen und Einstellungen {#8-languages-and-settings}
 
-Die Interviewsprache mitten im Gespräch ändern, die Sprache der App selbst umstellen und die Einstellungen kennenlernen, die vor einem wichtigen Tag zählen. (2 Minuten)
+Die Interviewsprache mitten im Gespräch ändern, die Sprache der App selbst umstellen und die Einstellungen kennenlernen, die vor dem großen Tag zählen. (2 Minuten)
 
 ![Tutorial 8: Interview- und App-Sprache sowie jede Einstellung unter Einstellungen](/media/tutorials/08-languages-and-settings.mp4)
 

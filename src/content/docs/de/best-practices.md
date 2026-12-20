@@ -60,9 +60,9 @@ Mach ein paar Minuten vor Beginn des Interviews eine kurze Testsitzung:
 
 ![Audio-Optionen - prüfen, ob das richtige Mikrofon ausgewählt ist](/media/docs/app/audio-options.png)
 
-### Ein leeres Headset lässt sich retten {#a-dead-headset-is-recoverable}
+### Ein ausgefallenes Headset lässt sich ersetzen {#a-dead-headset-is-recoverable}
 
-Fällt dein Mikrofon mitten im Interview aus, musst du die Sitzung nicht stoppen, um es zu beheben. Öffne **Audio-Optionen** und wähle ein anderes Gerät - der Wechsel wirkt sofort, das Transkript bleibt ununterbrochen, und dein Vorschlagsverlauf bleibt, wo er ist. Lässt sich das Ersatzgerät nicht öffnen, bleibt die Sitzung bei dem Gerät, das sie schon hatte, statt in Stille zu fallen.
+Fällt dein Mikrofon mitten im Interview aus, musst du die Sitzung nicht stoppen, um es zu beheben. Öffne **Audio-Optionen** und wähle ein anderes Gerät - der Wechsel wirkt sofort, das Transkript bleibt ununterbrochen, und dein Vorschlagsverlauf bleibt, wo er ist. Lässt sich das Ersatzgerät nicht öffnen, bleibt die Sitzung bei dem Gerät, das sie schon hatte, statt plötzlich stumm zu werden.
 
 ### Stell die Interviewsprache vor dem Start ein {#set-the-interview-language-before-you-start}
 
@@ -78,11 +78,11 @@ Ein einzelner Screenshot einer langen Aufgabenstellung übersieht oft wichtige D
 
 - Die vollständige Aufgabenbeschreibung
 - Beispieleingaben und erwartete Ausgaben
-- Relevante Einschränkungen oder Beispiele weiter unten
+- Relevante Randbedingungen oder Beispiele weiter unten
 
 Drücke für jede Aufnahme `Ctrl+Shift+F9` und dann `Ctrl+Shift+F11` zum Abschicken (mit `Ctrl+Shift+F10` löschst du die Aufnahmen, wenn dir ein Fehler passiert).
 
-Bei einer Nachfrage, etwa einem fehlschlagenden Test oder einer neuen Einschränkung, nimm nur den neuen Teil auf und schick ihn ab: Deine früheren Screenshots aus der Sitzung gehen mit (insgesamt bis zu 12 Bilder). Drücke `Ctrl+Shift+F10`, bevor du zu einer anderen Aufgabe wechselst, damit die alte nicht mit hineingemischt wird.
+Bei einer Nachfrage, etwa einem fehlschlagenden Test oder einer neuen Randbedingung, nimm nur den neuen Teil auf und schick ihn ab: Deine früheren Screenshots aus der Sitzung gehen mit (insgesamt bis zu 12 Bilder). Drücke `Ctrl+Shift+F10`, bevor du zu einer anderen Aufgabe wechselst, damit die alte nicht mit hineingemischt wird.
 
 ---
 
@@ -124,7 +124,7 @@ Nach einem Tastenkürzel zu suchen, während eine Frage läuft, kostet dich die 
 Der Assistent ist am stärksten, wenn er eine Antwort bestätigt, die du ohnehin geben wolltest, statt eine zu liefern, die du noch nie laut gesagt hast. Ein [Probeinterview](/docs/mock-interview) bringt dich dorthin: Es läuft mit demselben Profil und demselben Stellenkontext wie die echte Sitzung, die Fragen sind also die, die in dieser Rolle tatsächlich gestellt werden.
 
 - **Mach eins mit genau dem Kontext, mit dem du ins Interview gehst.** Eine Probesitzung für die Stellenbeschreibung, die du gerade eingefügt hast, übt diese Rolle, nicht Interviews im Allgemeinen.
-- **Mach es auf der Erfahrungsstufe aus der Stellenanzeige, nicht auf deiner aktuellen.** Genau der Abstand zwischen beiden ist das, was du üben solltest.
+- **Mach es auf der Erfahrungsstufe aus der Stellenanzeige, nicht auf deiner aktuellen.** Genau diesen Unterschied solltest du üben.
 - **Lies den Bericht vor der Checkliste unten.** Sein Abschnitt zu den Lücken ist eine Liste dessen, was du vorbereiten solltest, geschrieben aus dem, was du tatsächlich gesagt hast.
 - **Schalte die Live-Vorschläge beim ersten Mal aus.** Sie sind standardmäßig an und zeigen kurz nach jeder Frage, was der Assistent geantwortet hätte. Der Vergleich mit deiner eigenen Antwort lohnt sich - aber erst, nachdem du eine gegeben hast.
 
@@ -150,4 +150,4 @@ Nutze die App verantwortungsvoll:
 
 - KI-Vorschläge sind ein Ausgangspunkt - formuliere sie in deinen eigenen Worten. Einen Vorschlag wörtlich nachzusprechen, kann unnatürlich wirken.
 - Halte dich an die Interviewregeln jedes Arbeitgebers. Ist KI-Unterstützung verboten oder würde eine nicht offengelegte Nutzung deine Arbeit falsch darstellen, nutze weder die Live-Hilfe noch Codevorschläge.
-- Stell sicher, dass deine Nutzung den Nutzungsbedingungen der Plattform, auf der das Interview stattfindet, und den geltenden Gesetzen an deinem Ort entspricht.
+- Stell sicher, dass deine Nutzung den Nutzungsbedingungen der Plattform, auf der das Interview stattfindet, und dem Recht, das an deinem Standort gilt, entspricht.

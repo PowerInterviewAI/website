@@ -32,10 +32,10 @@ export const chrome: Chrome = {
     names: { light: 'hell', dark: 'dunkel', system: 'System' },
   },
   footer: {
-    ctaTitle: 'Dein nächstes Interview ist das, auf das es ankommt',
+    ctaTitle: 'Dein nächstes Interview soll sitzen',
     ctaBody: 'Starte mit 15 Gratisminuten unter Windows oder macOS. Keine Kreditkarte nötig.',
     ctaButton: 'Power Interview AI herunterladen',
-    tagline: 'Übe laut und hol dir im echten Gespräch Live-Hilfe, in deiner Sprache.',
+    tagline: 'Übe laut und hol dir dann im echten Gespräch Live-Hilfe - in deiner Sprache.',
     product: 'Produkt',
     resources: 'Ressourcen',
     legal: 'Rechtliches',
@@ -59,7 +59,8 @@ export const chrome: Chrome = {
     contact: 'Kontakt',
     email: 'E-Mail',
     rights: 'Alle Rechte vorbehalten.',
-    madeTo: 'Gemacht, damit du deine Interviews meisterst und deine Privatsphäre gewahrt bleibt.',
+    madeTo:
+      'Entwickelt, damit du deine Interviews meisterst und deine Privatsphäre gewahrt bleibt.',
   },
   englishOnly: {
     text: 'Diese Seite gibt es derzeit nur auf Englisch.',

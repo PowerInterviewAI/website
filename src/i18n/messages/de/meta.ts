@@ -9,7 +9,7 @@ export const meta: Meta = {
     ogAlt: 'Power Interview AI - KI-Probeinterviews und Live-Interviewhilfe',
     twitterTitle: 'Power Interview AI - KI-Probeinterview & Live-Interviewhilfe',
     twitterDescription:
-      'Neue Nutzer:innen bekommen 15 Minuten gratis mit unserem Lite-Modell - alle Funktionen, praktisch ohne Ratenlimit. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
+      'Neu dabei? 15 Minuten gratis mit unserem Lite-Modell - alle Funktionen, praktisch ohne Ratenlimit. Datenschutzfreundlicher KI-Interviewcoach für Zoom, Google Meet, Teams. Echtzeit-Transkription, KI-Vorschläge, Probeinterviews und intelligente Exporte.',
     keywords: [
       'KI-Interviewassistent',
       'Interviewcoach',
@@ -45,7 +45,7 @@ export const meta: Meta = {
   home: {
     title: 'Power Interview AI - KI-Probeinterview & Live-Interviewhilfe',
     description:
-      'Zwei Funktionen, jeder Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im Zoom-, Meet- oder Teams-Call. 15 Min. gratis.',
+      'Zwei Funktionen für jeden Job: ein gesprochenes KI-Probeinterview, das jede Antwort bewertet, dann Live-Hilfe im Zoom-, Meet- oder Teams-Call. 15 Min. gratis.',
   },
   howItWorks: {
     title: "So geht's: erst üben, dann Live-Hilfe",
@@ -55,7 +55,7 @@ export const meta: Meta = {
   mockInterview: {
     title: 'KI-Probeinterview mit Bewertung',
     description:
-      'Übe laut mit einem KI-Interviewer, der seine Fragen ausspricht, bei dünnen Antworten nachhakt und einen bewerteten, exportierbaren Bericht liefert.',
+      'Übe laut mit einem KI-Interviewer, der seine Fragen ausspricht, bei vagen Antworten nachhakt und einen bewerteten, exportierbaren Bericht liefert.',
   },
   languages: {
     title: 'Interviews in {count} Sprachen',
@@ -66,12 +66,12 @@ export const meta: Meta = {
   pricing: {
     title: 'Preise: 15 Gratisminuten, dann Flatrate',
     description:
-      'Preise: 15 Gratisminuten, dann unbegrenzte Interviews für $25 im Monat, $60 im Quartal oder $180 im Jahr. Prepaid in Krypto, ohne automatische Verlängerung.',
+      '15 Gratisminuten, dann unbegrenzte Interviews für 25 $ im Monat, 60 $ im Quartal oder 180 $ im Jahr. Prepaid per Krypto, ohne automatische Verlängerung.',
   },
   faq: {
     title: 'FAQ: Probeinterview, Live-Hilfe, Preise',
     description:
-      'Antworten zu Power Interview AI: Plattformen, Sprachen, Datenschutz, Probeinterviews, Live-Hilfe, Abrechnung und Abonnements.',
+      'Antworten rund um Power Interview AI: Plattformen, Sprachen, Datenschutz und deine Daten, Probeinterviews, Live-Hilfe, Abrechnung und Abonnements.',
   },
   docs: {
     title: 'Doku: Installation, Übung, Live-Hilfe',
@@ -81,13 +81,13 @@ export const meta: Meta = {
   team: {
     title: 'Lerne das Team kennen',
     description:
-      'Lerne das Team hinter Power Interview AI kennen - die Entwickler eines datenschutzfreundlichen KI-Interviewcoachs für Zoom, Google Meet und Teams.',
+      'Lerne das Team hinter Power Interview AI kennen - die Menschen hinter einem datenschutzfreundlichen KI-Interviewcoach für Zoom, Google Meet und Teams.',
   },
   structured: {
     organizationDescription:
       'Datenschutzfreundlicher KI-Interviewcoach und Protokollant für Probeinterviews, Live-Interviews und Geschäftsgespräche. Unterstützt Zoom, Google Meet, Microsoft Teams und mehr.',
     softwareDescription:
-      'Datenschutzfreundlicher KI-Interviewcoach und Protokollant mit zwei Funktionen: gesprochene Probeinterviews mit bewertetem Bericht, dann Echtzeit-Transkription und Live-KI-Vorschläge in Zoom, Google Meet und Microsoft Teams. Aufgebaut auf deinem eigenen Lebenslauf und der Stellenbeschreibung, daher für jede Rolle geeignet, mit optionaler Hilfe bei Programmieraufgaben für technische Runden.',
+      'Datenschutzfreundlicher KI-Interviewcoach und Protokollant mit zwei Funktionen: gesprochene Probeinterviews mit bewertetem Bericht, dann Echtzeit-Transkription und Live-KI-Vorschläge in Zoom, Google Meet und Microsoft Teams. Basiert auf deinem eigenen Lebenslauf und der Stellenbeschreibung und eignet sich daher für jede Rolle, mit optionaler Hilfe bei Programmieraufgaben für technische Runden.',
     featureList: [
       'Probeinterview: ein KI-Interviewer, der seine Fragen ausspricht und nachhakt',
       'Probeinterview: jede Antwort bewertet, mit einer stärkeren Version, exportierbar als DOCX oder Markdown',

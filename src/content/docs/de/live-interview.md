@@ -89,11 +89,11 @@ Vorschläge werden automatisch ausgelöst, wenn der Interviewer etwas sagt, das 
 
 Mit der Tastatur kannst du durch die Antwortvorschläge scrollen, ohne dein Videocall-Fenster zu verlassen (J und K scrollen nach unten und oben, L springt ans Ende):
 
-| Aktion            | Windows        | macOS |
-| ----------------- | -------------- | ----- |
-| Nach oben scrollen | `Ctrl+Shift+K` | `⌃⌥K` |
+| Aktion              | Windows        | macOS |
+| ------------------- | -------------- | ----- |
+| Nach oben scrollen  | `Ctrl+Shift+K` | `⌃⌥K` |
 | Nach unten scrollen | `Ctrl+Shift+J` | `⌃⌥J` |
-| Ans Ende scrollen | `Ctrl+Shift+L` | `⌃⌥L` |
+| Ans Ende scrollen   | `Ctrl+Shift+L` | `⌃⌥L` |
 
 ---
 
@@ -103,9 +103,9 @@ Für Coding-Übungen und technische Interviews, die KI-Tools erlauben, kann Powe
 
 ### Ablauf {#workflow}
 
-1. Wenn eine Coding-Aufgabe auf dem Bildschirm erscheint (in deinem Browser, deiner IDE oder einem geteilten Bildschirm), drücke `Ctrl+Shift+F9`, um einen Screenshot aufzunehmen. Passt die Aufgabe auf einen, nimmt `Ctrl+Shift+F12` ihn auf und ruft in einem Schritt ab.
+1. Wenn eine Coding-Aufgabe auf dem Bildschirm erscheint (in deinem Browser, deiner IDE oder einem geteilten Bildschirm), drücke `Ctrl+Shift+F9`, um einen Screenshot aufzunehmen. Passt die Aufgabe auf einen einzigen Screenshot, erledigt `Ctrl+Shift+F12` Aufnahme und Abruf in einem Schritt.
 2. Du kannst bis zu **6 Screenshots** aufnehmen, um mehr Kontext zu liefern (z. B. Teile der Aufgabe weiter unten oder in anderen Tabs). Screenshots aus deinen früheren Anfragen in derselben Sitzung werden mitgeschickt, insgesamt bis zu 12 Bilder, sodass eine Nachfrage mit der ursprünglichen Aufgabe im Blick beantwortet wird.
-3. Drücke `Ctrl+Shift+F11`, um die Screenshots zur Analyse zu schicken (nicht nötig, wenn du F12 verwendet hast). Wartet kein Screenshot, fragt dieselbe Taste stattdessen zum Gespräch.
+3. Drücke `Ctrl+Shift+F11`, um die Screenshots zur Analyse zu schicken (nicht nötig, wenn du F12 verwendet hast). Wartet kein Screenshot, ruft dieselbe Taste stattdessen einen Vorschlag zum Gespräch ab.
 4. Die KI verarbeitet die Bilder und streamt einen Lösungsvorschlag mit hervorgehobenem Code in den Bereich **Vorschläge auf Abruf**, deine neueste Frage oben.
 5. Um die aufgenommenen Screenshots zu löschen (z. B. bei Fehlern oder wenn du zu einer neuen Aufgabe wechselst), drücke `Ctrl+Shift+F10`. Das löscht auch die früheren Screenshots, die sonst mitgeschickt würden.
 
@@ -117,11 +117,11 @@ Für Coding-Übungen und technische Interviews, die KI-Tools erlauben, kann Powe
 
 Der Bereich „Vorschläge auf Abruf“ hat eigene Tasten: U und I scrollen nach unten und oben, O springt ans Ende.
 
-| Aktion            | Windows        | macOS |
-| ----------------- | -------------- | ----- |
-| Nach oben scrollen | `Ctrl+Shift+I` | `⌃⌥I` |
+| Aktion              | Windows        | macOS |
+| ------------------- | -------------- | ----- |
+| Nach oben scrollen  | `Ctrl+Shift+I` | `⌃⌥I` |
 | Nach unten scrollen | `Ctrl+Shift+U` | `⌃⌥U` |
-| Ans Ende scrollen | `Ctrl+Shift+O` | `⌃⌥O` |
+| Ans Ende scrollen   | `Ctrl+Shift+O` | `⌃⌥O` |
 
 ---
 
@@ -141,17 +141,17 @@ Solange er aktiv ist, bleiben die Vorschläge auf dem Bildschirm, und die Steuer
 
 ### Deckkraft {#opacity}
 
-Drücke `Ctrl+Shift+N`, um die Deckkraft des Fensters im Tarnmodus durch 80, 60, 40 und 20 % zu schalten. So kannst du Vorschläge durch ein halbtransparentes Fenster lesen, ohne den Fokus von deinem aktiven Fenster abzuziehen. Außerhalb des Tarnmodus stellst du die Deckkraft während eines Live-Interviews in der Steuerleiste oder unter **Einstellungen** ein, von 20 % bis voll deckend in Schritten von 20 % (standardmäßig 80 %).
+Drücke `Ctrl+Shift+N`, um die Deckkraft des Fensters im Tarnmodus reihum auf 80, 60, 40 und 20 % zu schalten. So kannst du Vorschläge durch ein halbtransparentes Fenster lesen, ohne den Fokus von deinem aktiven Fenster abzuziehen. Außerhalb des Tarnmodus stellst du die Deckkraft während eines Live-Interviews in der Steuerleiste oder unter **Einstellungen** ein, von 20 % bis voll deckend in Schritten von 20 % (standardmäßig 80 %).
 
 ### Stichpunkte und ganze Sätze {#hint-only-and-full-sentence-suggestions}
 
-Vorschläge kommen standardmäßig als **Stichpunkte**: eine Überschrift mit Stichworten, die du auf einen Blick erfasst. Drücke `Ctrl+Shift+F7` (oder klicke auf den Schalter in der Steuerleiste), um zu **ganzen Sätzen** zu wechseln, der Antwort so ausformuliert, wie du sie sagen würdest. Das funktioniert auch im Tarnmodus. Vorschläge, die schon auf dem Bildschirm sind, behalten den Stil, in dem sie erzeugt wurden.
+Vorschläge kommen standardmäßig als **Stichpunkte**: eine Überschrift mit Stichworten, die du auf einen Blick erfasst. Drücke `Ctrl+Shift+F7` (oder klicke auf den Schalter in der Steuerleiste), um zu **ganzen Sätzen** zu wechseln, also zur Antwort, so ausformuliert, wie du sie sagen würdest. Das funktioniert auch im Tarnmodus. Vorschläge, die schon auf dem Bildschirm sind, behalten den Stil, in dem sie erzeugt wurden.
 
 ---
 
 ## Fensterverwaltung {#window-management}
 
-Im Tarnmodus ignoriert das Fenster die Maus, deshalb haben Verschieben, Größenänderung und Zoom alle Tastenkürzel. Sie funktionieren auch außerhalb des Tarnmodus.
+Im Tarnmodus ignoriert das Fenster die Maus, deshalb lassen sich Position, Größe und Zoom komplett per Tastenkürzel steuern. Sie funktionieren auch außerhalb des Tarnmodus.
 
 ### Das Fenster positionieren {#positioning-the-window}
 
@@ -174,11 +174,11 @@ Mit einem Raster wie auf dem Ziffernblock rastest du das Fenster an jeder Bildsc
 
 ### Dein Profil {#your-profile}
 
-| Feld                | Beschreibung                                                                       |
-| ------------------- | ---------------------------------------------------------------------------------- |
+| Feld                | Beschreibung                                                                           |
+| ------------------- | -------------------------------------------------------------------------------------- |
 | Vollständiger Name  | Dein Name (erforderlich) - dient als Sprecherangabe und wird in KI-Antworten verwendet |
-| Profil / Lebenslauf | Dein Lebenslauf, deine Kurzbiografie oder dein Portfolio (erforderlich)             |
-| Kontext             | Stellenbeschreibung oder Anforderungen der Rolle für das Interview (empfohlen)     |
+| Profil / Lebenslauf | Dein Lebenslauf, deine Kurzbiografie oder dein Portfolio (erforderlich)                |
+| Kontext             | Stellenbeschreibung oder Anforderungen der Rolle für das Interview (empfohlen)         |
 
 ![Kontoseite - Felder für Name, Lebenslauf und Stellenkontext](/media/docs/app/account.png)
 
@@ -186,10 +186,10 @@ Das ist deine Interviewkonfiguration, keine allgemeinen Kontodaten (wie deine E-
 
 ### Geräteeinstellungen {#device-settings}
 
-| Einstellung      | Wo einstellen                        | Beschreibung                                                   |
-| ---------------- | ------------------------------------ | -------------------------------------------------------------- |
-| Mikrofon         | Audio-Optionen (Mikrofonsymbol)      | Das Mikrofon, in das du sprichst                               |
-| Interviewsprache | Sprach-Schaltfläche (`EN`, `ES`)     | Sprache von Transkription, Vorschlägen und exportiertem Bericht |
+| Einstellung      | Wo einstellen                    | Beschreibung                                                    |
+| ---------------- | -------------------------------- | --------------------------------------------------------------- |
+| Mikrofon         | Audio-Optionen (Mikrofonsymbol)  | Das Mikrofon, in das du sprichst                                |
+| Interviewsprache | Sprach-Schaltfläche (`EN`, `ES`) | Sprache von Transkription, Vorschlägen und exportiertem Bericht |
 
 Beides lässt sich **während einer laufenden Sitzung** ändern. Der Mikrofonwechsel wirkt sofort und lässt das Transkript ununterbrochen; der Sprachwechsel verbindet die Transkription neu und kostet ein, zwei Sekunden. Was dabei auf jeder Seite passiert, steht unter [Interviewsprache](#interview-language).
 
@@ -238,7 +238,7 @@ In der Gratiszeit braucht eine Sitzung zum Starten mindestens eine Minute Gratis
 So schließt du ein Abonnement ab:
 
 1. Öffne **Abonnement** in der Navigationsleiste der App.
-2. Wähle **Monatlich** ($25), **Vierteljährlich** ($60, $20 im Monat) oder **Jährlich** ($180, $15 im Monat). Der Kauf öffnet sich in deinem Konto auf der Website, wo du dein Konto bestätigst, um fortzufahren.
+2. Wähle **Monatlich** (25 $), **Vierteljährlich** (60 $, 20 $ im Monat) oder **Jährlich** (180 $, 15 $ im Monat). Der Kauf öffnet sich in deinem Konto auf der Website, wo du dein Konto bestätigst, um fortzufahren.
 3. Bezahle in Kryptowährung, und das Abonnement wird automatisch aktiviert. Pässe verlängern sich nie von selbst; kaufst du einen weiteren, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.
 
 Dein Zahlungsverlauf, eine noch laufende Zahlung und dein Passwort liegen in deinem [Konto](/account) auf der Website, das du auch in jedem Browser öffnen kannst, indem du dich anmeldest.

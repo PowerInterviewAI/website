@@ -9,7 +9,7 @@ export const faq: Faq = {
     gettingStarted: 'Erste Schritte',
     product: 'Produkt',
     privacy: 'Datenschutz & Daten',
-    billing: 'Pläne & Abrechnung',
+    billing: 'Tarife & Abrechnung',
   },
   stillQuestions: 'Noch Fragen?',
   contact: 'Kontakt aufnehmen',
@@ -24,19 +24,19 @@ export const faq: Faq = {
       question: 'Kann ich mit einem Probeinterview üben?',
       category: 'product',
       answer:
-        'Ja, und es läuft direkt in der App, statt dich zu einem anderen Tool zu schicken. Wähl eine Erfahrungsstufe, eine Schwierigkeit und eine Länge von 3, 5, 8 oder 12 Fragen, und ein KI-Interviewer spricht seine Fragen laut in deiner Interviewsprache, hakt mit bis zu zwei Nachfragen nach, wenn eine Antwort etwas offenlässt, und hört zu, während du in dein Mikrofon antwortest. Fragen und Bewertung nutzen den Lebenslauf und die Stellenbeschreibung in deinem Konto. Am Ende bekommst du eine Gesamtbewertung mit Stärken und Lücken sowie jede Frage einzeln bewertet, mit Begründung und einer stärkeren Version deiner Antwort, exportierbar als DOCX oder Markdown.',
+        'Ja, und es läuft direkt in der App, statt dich zu einem anderen Tool zu schicken. Wähl eine Erfahrungsstufe, eine Schwierigkeit und eine Länge von 3, 5, 8 oder 12 Fragen, und ein KI-Interviewer spricht seine Fragen laut in deiner Interviewsprache, hakt mit bis zu zwei Nachfragen nach, wenn eine Antwort etwas offenlässt, und hört zu, während du in dein Mikrofon antwortest. Fragen und Bewertung nutzen den Lebenslauf und die Stellenbeschreibung in deinem Konto. Am Ende bekommst du eine Gesamtbewertung mit Stärken und Lücken sowie eine Einzelbewertung jeder Frage mit Begründung und einer stärkeren Version deiner Antwort - exportierbar als DOCX oder Markdown.',
     },
     {
       question: 'Wie funktioniert der Datenschutz?',
       category: 'privacy',
       answer:
-        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dich auf alle Geräte begleitet. Während einer Sitzung wird der Ton zur Transkription an unsere Dienste gestreamt, und aus Transkript und Profil entsteht jeder Vorschlag. Screenshots werden bei der Aufnahme hochgeladen und innerhalb von sechs Stunden gelöscht. Ton und Transkripte werden nie auf unseren Servern gespeichert. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen deine persönlichen Daten niemals.',
+        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dir auf allen Geräten zur Verfügung steht. Während einer Sitzung wird der Ton zur Transkription an unsere Dienste gestreamt, und aus Transkript und Profil entsteht jeder Vorschlag. Screenshots werden bei der Aufnahme hochgeladen und innerhalb von sechs Stunden gelöscht. Ton und Transkripte werden nie auf unseren Servern gespeichert. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen deine persönlichen Daten niemals.',
     },
     {
       question: 'Welches KI-Modell steckt hinter den Vorschlägen?',
       category: 'product',
       answer:
-        'Das Modell wird für dich bereitgestellt - nichts zu verbinden oder einzurichten. Neue Konten nutzen in ihren 15 Gratisminuten unser Lite-Modell, und ein Abonnement bringt dich zu unserem Max-Modell, praktisch ohne Ratenlimit.',
+        'Das Modell stellen wir bereit - du musst nichts verbinden oder einrichten. Neue Konten nutzen in ihren 15 Gratisminuten unser Lite-Modell, mit einem Abonnement wechselst du zu unserem Max-Modell, praktisch ohne Ratenlimit.',
     },
     {
       question: 'Welche Plattformen werden unterstützt?',
@@ -78,13 +78,13 @@ export const faq: Faq = {
       question: 'Was kostet ein Probeinterview?',
       category: 'billing',
       answer:
-        'Nichts zusätzlich zu deinem Plan. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
+        'Nichts zusätzlich zu deinem Tarif. Mit einem Abonnement sind Probeinterviews unbegrenzt. In der Gratiszeit verbraucht ein Probeinterview sie minutenweise, wie der Live-Assistent: Eine Sitzung mit 5 Fragen dauert meist etwa 13 Minuten, eine mit 8 Fragen etwa 20, die 15 Gratisminuten reichen also für eine vollständige Sitzung mit 5 Fragen. Läuft deine Gratiszeit mitten im Interview ab, endet es dort, und du bekommst trotzdem deinen Bericht.',
     },
     {
       question: 'Wie funktioniert das Abonnement?',
       category: 'billing',
       answer:
-        'Jedes Konto startet mit 15 Gratisminuten mit dem Lite-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem Max-Modell: $25 für einen Monat, $60 für ein Quartal ($20 im Monat) oder $180 für ein Jahr ($15 im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und wenn du einen weiteren Pass kaufst, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
+        'Jedes Konto startet mit 15 Gratisminuten mit dem Lite-Modell. Danach bekommst du mit einem Abonnement unbegrenzte Live- und Probeinterviews mit dem Max-Modell: 25 $ für einen Monat, 60 $ für ein Quartal (20 $ im Monat) oder 180 $ für ein Jahr (15 $ im Monat). Es ist ein vorausbezahlter Pass, keine wiederkehrende Abbuchung - nichts verlängert sich von selbst, und kaufst du einen weiteren Pass, während einer läuft, wird seine Laufzeit an das aktuelle Enddatum angehängt.',
     },
     {
       question: 'Welche Zahlungsmethoden akzeptiert ihr?',
@@ -96,7 +96,7 @@ export const faq: Faq = {
       question: 'Gibt es eine kostenlose Testphase?',
       category: 'billing',
       answer:
-        'Ja! Neue Nutzer:innen bekommen 15 Gratisminuten mit unserem Lite-Modell, praktisch ohne Ratenlimit. Alle Funktionen sind enthalten: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Ein Abonnement bringt dich zum Max-Modell mit unbegrenzter Interviewzeit.',
+        'Ja! Jedes neue Konto bekommt 15 Gratisminuten mit unserem Lite-Modell, praktisch ohne Ratenlimit. Alle Funktionen sind enthalten: Live-Vorschläge, Vorschläge auf Abruf und Probeinterviews. Mit einem Abonnement wechselst du zum Max-Modell mit unbegrenzter Interviewzeit.',
     },
     {
       question: 'Kann ich mein Konto auf mehreren Computern nutzen?',
@@ -108,7 +108,7 @@ export const faq: Faq = {
       question: 'Kann ich eine Erstattung bekommen?',
       category: 'billing',
       answer:
-        'Erstattungen bearbeitet unser Support-Team. Schreib innerhalb von 14 Tagen nach dem Kauf mit deiner Bestellnummer an {email}. Wird die Erstattung genehmigt, beenden wir die damit bezahlte Abonnementzeit und überweisen dir das Geld zurück.',
+        'Erstattungen bearbeitet unser Support-Team. Schreib innerhalb von 14 Tagen nach dem Kauf mit deiner Bestellnummer an {email}. Wird die Erstattung genehmigt, beenden wir die damit bezahlte Abonnementzeit und erstatten dir das Geld.',
     },
   ],
 };

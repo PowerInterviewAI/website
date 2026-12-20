@@ -2,7 +2,7 @@ import type { Docs } from '../en/docs';
 
 export const docs: Docs = {
   breadcrumb: {
-    label: 'Brotkrumennavigation',
+    label: 'Brotkrümelnavigation',
     home: 'Start',
     documentation: 'Dokumentation',
     notFound: 'Nicht gefunden',
@@ -33,7 +33,7 @@ export const docs: Docs = {
     all: 'Alle Anleitungen',
     results: 'Suchergebnisse',
     empty: 'Keine Treffer für „{query}“',
-    emptyHint: 'Versuch ein kürzeres Wort oder frag uns direkt.',
+    emptyHint: 'Versuch es mit einem kürzeren Wort oder frag uns direkt.',
     failed:
       'Die Suche konnte nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.',
   },
@@ -59,7 +59,7 @@ export const docs: Docs = {
   },
   notFound: {
     heading: 'Diese Seite gibt es in der Doku nicht',
-    body: 'Die gesuchte Anleitung gibt es nicht oder sie wurde umbenannt. Starte beim Dokumentationsindex oder nimm eine dieser Seiten.',
+    body: 'Die gesuchte Anleitung gibt es nicht oder sie wurde umbenannt. Starte bei der Übersicht der Dokumentation oder wähle eine dieser Seiten.',
     all: 'Gesamte Dokumentation',
     home: 'Zur Startseite',
   },
