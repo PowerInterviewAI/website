@@ -8,7 +8,7 @@ import { Backdrop } from '@/components/ui/backdrop';
 import { TOUR_VIDEO } from '@/config/homeMedia';
 import { LANGUAGE_COUNT } from '@/config/languages';
 import { SECTIONS } from '@/config/routes';
-import { type Locale, LOCALE_META } from '@/i18n/config';
+import { LOCALE_META, type Locale } from '@/i18n/config';
 import { pluralize } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
 
