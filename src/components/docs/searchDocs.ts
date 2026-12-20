@@ -77,11 +77,17 @@ export function snippet(text: string, terms: string[]): string {
     .map((term) => new RegExp(pattern(term), 'iu').exec(text)?.index)
     .filter((at): at is number => at !== undefined);
   const first = phraseAt ?? (hits.length > 0 ? Math.min(...hits) : 0);
+  // Snap the cuts to a space when one is near, so a word is not split; Japanese and Chinese put
+  // none between words, and there the cut stays at the character offset.
   let start = Math.max(0, first - 40);
-  if (start > 0) start = text.indexOf(' ', start) + 1;
+  if (start > 0) {
+    const space = text.indexOf(' ', start);
+    if (space !== -1 && space < first) start = space + 1;
+  }
   const cut = text.slice(start, start + SNIPPET_LENGTH);
   const atEnd = start + SNIPPET_LENGTH >= text.length;
-  const body = atEnd ? cut : cut.slice(0, Math.max(cut.lastIndexOf(' '), 1));
+  const lastSpace = cut.lastIndexOf(' ');
+  const body = atEnd || lastSpace < SNIPPET_LENGTH / 2 ? cut : cut.slice(0, lastSpace);
   return `${start > 0 ? '… ' : ''}${body}${atEnd ? '' : ' …'}`;
 }
 
