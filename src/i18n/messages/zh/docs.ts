@@ -41,7 +41,7 @@ export const docs: Docs = {
   help: {
     updated: '最后更新：{date}',
     title: '仍未解决？',
-    body: '告诉我们发生了什么以及你使用的版本，我们会帮你解决。',
+    body: '告诉我们遇到了什么情况以及你使用的版本，我们会帮你解决。',
     email: '发邮件给支持团队',
     discord: '在 Discord 提问',
   },
@@ -53,12 +53,12 @@ export const docs: Docs = {
   },
   index: {
     title: '文档',
-    description: '安装应用、进行模拟面试、使用实时帮助，并解决遇到的问题。',
+    description: '安装应用、开始模拟面试、使用实时帮助，并解决使用中遇到的各种问题。',
     popular: '常见问题',
   },
   notFound: {
     heading: '文档中没有这个页面',
-    body: '你要找的指南不存在或已被重命名。请从文档目录开始，或选择下面任意一篇。',
+    body: '你要找的指南不存在或已被重命名。请从文档目录开始，或从下面挑一篇看看。',
     all: '全部文档',
     home: '返回首页',
   },

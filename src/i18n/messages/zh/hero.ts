@@ -1,27 +1,27 @@
 import type { Hero } from '../en/hero';
 
 export const hero: Hero = {
-  title: '先练好面试，真正面试时有人帮。',
+  title: '先把面试练熟，正式面试时也有后援。',
   subtitle:
-    '与会为每个回答打分的 AI 面试官开口练习；真正通话时，在 Zoom、Meet 或 Teams 旁显示实时转录和回答要点。适用于各类岗位，用你的语言。',
-  free: '15 分钟免费',
+    '和会为每个回答打分的 AI 面试官开口演练；正式面试时，实时转录和回答要点就显示在 Zoom、Meet 或 Teams 通话旁边。适用于任何岗位，支持你的语言。',
+  free: '免费 15 分钟',
   noCard: '无需信用卡',
 
   trust: {
     platformsLabel: '平台',
     platforms: '支持 Windows 和 macOS',
     languagesLabel: '面试语言',
-    voices: '{voices} 种语言支持语音',
+    voices: '{voices} 种语言支持语音提问',
     rolesLabel: '岗位',
     roles: '任何岗位，不只是技术岗',
     privacyLabel: '隐私',
-    privacy: '转录内容从不保存',
+    privacy: '转录内容从不存储',
   },
 
   account: {
     create: '免费创建账户',
     open: '打开你的账户',
-    thenDownload: '然后获取 Windows 或 macOS 桌面应用',
+    thenDownload: '然后下载 Windows 或 macOS 桌面应用',
   },
 
   download: {
@@ -35,8 +35,8 @@ export const hero: Hero = {
     macArm: 'Apple 芯片 Mac',
     macIntel: 'Intel Mac',
     free: '免费下载',
-    stickyNote: '15 分钟免费',
-    mobileNote: 'Power Interview AI 可在 Windows 电脑和 Mac 上运行。',
+    stickyNote: '免费 15 分钟',
+    mobileNote: 'Power Interview AI 需在 Windows 电脑或 Mac 上运行。',
     shareLink: '发送链接到我的电脑',
     copyLink: '复制电脑下载链接',
     linkCopied: '链接已复制',
@@ -70,17 +70,17 @@ export const hero: Hero = {
     counter: '教程 {n} / {total}',
     all: '全部视频教程',
     play: '播放教程',
-    narration: '英文旁白，带字幕。',
+    narration: '英语旁白，附字幕。',
     narrationIn: {
-      es: '西班牙语旁白，带字幕。',
-      ja: '日语旁白，带字幕。',
+      es: '西班牙语旁白，附字幕。',
+      ja: '日语旁白，附字幕。',
     },
     tutorials: [
       '你的账户',
-      '初始设置与主屏幕',
+      '初始设置与首页',
       '实时面试',
       '保存面试',
-      '编程练习',
+      '一轮编程练习',
       '讲解架构图',
       '模拟面试与报告',
       '语言与设置',
@@ -94,16 +94,16 @@ export const hero: Hero = {
   install: {
     eyebrow: '安装',
     title: '开始你的免费 15 分钟',
-    description: '下载应用，添加简历，今晚就开始第一场模拟面试。',
+    description: '下载应用、添加简历，今晚就能完成第一场模拟面试。',
     more: '更多安装方式',
     tabCli: '命令行',
     tabInstaller: '安装程序',
-    tabSource: '从源码',
+    tabSource: '源码构建',
     windows: 'Windows',
     macos: 'macOS',
     copy: '复制安装命令',
     copied: '已复制',
-    versionAgnostic: '显示的是与版本无关的命令 - 版本会在安装时查找。',
+    versionAgnostic: '这里显示的是通用命令，不绑定具体版本——安装时会自动查找最新版本。',
     windowsInstaller: 'Windows 安装程序',
     latestRelease: '最新版本',
     macArm: 'macOS - Apple 芯片',

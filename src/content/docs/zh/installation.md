@@ -1,16 +1,16 @@
 # 安装 {#installation}
 
-使用现成的安装程序在 Windows 或 macOS 上安装 Power Interview AI，然后完成首次启动设置。命令行安装和从源码构建放在最后。
+使用现成的安装程序在 Windows 或 macOS 上安装 Power Interview AI，然后完成首次启动设置。命令行安装和从源码构建的方法放在最后。
 
 ---
 
 ## 下载安装程序（推荐） {#download-the-installer-recommended}
 
-| 你的电脑                            | 要求                     | 下载                                                 |
-| ----------------------------------- | ------------------------ | ---------------------------------------------------- |
-| Windows                             | Windows 10 或 11，64 位  | [Windows 安装程序（.exe）]({{downloadWindows}})      |
-| Apple 芯片 Mac（M1 及更新机型）     | macOS 14.4 或更高版本    | [Apple 芯片安装程序（.dmg）]({{downloadMacArm}})     |
-| Intel 处理器的 Mac                  | macOS 14.4 或更高版本    | [Intel 安装程序（.dmg）]({{downloadMacIntel}})       |
+| 你的电脑                        | 要求                    | 下载                                             |
+| ------------------------------- | ----------------------- | ------------------------------------------------ |
+| Windows                         | Windows 10 或 11，64 位 | [Windows 安装程序（.exe）]({{downloadWindows}})  |
+| Apple 芯片 Mac（M1 及更新机型） | macOS 14.4 或更高版本   | [Apple 芯片安装程序（.dmg）]({{downloadMacArm}}) |
+| Intel 处理器的 Mac              | macOS 14.4 或更高版本   | [Intel 安装程序（.dmg）]({{downloadMacIntel}})   |
 
 不确定你的 Mac 是哪种？打开苹果菜单，选择**关于本机**。如果显示的是**芯片**（例如 Apple M2），就是 Apple 芯片。如果显示的是 Intel **处理器**，请选择 Intel 安装程序。
 
@@ -55,18 +55,18 @@
 在 macOS 上进行实时会话需要三项权限。点击**启动实时助手**时，应用会检查这些权限并显示缺少哪一项：
 
 - **麦克风**，用于听到你的声音。
-- **屏幕录制**，用于根据截图生成代码建议，以及获取通话的声音。macOS 会在你重启应用后使其生效。
+- **屏幕录制**，用于根据截图生成代码建议，以及获取通话的声音。该权限需重启应用后才会生效。
 - **系统音频**，用于听到面试官的声音。点击**授予权限**：应用会播放一声短促轻微的提示音并检测是否能听到。如果 macOS 询问，请允许访问。
 
 ![三项 macOS 权限，其中系统音频尚未授予](/media/docs/macos/permissions.jpg)
 
-当三项都显示**已授权**后，点击**开始**。如果有一项没有显示，请参阅 [macOS 权限](/docs/troubleshooting#macos-permissions)。
+三项都显示**已授权**后，点击**开始**。如果有哪一项没有显示，请参阅 [macOS 权限](/docs/troubleshooting#macos-permissions)。
 
 ---
 
 ## 通过命令行安装 {#install-from-the-command-line}
 
-这些命令会下载同一个安装程序并打开它。然后按照上面的 [Windows](#on-windows) 或 [macOS](#on-macos) 步骤操作。
+这些命令会下载同一个安装程序并将其打开，之后按照上面的 [Windows](#on-windows) 或 [macOS](#on-macos) 步骤操作。
 
 ### Windows（PowerShell） {#windows-powershell}
 
@@ -87,7 +87,7 @@ powershell -Command "$release = Invoke-RestMethod -Uri 'https://api.github.com/r
 
 ### macOS（终端） {#macos-terminal}
 
-适用于 Apple 芯片（arm64）和 Intel（x86_64）：命令会根据 `uname -m` 选择对应的版本：
+同时适用于 Apple 芯片（arm64）和 Intel（x86_64）——命令会根据 `uname -m` 选择对应的版本：
 
 ```bash
 DMGS=$(curl -fsSL https://api.github.com/repos/PowerInterviewAI/client-app/releases/latest | grep -Eo 'https://[^"]+\.dmg')
@@ -102,7 +102,7 @@ open "Power.Interview.AI.dmg"
 
 从 v1.6.3 起，两个版本的文件名中都带有架构标记（`-arm64` 或 `-x64`），所以 Intel 分支是排除 `-arm64`，而不是匹配 `x86_64`。
 
-如果你想要某个特定版本而不是最新版本，设置 `VERSION` 即可直接拼出下载地址（下面预填的是当前版本）：
+如果你需要某个特定版本而不是最新版，设置 `VERSION` 即可直接拼出下载地址（下面预填的是当前版本）：
 
 ```bash
 VERSION={{version}}
@@ -122,10 +122,10 @@ open "$DMG"
 
 ### 系统要求 {#system-requirements}
 
-| 要求     | 最低版本                                             |
-| -------- | ---------------------------------------------------- |
-| 操作系统 | Windows 10/11 或 macOS 14.4+                         |
-| Node.js  | 22.15+                                               |
+| 要求     | 最低版本                                              |
+| -------- | ----------------------------------------------------- |
+| 操作系统 | Windows 10/11 或 macOS 14.4+                          |
+| Node.js  | 22.15+                                                |
 | pnpm     | 11+（通过 `package.json` 中的 `packageManager` 管理） |
 
 ### 设置 {#setup}
