@@ -29,9 +29,9 @@ export const pricing: Pricing = {
   save: 'Économisez {percent} %',
   planNames: {
     free: 'Gratuit',
-    monthly: 'Pass mensuel',
-    quarterly: 'Pass trimestriel',
-    yearly: 'Pass annuel',
+    monthly: 'Mensuel',
+    quarterly: 'Trimestriel',
+    yearly: 'Annuel',
   },
   perMonth: '/ mois',
   freeLine: '15 minutes d’entretiens, une fois',

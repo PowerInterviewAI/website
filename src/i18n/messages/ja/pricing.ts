@@ -27,7 +27,7 @@ export const pricing: Pricing = {
   included: { every: 'すべてのプランに含まれるもの', paid: '有料プランなら' },
   popular: 'おすすめ',
   save: '{percent}% お得',
-  planNames: { free: '無料', monthly: '1 か月', quarterly: '3 か月', yearly: '1 年' },
+  planNames: { free: '無料', monthly: '月額', quarterly: '3 か月', yearly: '年額' },
   perMonth: '/ 月',
   freeLine: '面接 15 分（1 回のみ）',
   billedAs: '{months} {monthNoun}分を {price} で一括払い',
