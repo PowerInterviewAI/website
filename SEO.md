@@ -24,7 +24,7 @@ this file is about the accounts and the moving parts around them.
 | Google | Most markets; Yahoo! Japan uses Google's results                | Search Console       | `public/google4658df7dd5f89766.html`  | Verified                                                            |
 | Bing   | Bing, Yahoo (US/EU), DuckDuckGo, Ecosia, much of ChatGPT search | Bing Webmaster Tools | Imported from Search Console          | Verified                                                            |
 | Yandex | Russia (`/ru`)                                                  | Yandex Webmaster     | `public/yandex_b4ef5f797416ccb6.html` | File added 2026-12-20; check once deployed, then submit the sitemap |
-| Naver  | South Korea (`/ko`)                                             | Naver Search Advisor | Not set up                            | Optional: already receives IndexNow                                 |
+| Naver  | South Korea (`/ko`)                                             | Naver Search Advisor | Not set up                            | Skipped on purpose: receives IndexNow, see **Decisions**            |
 | Baidu  | Mainland China                                                  | Baidu 搜索资源平台   | Not set up                            | Skipped on purpose, see **Decisions**                               |
 
 The accounts belong to the site owner; the repository only holds the verification files.
@@ -159,3 +159,7 @@ About once a month, or after a large change:
   before SEO matters. Baidu does not take part in IndexNow; it may still index `/zh` on its own.
   Chinese speakers outside the mainland use Google, which already covers `/zh`.
 - **2026-12-20**: Yandex Webmaster set up with file verification.
+- **2026-12-20**: Naver Search Advisor skipped. Naver already receives every change through
+  IndexNow, and its results put Naver's own Blog and Café content first, so the account would add
+  reports but little reach. Set it up (meta tag in the root layout, add `Yeti` to the named
+  crawlers in `robots.ts`) if Korea becomes a focus.
