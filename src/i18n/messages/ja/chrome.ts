@@ -28,14 +28,14 @@ export const chrome: Chrome = {
   theme: {
     toggle: 'テーマを切り替え',
     current: 'テーマ：{theme}',
-    switchTo: 'テーマ：{theme}。次：{next}。',
+    switchTo: 'テーマ：{theme}（次は{next}）',
     names: { light: 'ライト', dark: 'ダーク', system: 'システム' },
   },
   footer: {
-    ctaTitle: '次の面接こそ、決めるべき面接です',
-    ctaBody: 'Windows や macOS で 15 分無料で始められます。クレジットカードは不要です。',
+    ctaTitle: '次の面接こそ、万全の準備で',
+    ctaBody: 'Windows と macOS で、まずは 15 分無料。クレジットカードは不要です。',
     ctaButton: 'Power Interview AI をダウンロード',
-    tagline: '声に出して練習し、本番の通話ではライブサポートを。あなたの言語で。',
+    tagline: '声に出してリハーサルし、本番の通話ではライブサポートを。すべてあなたの言語で。',
     product: '製品',
     resources: 'リソース',
     legal: '法務',
@@ -59,7 +59,7 @@ export const chrome: Chrome = {
     contact: 'お問い合わせ',
     email: 'メール',
     rights: 'All rights reserved.',
-    madeTo: 'プライバシーを守りながら、面接を成功させるために作りました。',
+    madeTo: 'プライバシーを守りながら、あなたの面接を成功に導くために。',
   },
   englishOnly: {
     text: 'このページは現在、英語でのみご覧いただけます。',

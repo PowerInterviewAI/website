@@ -1,9 +1,9 @@
 import type { Hero } from '../en/hero';
 
 export const hero: Hero = {
-  title: '面接は練習で準備し、本番はサポート付きで。',
+  title: '面接は練習で備える。本番は AI が支える。',
   subtitle:
-    '回答ごとに採点する AI 面接官と声に出して練習。本番では Zoom、Meet、Teams の横にリアルタイムの文字起こしと回答のポイントを表示します。あらゆる職種に、あなたの言語で。',
+    'すべての回答を採点する AI 面接官を相手に、声に出してリハーサル。本番では Zoom、Meet、Teams の横に、リアルタイムの文字起こしと話すポイントを表示します。どんな職種でも、あなたの言語で。',
   free: '15 分無料',
   noCard: 'クレジットカード不要',
 
@@ -11,9 +11,9 @@ export const hero: Hero = {
     platformsLabel: '対応プラットフォーム',
     platforms: 'Windows と macOS に対応',
     languagesLabel: '面接言語',
-    voices: '{voices} 言語の音声',
+    voices: '{voices} 言語は音声で質問',
     rolesLabel: '職種',
-    roles: 'IT 以外のどんな職種にも',
+    roles: 'IT 職に限らず、あらゆる職種に',
     privacyLabel: 'プライバシー',
     privacy: '文字起こしは保存されません',
   },
@@ -21,7 +21,7 @@ export const hero: Hero = {
   account: {
     create: '無料アカウントを作成',
     open: 'アカウントを開く',
-    thenDownload: '次に Windows / macOS 用デスクトップアプリを入手',
+    thenDownload: 'その後、Windows / macOS 用のデスクトップアプリを入手',
   },
 
   download: {
@@ -39,8 +39,8 @@ export const hero: Hero = {
     mobileNote: 'Power Interview AI は Windows PC と Mac で動作します。',
     shareLink: 'PC にリンクを送る',
     copyLink: 'PC 用リンクをコピー',
-    linkCopied: 'コピーしました',
-    shareText: 'PC に Power Interview AI をダウンロード',
+    linkCopied: 'リンクをコピーしました',
+    shareText: 'PC で Power Interview AI をダウンロード',
   },
 
   surface: {
@@ -70,10 +70,10 @@ export const hero: Hero = {
     counter: 'チュートリアル {n} / {total}',
     all: 'すべての動画チュートリアル',
     play: 'チュートリアルを再生',
-    narration: '英語ナレーション、字幕付き。',
+    narration: '英語ナレーション（字幕付き）',
     narrationIn: {
-      es: 'スペイン語ナレーション、字幕付き。',
-      ja: '日本語ナレーション、字幕付き。',
+      es: 'スペイン語ナレーション（字幕付き）',
+      ja: '日本語ナレーション（字幕付き）',
     },
     tutorials: [
       'アカウント',
@@ -93,8 +93,9 @@ export const hero: Hero = {
 
   install: {
     eyebrow: 'インストール',
-    title: '無料の 15 分を始める',
-    description: 'アプリをダウンロードして履歴書を追加し、今夜最初の模擬面接を始めましょう。',
+    title: '無料の 15 分を試す',
+    description:
+      'アプリをダウンロードして履歴書を追加すれば、今夜にも最初の模擬面接を受けられます。',
     more: 'その他のインストール方法',
     tabCli: 'コマンドライン',
     tabInstaller: 'インストーラ',
@@ -104,7 +105,7 @@ export const hero: Hero = {
     copy: 'インストールコマンドをコピー',
     copied: 'コピーしました',
     versionAgnostic:
-      'バージョンに依存しないコマンドを表示しています - リリースはインストール時に取得されます。',
+      'バージョンに依存しないコマンドを表示しています。最新リリースはインストール時に取得されます。',
     windowsInstaller: 'Windows インストーラ',
     latestRelease: '最新リリース',
     macArm: 'macOS - Apple シリコン',
