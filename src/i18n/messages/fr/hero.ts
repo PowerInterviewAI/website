@@ -1,9 +1,9 @@
 import type { Hero } from '../en/hero';
 
 export const hero: Hero = {
-  title: 'Entraînez-vous. Puis soyez épaulé le jour J.',
+  title: 'Répétez l’entretien. Le jour J, gardez du renfort.',
   subtitle:
-    'Répétez à voix haute avec un recruteur IA qui note chaque réponse, puis gardez transcription et points clés en direct à côté de Zoom, Meet ou Teams. Pour tout métier, dans votre langue.',
+    'Entraînez-vous à voix haute face à un recruteur IA qui note chaque réponse, puis gardez la transcription et des points clés en direct à côté de votre appel Zoom, Meet ou Teams. Pour tout métier, dans votre langue.',
   free: '15 minutes offertes',
   noCard: 'Sans carte bancaire',
 
@@ -11,7 +11,7 @@ export const hero: Hero = {
     platformsLabel: 'Plateformes',
     platforms: 'Windows et macOS',
     languagesLabel: 'Langues d’entretien',
-    voices: '{voices} langues avec voix',
+    voices: '{voices} langues avec questions à l’oral',
     rolesLabel: 'Métiers',
     roles: 'Tous les métiers, pas seulement la tech',
     privacyLabel: 'Confidentialité',
@@ -21,7 +21,7 @@ export const hero: Hero = {
   account: {
     create: 'Créer un compte gratuit',
     open: 'Ouvrir votre compte',
-    thenDownload: 'Ensuite, téléchargez l’application pour Windows ou macOS',
+    thenDownload: 'Puis installez l’application de bureau pour Windows ou macOS',
   },
 
   download: {
@@ -37,7 +37,7 @@ export const hero: Hero = {
     free: 'Télécharger gratuitement',
     stickyNote: '15 min offertes',
     mobileNote: 'Power Interview AI fonctionne sur votre PC Windows ou votre Mac.',
-    shareLink: 'Envoyer le lien à mon PC',
+    shareLink: 'Envoyer le lien vers mon PC',
     copyLink: 'Copier le lien pour mon PC',
     linkCopied: 'Lien copié',
     shareText: 'Télécharger Power Interview AI sur mon PC',
@@ -47,7 +47,7 @@ export const hero: Hero = {
     preview: 'Aperçu de l’entretien',
     before: 'Avant',
     during: 'Pendant',
-    mock: 'Entretien simulé',
+    mock: 'Entretien d’entraînement',
     live: 'Aide en direct',
     question: 'Question {n} sur {total}',
     interviewer: 'Recruteur',
@@ -70,10 +70,10 @@ export const hero: Hero = {
     counter: 'Tutoriel {n} sur {total}',
     all: 'Tous les tutoriels vidéo',
     play: 'Lire le tutoriel',
-    narration: 'Narration en anglais, avec sous-titres.',
+    narration: 'Commenté en anglais, avec sous-titres.',
     narrationIn: {
-      es: 'Narration en espagnol, avec sous-titres.',
-      ja: 'Narration en japonais, avec sous-titres.',
+      es: 'Commenté en espagnol, avec sous-titres.',
+      ja: 'Commenté en japonais, avec sous-titres.',
     },
     tutorials: [
       'Votre compte',
@@ -82,10 +82,10 @@ export const hero: Hero = {
       'Enregistrer un entretien',
       'Un exercice de code',
       'Décrire un schéma',
-      'Entretien simulé et rapport',
+      'Entretien d’entraînement et rapport',
       'Langues et paramètres',
       'Raccourcis de fenêtre et clavier',
-      'Offres, site web et notifications',
+      'Formules, site web et notifications',
       'L’entretien en direct, en espagnol',
       'L’entretien en direct, en japonais',
     ],
@@ -95,7 +95,7 @@ export const hero: Hero = {
     eyebrow: 'Installation',
     title: 'Commencez vos 15 minutes offertes',
     description:
-      'Téléchargez l’application, ajoutez votre CV et passez votre premier entretien simulé dès ce soir.',
+      'Téléchargez l’application, ajoutez votre CV et passez votre premier entretien d’entraînement dès ce soir.',
     more: 'Autres méthodes d’installation',
     tabCli: 'Ligne de commande',
     tabInstaller: 'Installateur',
@@ -105,7 +105,7 @@ export const hero: Hero = {
     copy: 'Copier la commande d’installation',
     copied: 'Copié',
     versionAgnostic:
-      'Commande indépendante de la version : la version est recherchée au moment de l’installation.',
+      'Commande valable pour toutes les versions : la plus récente est recherchée au moment de l’installation.',
     windowsInstaller: 'Installateur Windows',
     latestRelease: 'dernière version',
     macArm: 'macOS - Apple Silicon',

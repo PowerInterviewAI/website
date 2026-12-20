@@ -27,16 +27,16 @@ export const chrome: Chrome = {
   },
   theme: {
     toggle: 'Changer de thème',
-    current: 'Thème : {theme}',
-    switchTo: 'Thème : {theme}. Suivant : {next}.',
+    current: 'Thème : {theme}',
+    switchTo: 'Thème : {theme}. Suivant : {next}.',
     names: { light: 'clair', dark: 'sombre', system: 'système' },
   },
   footer: {
-    ctaTitle: 'Votre prochain entretien est celui à réussir',
+    ctaTitle: 'Votre prochain entretien, c’est celui qu’il faut réussir',
     ctaBody: 'Commencez avec 15 minutes offertes sur Windows ou macOS. Sans carte bancaire.',
     ctaButton: 'Télécharger Power Interview AI',
     tagline:
-      'Répétez à voix haute, puis soyez aidé en direct pendant le vrai appel, dans votre langue.',
+      'Répétez à voix haute, puis recevez de l’aide en direct pendant le vrai appel, dans votre langue.',
     product: 'Produit',
     resources: 'Ressources',
     legal: 'Mentions légales',

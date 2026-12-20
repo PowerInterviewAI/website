@@ -8,15 +8,15 @@ export const mockInterview: MockInterview = {
   steps: [
     {
       title: 'Choisissez le format',
-      body: 'Un niveau de junior à staff, une difficulté et 3, 5, 8 ou 12 questions. Rien d’autre à remplir : l’entretien est construit à partir du CV et de l’offre d’emploi déjà enregistrés sur votre compte, ceux-là mêmes que lit l’assistant en direct.',
+      body: 'Un niveau de junior à staff, une difficulté et 3, 5, 8 ou 12 questions. Rien d’autre à remplir : l’entretien est construit à partir du CV et de l’offre d’emploi déjà enregistrés sur votre compte, ceux-là mêmes que lit l’assistant en direct.',
     },
     {
       title: 'Le recruteur parle',
-      body: 'Questions comportementales, techniques, situationnelles et de clôture, posées à voix haute dans votre langue d’entretien. Une réponse mince entraîne jusqu’à deux relances sur la même question, comme le ferait un vrai recruteur.',
+      body: 'Questions comportementales, techniques, situationnelles et de clôture, posées à voix haute dans votre langue d’entretien. Une réponse trop légère entraîne jusqu’à deux relances sur la même question, comme le ferait un vrai recruteur.',
     },
     {
       title: 'Vous répondez à voix haute',
-      body: 'Votre micro est transcrit pendant que vous parlez, et vous passez à la suite quand vous êtes prêt. Une suggestion de l’assistant en direct apparaît après chaque question, à comparer avec votre réponse. Désactivez les suggestions quand vous voulez réfléchir entièrement par vous-même.',
+      body: 'Votre micro est transcrit pendant que vous parlez, et vous passez à la suite quand vous le souhaitez. Une suggestion de l’assistant en direct apparaît après chaque question, à comparer avec votre réponse. Désactivez les suggestions pour mener toute la réflexion vous-même.',
     },
     {
       title: 'Vous recevez un bilan',
@@ -25,23 +25,23 @@ export const mockInterview: MockInterview = {
   ],
   details: {
     scored: {
-      title: 'Noté à partir de votre propre matériel',
-      body: 'Les questions comme la notation s’appuient sur le profil et le contexte du poste enregistrés sur votre compte, si bien qu’un entraînement répète le poste que vous visez réellement.',
+      title: 'Évalué sur votre propre profil',
+      body: 'Les questions comme la notation s’appuient sur le profil et le contexte du poste enregistrés sur votre compte, si bien que chaque entraînement porte sur le poste que vous visez réellement.',
     },
     languages: {
       title: 'Les {count} {noun}',
-      body: 'Un seul réglage vaut pour l’assistant en direct comme pour l’entraînement. Le recruteur parle à voix haute dans {voices} d’entre elles ; quand aucune voix n’est disponible, il écrit ses questions, et les relances comme la notation restent les mêmes.',
+      body: 'Un seul réglage vaut pour l’assistant en direct comme pour l’entraînement. Le recruteur parle à voix haute dans {voices} d’entre elles ; quand aucune voix n’est disponible, il écrit ses questions, et les relances comme la notation restent les mêmes.',
     },
     pricing: {
       title: 'Illimité avec un abonnement',
-      body: 'Un abonnement couvre les entretiens d’entraînement et en direct, sans limite. Pendant l’essai gratuit, un entraînement consomme le temps à la minute, et s’il s’épuise, l’entretien s’arrête là et vous recevez quand même votre rapport.',
+      body: 'Un abonnement couvre les entretiens d’entraînement et en direct, sans limite. Pendant l’essai gratuit, un entraînement décompte votre temps gratuit à la minute ; s’il s’épuise, l’entretien s’arrête là et vous recevez quand même votre rapport.',
     },
     report: {
       title: 'Le rapport vous appartient',
       body: 'Exportez-le en DOCX ou Markdown, dans la langue de votre entretien, et rangez-le à côté des notes de vos vrais appels.',
     },
   },
-  cta: 'S’entraîner avant le vrai',
+  cta: 'S’entraîner avant le jour J',
   guide: 'Lire le guide de l’entretien d’entraînement',
   cost: 'Ce que coûte une séance',
 };
