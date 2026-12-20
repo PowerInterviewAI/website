@@ -101,7 +101,7 @@ O app verifica a conexão com os serviços de backend ao abrir e periodicamente 
 ### Nenhuma transcrição aparece {#no-transcription-appearing-at-all}
 
 1. Confirme que a sessão está **em andamento**: a barra de controle mostra **Parar** e um indicador verde **Ouvindo**.
-2. Abra **Opções de áudio** na barra de controle (ícone do microfone) e verifique se o microfone em que você fala está selecionado.
+2. Abra **Opções de áudio** na barra de controle (ícone do microfone) e verifique se o microfone que você usa para falar está selecionado.
 
    ![Opções de áudio: confira se o microfone correto está selecionado](/media/docs/app/audio-options.png)
 
@@ -114,7 +114,7 @@ O app verifica a conexão com os serviços de backend ao abrir e periodicamente 
 A tela de espera avisa quando isso acontece: "Estamos ouvindo você, mas ainda não o entrevistador." A voz do entrevistador é captada pelo loopback de áudio do sistema: tudo o que este computador está tocando é captado automaticamente. Se o canal do entrevistador estiver em silêncio:
 
 1. Confira se a chamada está tocando neste computador e pelo dispositivo de reprodução padrão dele, e não num celular ou num dispositivo secundário.
-2. Verifique o mixer de volume do sistema: o nível de áudio do app de videochamada não deve estar mudo nem em zero.
+2. Verifique o mixer de volume do sistema: o nível de áudio do app de videochamada não deve estar silenciado nem em zero.
 3. No macOS, confira se o **Power Interview AI** está ativado em **Ajustes do Sistema → Privacidade e Segurança → Gravação de Tela e Áudio do Sistema**.
 4. Reinicie a sessão quando conseguir ouvir a chamada.
 
@@ -230,7 +230,7 @@ Se a janela ainda não aparecer, ou se foi minimizada no modo furtivo (que não 
 
 ### Quero apagar os dados da sessão (transcrições e sugestões) {#i-want-to-clear-session-data-transcripts-and-suggestions}
 
-As transcrições e as sugestões ficam só na memória e nunca são gravadas no disco, a menos que você as salve. Pressione **Parar** e escolha **Descartar e ir ao início** na pergunta sobre salvar, e elas são apagadas. Seu perfil, suas credenciais e sua configuração não são afetados.
+As transcrições e as sugestões ficam só na memória e nunca são gravadas no disco, a menos que você as salve. Pressione **Parar** e escolha **Descartar e voltar ao início** na pergunta sobre salvar, e elas são apagadas. Seu perfil, suas credenciais e sua configuração não são afetados.
 
 ### Quero sair e remover os dados da minha conta {#i-want-to-sign-out-and-remove-my-account-data}
 

@@ -127,7 +127,7 @@ O painel Sugestões sob demanda tem as próprias teclas: U e I rolam para baixo 
 
 ## Modo furtivo {#stealth-mode}
 
-Por padrão, a janela do app fica fora das capturas de tela para proteger os dados pessoais que ela mostra. Você pode permitir a captura desativando **Ocultar a janela da captura de tela** em Configurações, e a escolha vale também no modo furtivo. No macOS a proteção é limitada: gravadores mais recentes e alguns apps de reunião ainda conseguem capturar a janela. Essa configuração não muda as regras de uma empresa: use a ajuda ao vivo apenas onde a assistência de IA for permitida.
+Por padrão, a janela do app fica fora das capturas de tela para proteger os dados pessoais que ela mostra. Você pode permitir a captura desativando **Ocultar a janela nas capturas de tela** em Configurações, e a escolha vale também no modo furtivo. No macOS a proteção é limitada: gravadores mais recentes e alguns apps de reunião ainda conseguem capturar a janela. Essa configuração não muda as regras de uma empresa: use a ajuda ao vivo apenas onde a assistência de IA for permitida.
 
 O modo furtivo é sobre **controle do foco**. Ele fica disponível quando uma entrevista ao vivo está em andamento. Quando ativo, a janela vira uma sobreposição que deixa passar cliques e não rouba o foco do seu desafio de programação, da IDE ou da videochamada, e o botão dela na barra de tarefas (o ícone no Dock, no macOS) fica oculto. Você continua com controle total do teclado e do mouse o tempo todo.
 
@@ -219,7 +219,7 @@ A transcrição e as sugestões ficam só na memória até você salvar. Quando 
 - A transcrição completa, com horários e identificação de quem falou
 - As sugestões ao vivo concluídas, com as perguntas que elas respondem (as sugestões sob demanda não entram)
 
-Depois você escolhe onde salvar o arquivo. **Descartar e ir ao início** descarta a entrevista.
+Depois você escolhe onde salvar o arquivo. **Descartar e voltar ao início** descarta a entrevista.
 
 ![Ao pressionar Parar, o app pergunta se você quer salvar a entrevista em Word ou Markdown](/media/docs/app/save-dialog.png)
 

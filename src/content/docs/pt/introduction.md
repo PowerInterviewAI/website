@@ -10,7 +10,7 @@ Ele roda no Windows e no macOS ao lado do Google Meet, Zoom, Microsoft Teams e o
 
 ## O que ele faz {#what-it-does}
 
-**Antes da entrevista**, ele conduz uma simulação. Um entrevistador de IA faz as perguntas em voz alta, escuta enquanto você responde no microfone, faz perguntas de acompanhamento quando uma resposta deixa algo em aberto e devolve um relatório com nota para cada resposta que você deu, com uma versão mais forte de cada uma.
+**Antes da entrevista**, ele conduz uma simulação. Um entrevistador de IA faz as perguntas em voz alta, escuta enquanto você responde no microfone, faz perguntas complementares quando uma resposta deixa algo em aberto e devolve um relatório com nota para cada resposta que você deu, com uma versão melhor de cada uma.
 
 **Durante a entrevista**, ele escuta a conversa, transcreve em tempo real e sugere pontos-chave curtos tirados do seu perfil: seu nome, seu currículo e a descrição da vaga. Em rodadas técnicas que permitam ferramentas de IA, ele também pode ler um problema de programação a partir de uma captura de tela e sugerir uma solução.
 
@@ -26,8 +26,8 @@ O modelo é fornecido para você: não há nada para conectar ou configurar. Con
 
 - Uma entrevista de treino completa dentro do app: o entrevistador de IA **faz as perguntas em voz alta**, escuta suas respostas faladas e dá nota a elas
 - Escolha uma senioridade (de júnior a staff), uma dificuldade e uma duração de 3, 5, 8 ou 12 perguntas; a vaga vem do contexto já salvo na sua conta
-- Perguntas comportamentais, técnicas, situacionais e de encerramento, com até duas perguntas de acompanhamento quando uma resposta deixa algo em aberto
-- Termina com um relatório com nota: uma nota geral com pontos fortes e pontos a melhorar e, depois, cada pergunta avaliada separadamente, com justificativa e uma versão mais forte da sua resposta, exportável em `.docx` ou Markdown
+- Perguntas comportamentais, técnicas, situacionais e de encerramento, com até duas perguntas complementares quando uma resposta deixa algo em aberto
+- Termina com um relatório com nota: uma nota geral com pontos fortes e pontos a melhorar e, depois, cada pergunta avaliada separadamente, com justificativa e uma versão melhor da sua resposta, exportável em `.docx` ou Markdown
 - Funciona em todos os 97 idiomas de entrevista e fala as perguntas em 44 deles; quando um idioma não tem voz, o entrevistador escreve as perguntas
 - Veja o guia de [Entrevista simulada](/docs/mock-interview) para o passo a passo completo
 

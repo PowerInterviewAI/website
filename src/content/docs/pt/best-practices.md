@@ -56,7 +56,7 @@ Faça uma sessão curta de teste alguns minutos antes de a entrevista começar:
 
 - Diga algumas frases e confira se o medidor ao lado de **Ouvindo** na barra de controle se mexe. Suas próprias palavras não aparecem durante a sessão; elas ficam no relatório salvo.
 - Toque neste computador um trecho curto de alguém falando e confira se as palavras aparecem num balão do entrevistador.
-- Se o medidor ficar parado, verifique de novo se o microfone em que você fala está selecionado em **Opções de áudio**. O botão **Testar** ao lado do microfone em **Configurações** mostra um medidor de nível antes de qualquer sessão começar.
+- Se o medidor ficar parado, verifique de novo se o microfone que você usa para falar está selecionado em **Opções de áudio**. O botão **Testar** ao lado do microfone em **Configurações** mostra um medidor de nível antes de qualquer sessão começar.
 
 ![Opções de áudio: confira se o microfone correto está selecionado](/media/docs/app/audio-options.png)
 

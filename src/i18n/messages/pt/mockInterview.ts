@@ -12,7 +12,7 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'O entrevistador fala',
-      body: 'Perguntas comportamentais, técnicas, situacionais e de encerramento, feitas em voz alta no seu idioma de entrevista. Uma resposta rasa gera até duas perguntas de acompanhamento sobre o mesmo tema, do jeito que um entrevistador de verdade insiste.',
+      body: 'Perguntas comportamentais, técnicas, situacionais e de encerramento, feitas em voz alta no seu idioma de entrevista. Uma resposta rasa gera até duas perguntas complementares sobre o mesmo tema, do jeito que um entrevistador de verdade insiste.',
     },
     {
       title: 'Você responde em voz alta',
@@ -20,7 +20,7 @@ export const mockInterview: MockInterview = {
     },
     {
       title: 'Você recebe uma avaliação',
-      body: 'Uma nota geral com pontos fortes e lacunas e, depois, cada pergunta avaliada separadamente, com o motivo da nota e uma versão mais forte da sua resposta.',
+      body: 'Uma nota geral com pontos fortes e lacunas e, depois, cada pergunta avaliada separadamente, com o motivo da nota e uma versão melhor da sua resposta.',
     },
   ],
   details: {
@@ -30,7 +30,7 @@ export const mockInterview: MockInterview = {
     },
     languages: {
       title: 'Todos os {count} {noun}',
-      body: 'Uma configuração vale para o assistente ao vivo e para a simulação. Em {voices} deles o entrevistador fala em voz alta; onde não há voz disponível, ele escreve as perguntas, e as perguntas de acompanhamento e a avaliação não mudam.',
+      body: 'Uma configuração vale para o assistente ao vivo e para a simulação. Em {voices} deles o entrevistador fala em voz alta; onde não há voz disponível, ele escreve as perguntas, e as perguntas complementares e a avaliação não mudam.',
     },
     pricing: {
       title: 'Ilimitada com assinatura',

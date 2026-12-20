@@ -28,7 +28,7 @@ export const howItWorks: HowItWorks = {
   brief: [
     'Crie uma conta grátis e instale o app no Windows ou macOS. Você tem 15 minutos com todos os recursos.',
     'Cole os dois uma única vez. Eles orientam as perguntas, as notas e as sugestões ao vivo.',
-    'Responda em voz alta, encare as perguntas de acompanhamento e receba uma nota e uma versão mais forte de cada resposta.',
+    'Responda em voz alta, encare as perguntas complementares e receba uma nota e uma versão melhor de cada resposta.',
     'Tenha pontos-chave ao lado do Zoom, Google Meet ou Teams, quando a empresa permitir ferramentas de IA.',
   ],
   cta: 'Baixe e experimente',

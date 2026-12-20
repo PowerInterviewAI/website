@@ -51,11 +51,11 @@ A vaga não é pedida, de propósito. O contexto da vaga na sua conta já diz qu
 Cada pergunta segue o mesmo ciclo:
 
 1. **O entrevistador pensa.** A próxima pergunta é escrita a partir do seu perfil, do contexto da vaga, da dificuldade escolhida e de tudo o que já foi perguntado, então duas sessões nunca são iguais.
-2. **Ele fala.** A pergunta é lida em voz alta e aparece na tela no mesmo momento. Seu microfone fica mudo enquanto ela toca, mais um pequeno intervalo por causa do eco do ambiente.
+2. **Ele fala.** A pergunta é lida em voz alta e aparece na tela no mesmo momento. Seu microfone fica silenciado enquanto ela toca, mais um pequeno intervalo por causa do eco do ambiente.
 3. **Você responde em voz alta.** O anel de nível acompanha sua voz e suas palavras aparecem enquanto você fala. Pressione **Terminei** quando acabar ou simplesmente pare de falar: uma pausa de cerca de oito segundos envia a resposta por você, e a linha de status faz uma contagem regressiva antes.
-4. **Ele avalia a resposta e decide.** Ou vem a próxima pergunta, ou uma pergunta de acompanhamento sobre esta.
+4. **Ele avalia a resposta e decide.** Ou vem a próxima pergunta, ou uma pergunta complementar sobre esta.
 
-As perguntas são de quatro tipos, **comportamentais**, **técnicas**, **situacionais** e uma pergunta de **encerramento** que fecha a entrevista, e uma pergunta cuja resposta deixou algo em aberto pode gerar até **duas perguntas de acompanhamento**. É essa a parte que vale treinar: uma pergunta de acompanhamento é o entrevistador dizendo que a primeira resposta não estava completa.
+As perguntas são de quatro tipos, **comportamentais**, **técnicas**, **situacionais** e uma pergunta de **encerramento** que fecha a entrevista, e uma pergunta cuja resposta deixou algo em aberto pode gerar até **duas perguntas complementares**. É essa a parte que vale treinar: uma pergunta complementar é o entrevistador dizendo que a primeira resposta não estava completa.
 
 ### Controles durante a sessão {#controls-during-a-session}
 
@@ -65,7 +65,7 @@ As perguntas são de quatro tipos, **comportamentais**, **técnicas**, **situaci
 | **Sugestões ao vivo** (lâmpada) | Mostra o que o assistente ao vivo teria respondido, num painel ao lado da pergunta. Aparece pouco depois de a pergunta ser feita por inteiro, e só para a pergunta que está na tela. **Ativado por padrão**, e também ajustável em Configurações e na configuração inicial. Desative numa sessão em que o objetivo é montar a sua resposta sem ajuda. |
 | **Só dicas / Frases completas** | Muda a forma como essas sugestões são escritas. O assistente ao vivo usa a mesma configuração.                                                                                                                                                                                                                                                        |
 | **Encerrar entrevista**         | Pede confirmação e depois encerra a sessão. O que foi respondido ainda recebe nota; o resto é descartado.                                                                                                                                                                                                                                             |
-| **Estou pronto**                | Aparece só para uma pergunta que o entrevistador escreveu em vez de falar (veja [Idiomas](#languages)). Sua resposta é gravada a partir do momento em que você pressiona, então dá para ler a pergunta antes.                                                                                                                                         |
+| **Começar a responder**         | Aparece só para uma pergunta que o entrevistador escreveu em vez de falar (veja [Idiomas](#languages)). Sua resposta só começa a ser gravada quando você pressiona, então dá para ler a pergunta antes.                                                                                                                                               |
 
 Uma pergunta seguida de um minuto inteiro de silêncio é registrada como pulada e avaliada como tal, como seria numa entrevista real. Pelo mesmo motivo, não há botão para pular nem para repetir.
 
@@ -88,13 +88,13 @@ O modo furtivo e as capturas de tela não estão disponíveis durante uma entrev
 
 Quando a pergunta de encerramento é respondida, a sessão é avaliada como um todo e o relatório substitui a tela da entrevista.
 
-- **Nota geral**, com um veredito simples ao lado: Excelente, Forte, Em desenvolvimento ou Precisa melhorar.
+- **Nota geral**, com um veredito simples ao lado: Excelente, Muito bom, Em desenvolvimento ou Precisa melhorar.
 - **Pontos fortes** e **pontos a melhorar**, tirados da sessão e não do seu currículo.
-- **Cada pergunta avaliada separadamente**: sua resposta como foi transcrita, a nota, por que ela ficou onde ficou e uma versão mais forte da resposta que você deu.
+- **Cada pergunta avaliada separadamente**: sua resposta como foi transcrita, a nota, por que ela ficou onde ficou e uma versão melhor da resposta que você deu.
 
 Escolha **Salvar como Word** (.docx) ou **Salvar como Markdown** (.md) para guardá-lo: o relatório fica só na memória até você salvar, e o app pergunta antes de descartar um relatório não salvo. O relatório é escrito no idioma em que você fez a entrevista, títulos incluídos, então ele fica junto com as exportações das suas chamadas reais.
 
-No relatório, **Treinar de novo** inicia outra rodada com a mesma configuração, e **Concluído** volta para a tela inicial.
+No relatório, **Treinar de novo** inicia outra rodada com a mesma configuração, e **Concluir** volta para a tela inicial.
 
 ---
 
@@ -111,7 +111,7 @@ No teste grátis, uma entrevista simulada consome o tempo grátis minuto a minut
 | 8 perguntas  | 20 minutos    |
 | 12 perguntas | 30 minutos    |
 
-São estimativas: respostas longas e perguntas de acompanhamento deixam a sessão mais longa. A janela de configuração mostra a estimativa e quantos minutos o seu tempo grátis cobre. Os 15 minutos grátis cobrem uma sessão completa de 5 perguntas.
+São estimativas: respostas longas e perguntas complementares deixam a sessão mais longa. A janela de configuração mostra a estimativa e quantos minutos o seu tempo grátis cobre. Os 15 minutos grátis cobrem uma sessão completa de 5 perguntas.
 
 No teste grátis, você precisa de pelo menos um minuto restante para começar. O app avisa quando faltam cerca de cinco minutos e um minuto e, se o tempo acabar no meio da entrevista, a sessão termina ali, guarda a resposta que você estava dando e ainda gera o seu relatório.
 
@@ -121,16 +121,16 @@ No teste grátis, você precisa de pelo menos um minuto restante para começar. 
 
 Uma entrevista simulada funciona em qualquer um dos 97 idiomas de entrevista, escolhido com a mesma configuração de uma sessão ao vivo. O entrevistador fala as perguntas em 44 deles.
 
-Um idioma marcado como **só texto** na janela de configuração não tem voz disponível. O entrevistador escreve as perguntas em vez de falá-las, o controle **Estou pronto** faz as vezes do fim do áudio, e todo o resto (transcrição, perguntas de acompanhamento, avaliação, relatório) continua igual.
+Um idioma marcado como **só texto** na janela de configuração não tem voz disponível. O entrevistador escreve as perguntas em vez de falá-las, o controle **Começar a responder** faz as vezes do fim do áudio, e todo o resto (transcrição, perguntas complementares, avaliação, relatório) continua igual.
 
 ---
 
 ## Como aproveitar ao máximo {#getting-the-most-out-of-it}
 
 - **Responda em voz alta e por completo.** Uma sessão simulada é avaliada pelo que você disse, não pelo que quis dizer. Ensaiar na cabeça não treina nada do que a entrevista vai pedir.
-- **Trate a pergunta de acompanhamento como o sinal que ela é.** Ela significa que a resposta deixou algo em aberto. Repare no que o entrevistador pergunta duas vezes.
+- **Trate a pergunta complementar como o sinal que ela é.** Ela significa que a resposta deixou algo em aberto. Repare no que o entrevistador pergunta duas vezes.
 - **Repita a mesma configuração.** As perguntas são geradas do zero a cada vez, então uma segunda sessão com a mesma senioridade e dificuldade traz material novo, não uma releitura.
-- **Leia a resposta mais forte e depois diga em voz alta.** A diferença entre a sua e ela é o treino.
+- **Leia a resposta melhor e depois diga em voz alta.** A diferença entre a sua e ela é o treino.
 - **Desative as sugestões ao vivo numa sessão.** Elas vêm ativadas por padrão; desative pela barra da sessão quando o exercício for produzir a sua própria resposta, e não compará-la com a do assistente.
 
 ---

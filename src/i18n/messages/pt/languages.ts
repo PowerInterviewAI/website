@@ -11,6 +11,6 @@ export const languages: Languages = {
   spokenAria: 'As perguntas simuladas são faladas em voz alta',
   writtenAria: 'As perguntas simuladas são escritas',
   showWritten: 'Mostrar os outros {written} idiomas',
-  note: 'Num idioma sem voz disponível, a entrevista simulada é completa, não reduzida: o entrevistador escreve as perguntas em vez de falar, e as perguntas de acompanhamento, a avaliação e o relatório exportado não mudam. Árabe, hebraico, persa, urdu e os demais idiomas escritos da direita para a esquerda aparecem nesse sentido em todo o app.',
+  note: 'Num idioma sem voz disponível, a entrevista simulada é completa, não reduzida: o entrevistador escreve as perguntas em vez de falar, e as perguntas complementares, a avaliação e o relatório exportado não mudam. Árabe, hebraico, persa, urdu e os demais idiomas escritos da direita para a esquerda aparecem nesse sentido em todo o app.',
   link: 'Mais sobre a entrevista simulada',
 };

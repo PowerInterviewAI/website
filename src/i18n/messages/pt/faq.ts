@@ -24,7 +24,7 @@ export const faq: Faq = {
       question: 'Posso treinar com uma entrevista simulada?',
       category: 'product',
       answer:
-        'Sim, e ela acontece dentro do app, sem mandar você para outra ferramenta. Escolha uma senioridade, uma dificuldade e uma duração de 3, 5, 8 ou 12 perguntas, e um entrevistador de IA faz as perguntas em voz alta no seu idioma de entrevista, aprofunda com até duas perguntas de acompanhamento quando a resposta deixa algo em aberto e escuta enquanto você responde no microfone. As perguntas e a avaliação usam o currículo e a descrição da vaga já salvos na sua conta. No final você recebe uma nota geral com pontos fortes e lacunas, além de cada pergunta avaliada separadamente com justificativa e uma versão mais forte da sua resposta, exportável em DOCX ou Markdown.',
+        'Sim, e ela acontece dentro do app, sem mandar você para outra ferramenta. Escolha uma senioridade, uma dificuldade e uma duração de 3, 5, 8 ou 12 perguntas, e um entrevistador de IA faz as perguntas em voz alta no seu idioma de entrevista, aprofunda com até duas perguntas complementares quando a resposta deixa algo em aberto e escuta enquanto você responde no microfone. As perguntas e a avaliação usam o currículo e a descrição da vaga já salvos na sua conta. No final você recebe uma nota geral com pontos fortes e lacunas, além de cada pergunta avaliada separadamente com justificativa e uma versão melhor da sua resposta, exportável em DOCX ou Markdown.',
     },
     {
       question: 'Como funciona a proteção da privacidade?',

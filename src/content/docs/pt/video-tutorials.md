@@ -44,7 +44,7 @@ As sugestões sob demanda não servem só para código. Um diagrama de system de
 
 ## 7. A entrevista simulada e o relatório {#7-the-mock-interview-and-its-report}
 
-Configure uma sessão de treino, responda em voz alta às perguntas faladas e leia o relatório com nota: uma nota geral, pontos fortes, pontos a melhorar e uma resposta mais forte para cada pergunta. (2 minutos)
+Configure uma sessão de treino, responda em voz alta às perguntas faladas e leia o relatório com nota: uma nota geral, pontos fortes, pontos a melhorar e uma resposta melhor para cada pergunta. (2 minutos)
 
 ![Tutorial 7: uma entrevista simulada da configuração ao relatório com nota](/media/tutorials/07-mock-interview.mp4)
 

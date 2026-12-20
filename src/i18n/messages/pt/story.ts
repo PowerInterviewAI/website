@@ -5,7 +5,7 @@ export const story: Story = {
     eyebrow: 'Entrevista simulada',
     title: 'Ouça como soa uma resposta melhor',
     description:
-      'Responda em voz alta. O relatório mostra por que sua resposta recebeu aquela nota e escreve uma versão mais forte a partir da sua própria experiência.',
+      'Responda em voz alta. O relatório mostra por que sua resposta recebeu aquela nota e escreve uma versão melhor a partir da sua própria experiência.',
     question: 'Conte sobre uma vez em que você lidou com um prazo difícil.',
     weakLabel: 'Sua primeira tentativa',
     strongLabel: 'Resposta melhorada',
@@ -16,7 +16,7 @@ export const story: Story = {
     replay: 'Repetir',
     points: [
       'Nota pergunta por pergunta',
-      'Acompanhamento em respostas rasas',
+      'Perguntas complementares em respostas rasas',
       'Exportação em DOCX ou Markdown',
     ],
   },
@@ -39,7 +39,7 @@ export const story: Story = {
       body: 'Um entrevistador de IA faz as perguntas em voz alta, insiste nas respostas rasas e dá nota a cada uma.',
       points: [
         'Perguntas escritas para o seu cargo e senioridade',
-        'Até duas perguntas de acompanhamento por pergunta',
+        'Até duas perguntas complementares por pergunta',
         'Um relatório com nota e uma resposta melhor para cada uma',
       ],
       link: 'Como funciona a entrevista simulada',

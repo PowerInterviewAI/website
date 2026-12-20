@@ -89,8 +89,8 @@ export const meta: Meta = {
     softwareDescription:
       'Coach de entrevistas com IA e ferramenta de anotações de reuniões focados em privacidade, com dois recursos: entrevistas simuladas faladas com relatório de avaliação e, depois, transcrição em tempo real e sugestões de IA ao vivo no Zoom, Google Meet e Microsoft Teams. Feito a partir do seu próprio currículo e da descrição da vaga, então serve para qualquer cargo, com ajuda opcional em desafios de código para etapas técnicas.',
     featureList: [
-      'Entrevista simulada: um entrevistador de IA que fala as perguntas e faz perguntas de acompanhamento',
-      'Entrevista simulada: cada resposta avaliada, com uma versão mais forte e exportação em DOCX ou Markdown',
+      'Entrevista simulada: um entrevistador de IA que fala as perguntas e faz perguntas complementares',
+      'Entrevista simulada: cada resposta avaliada, com uma versão melhor e exportação em DOCX ou Markdown',
       'Entrevista ao vivo: transcrição em dois canais com indicação de quem fala',
       'Entrevista ao vivo: sugestões de resposta com IA baseadas no seu currículo e na descrição da vaga',
       'Entrevista ao vivo: ajuda opcional com código a partir de capturas para etapas técnicas',
