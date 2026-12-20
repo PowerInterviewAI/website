@@ -12,7 +12,7 @@ Ele roda no Windows e no macOS ao lado do Google Meet, Zoom, Microsoft Teams e o
 
 **Antes da entrevista**, ele conduz uma simulação. Um entrevistador de IA faz as perguntas em voz alta, escuta enquanto você responde no microfone, faz perguntas de acompanhamento quando uma resposta deixa algo em aberto e devolve um relatório com nota para cada resposta que você deu, com uma versão mais forte de cada uma.
 
-**Durante a entrevista**, ele escuta a conversa, transcreve em tempo real e sugere pontos de fala curtos tirados do seu perfil: seu nome, seu currículo e a descrição da vaga. Em rodadas técnicas que permitem ferramentas de IA, ele também pode ler um problema de programação a partir de uma captura de tela e sugerir uma solução.
+**Durante a entrevista**, ele escuta a conversa, transcreve em tempo real e sugere pontos-chave curtos tirados do seu perfil: seu nome, seu currículo e a descrição da vaga. Em rodadas técnicas que permitam ferramentas de IA, ele também pode ler um problema de programação a partir de uma captura de tela e sugerir uma solução.
 
 As duas etapas usam o mesmo perfil, então tanto as perguntas que você treina quanto as sugestões que você vê na chamada são sobre a vaga para a qual você está realmente concorrendo.
 
@@ -45,7 +45,7 @@ O modelo é fornecido para você: não há nada para conectar ou configurar. Con
 - **97 idiomas**, com busca na barra de controle
 - Uma única configuração define as três coisas: o modelo de fala que transcreve a chamada, o idioma em que chegam suas sugestões e o idioma do relatório exportado
 - Pode ser trocado **no meio da entrevista**: as sugestões mudam na hora e a transcrição reconecta no novo idioma
-- Árabe, hebraico, persa, urdu e as outras escritas da direita para a esquerda aparecem da direita para a esquerda em todo o app, inclusive em respostas técnicas que misturam escritas
+- Árabe, hebraico, persa, urdu e os demais idiomas escritos da direita para a esquerda aparecem nesse sentido em todo o app, inclusive em respostas técnicas que misturam sistemas de escrita
 
 ### Sugestões de resposta com IA {#ai-reply-suggestions}
 
@@ -79,7 +79,7 @@ O modelo é fornecido para você: não há nada para conectar ou configurar. Con
 
 ### Planos e pagamentos {#plans-payments}
 
-- 15 minutos grátis para toda conta nova, no modelo Lite com todos os recursos, consumidos por minuto em sessões ao vivo e simuladas
+- 15 minutos grátis para toda conta nova, no modelo Lite com todos os recursos, consumidos minuto a minuto em sessões ao vivo e simuladas
 - Uma assinatura, de US$ 25 por mês, US$ 60 por trimestre ou US$ 180 por ano, deixa todas as sessões ilimitadas no modelo Max
 - Os passes são pré-pagos em criptomoedas e nunca renovam sozinhos
 - Seu plano e a data de término, ou o tempo grátis restante, aparecem ao vivo dentro do app
@@ -120,7 +120,7 @@ O Power Interview AI tem três camadas, duas no seu computador e uma na nuvem:
 | Runtime desktop     | Electron                      | Interface, captura de áudio local e integração com o sistema |
 | Serviços de backend | Nuvem (separada)              | Transcrição e sugestões com IA                               |
 
-O cliente desktop se comunica com os serviços na nuvem por canais seguros. Durante uma sessão, o áudio é transmitido ao backend para transcrição, a transcrição vai junto com cada pedido de sugestão e as capturas de tela são enviadas quando você as tira. O áudio e as transcrições não são guardados nos nossos servidores; as capturas ficam guardadas temporariamente e são excluídas automaticamente em até seis horas. A configuração da sua entrevista (nome completo, perfil/currículo, contexto) fica salva na sua conta, para estar disponível em todos os dispositivos em que você entrar.
+O cliente para desktop se comunica com os serviços na nuvem por canais seguros. Durante uma sessão, o áudio é transmitido ao backend para transcrição, a transcrição vai junto com cada pedido de sugestão e as capturas de tela são enviadas quando você as tira. O áudio e as transcrições não são guardados nos nossos servidores; as capturas ficam guardadas temporariamente e são excluídas automaticamente em até seis horas. A configuração da sua entrevista (nome completo, perfil/currículo, contexto) fica salva na sua conta, para estar disponível em todos os dispositivos em que você entrar.
 
 ---
 
@@ -136,6 +136,6 @@ O cliente desktop se comunica com os serviços na nuvem por canais seguros. Dura
 
 Antes de começar, confira se você tem:
 
-- Uma conta do Power Interview AI (crie no aplicativo ou no site)
+- Uma conta do Power Interview AI (crie no app ou no site)
 - Um PC com Windows 10/11 ou um Mac com macOS 14.4 ou posterior (Apple Silicon ou Intel)
 - Um microfone funcionando

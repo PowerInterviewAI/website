@@ -3,7 +3,7 @@ import type { Hero } from '../en/hero';
 export const hero: Hero = {
   title: 'Pratique a entrevista. Tenha apoio na de verdade.',
   subtitle:
-    'Ensaie em voz alta com um entrevistador de IA que dá nota a cada resposta e, na chamada real, tenha transcrição e pontos-chave ao vivo ao lado do Zoom, Meet ou Teams. Qualquer trabalho, no seu idioma.',
+    'Ensaie em voz alta com um entrevistador de IA que dá nota a cada resposta e, na chamada real, conte com transcrição e pontos-chave ao vivo ao lado do Zoom, Meet ou Teams. Qualquer trabalho, no seu idioma.',
   free: '15 minutos grátis',
   noCard: 'Sem cartão de crédito',
 
@@ -11,7 +11,7 @@ export const hero: Hero = {
     platformsLabel: 'Plataformas',
     platforms: 'Windows e macOS',
     languagesLabel: 'Idiomas de entrevista',
-    voices: '{voices} idiomas com voz',
+    voices: '{voices} idiomas falados em voz alta',
     rolesLabel: 'Cargos',
     roles: 'Qualquer cargo, não só tecnologia',
     privacyLabel: 'Privacidade',
@@ -105,7 +105,7 @@ export const hero: Hero = {
     copy: 'Copiar o comando de instalação',
     copied: 'Copiado',
     versionAgnostic:
-      'Mostrando o comando independente de versão: a versão é buscada na hora da instalação.',
+      'Este é o comando que serve para qualquer versão: a mais recente é buscada na hora da instalação.',
     windowsInstaller: 'Instalador para Windows',
     latestRelease: 'versão mais recente',
     macArm: 'macOS - Apple Silicon',

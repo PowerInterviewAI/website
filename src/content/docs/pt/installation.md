@@ -58,7 +58,7 @@ Uma sessão ao vivo no macOS precisa de três permissões. O app as verifica qua
 - **Gravação de tela**, para as sugestões de código a partir de uma captura de tela e para o som da chamada. O macOS aplica essa permissão depois que você reinicia o app.
 - **Áudio do sistema**, para ouvir o entrevistador. Clique em **Conceder acesso**: o app toca um som curto e baixo e tenta ouvi-lo. Se o macOS perguntar, permita o acesso.
 
-![As três permissões do macOS, com o Áudio do sistema ainda por conceder](/media/docs/macos/permissions.jpg)
+![As três permissões do macOS, com o Áudio do sistema ainda não concedido](/media/docs/macos/permissions.jpg)
 
 Quando as três mostrarem **Acesso concedido**, clique em **Começar**. Se alguma não mostrar, veja [Permissões no macOS](/docs/troubleshooting#macos-permissions).
 

@@ -40,9 +40,9 @@ export const docs: Docs = {
   code: { copy: 'Copiar o código', copied: 'Copiado' },
   help: {
     updated: 'Última atualização: {date}',
-    title: 'Ainda com dúvidas?',
-    body: 'Conte o que aconteceu e qual versão você usa. Vamos ajudar a resolver.',
-    email: 'Escrever ao suporte',
+    title: 'Ainda precisa de ajuda?',
+    body: 'Conte o que aconteceu e qual versão você usa. A gente ajuda a resolver.',
+    email: 'Enviar e-mail ao suporte',
     discord: 'Perguntar no Discord',
   },
   pager: {
@@ -59,7 +59,7 @@ export const docs: Docs = {
   },
   notFound: {
     heading: 'Esta página não está na documentação',
-    body: 'O guia que você procura não existe ou foi renomeado. Comece pelo índice da documentação ou escolha um destes.',
+    body: 'O guia que você procura não existe ou mudou de nome. Comece pelo índice da documentação ou escolha um destes.',
     all: 'Toda a documentação',
     home: 'Voltar ao início',
   },

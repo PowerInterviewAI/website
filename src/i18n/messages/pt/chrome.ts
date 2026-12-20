@@ -7,7 +7,7 @@ export const chrome: Chrome = {
     howItWorks: 'Como funciona',
     languages: 'Idiomas',
     pricing: 'Preços',
-    faq: 'Perguntas',
+    faq: 'FAQ',
     team: 'Equipe',
     docs: 'Documentação',
   },
@@ -59,7 +59,7 @@ export const chrome: Chrome = {
     contact: 'Contato',
     email: 'E-mail',
     rights: 'Todos os direitos reservados.',
-    madeTo: 'Feito para ajudar você a arrasar nas entrevistas protegendo a sua privacidade.',
+    madeTo: 'Feito para ajudar você a arrasar nas entrevistas, sem abrir mão da sua privacidade.',
   },
   englishOnly: {
     text: 'Por enquanto, esta página só está disponível em inglês.',

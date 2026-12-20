@@ -82,7 +82,7 @@ Uma única captura de um enunciado longo costuma deixar de fora detalhes importa
 
 Pressione `Ctrl+Shift+F9` para cada captura e depois `Ctrl+Shift+F11` para enviar (use `Ctrl+Shift+F10` para limpar as capturas se errar).
 
-Para um acompanhamento, como um teste que falha ou uma nova restrição, capture só a parte nova e envie: as capturas anteriores da sessão vão junto (até 12 imagens no total). Pressione `Ctrl+Shift+F10` antes de passar para outro problema, para o antigo não se misturar.
+Para uma pergunta de acompanhamento, como um teste que falha ou uma nova restrição, capture só a parte nova e envie: as capturas anteriores da sessão vão junto (até 12 imagens no total). Pressione `Ctrl+Shift+F10` antes de passar para outro problema, para o antigo não se misturar.
 
 ---
 
@@ -150,4 +150,4 @@ Use com responsabilidade:
 
 - As sugestões da IA são um ponto de partida: adapte-as com suas próprias palavras. Repetir uma sugestão palavra por palavra pode soar artificial.
 - Siga as regras de entrevista de cada empresa. Se a assistência de IA for proibida, ou se usá-la sem avisar apresentar o seu trabalho de forma enganosa, não use a ajuda ao vivo nem as sugestões de código.
-- Garanta que o seu uso respeita os termos de serviço da plataforma que hospeda a entrevista e as leis aplicáveis no seu local.
+- Garanta que o seu uso respeite os termos de serviço da plataforma que hospeda a entrevista e as leis aplicáveis no seu local.

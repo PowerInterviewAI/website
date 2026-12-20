@@ -67,7 +67,7 @@ O botão mostra um indicador de carregamento enquanto a reconexão acontece. Se 
 
 ### Idiomas da direita para a esquerda {#right-to-left-languages}
 
-Árabe, hebraico, persa, urdu e as outras escritas da direita para a esquerda aparecem da direita para a esquerda nas perguntas, nas sugestões e no relatório exportado. A pontuação fica no lado certo da frase, e respostas que misturam escritas (uma explicação em hebraico em torno do nome de um produto em alfabeto latino, por exemplo) mantêm a ordem. Os blocos de código continuam da esquerda para a direita, porque código é escrito da esquerda para a direita em qualquer idioma.
+Árabe, hebraico, persa, urdu e os demais idiomas escritos da direita para a esquerda aparecem nesse sentido nas perguntas, nas sugestões e no relatório exportado. A pontuação fica no lado certo da frase, e respostas que misturam sistemas de escrita (uma explicação em hebraico em torno do nome de um produto em alfabeto latino, por exemplo) mantêm a ordem. Os blocos de código continuam da esquerda para a direita, porque código é escrito da esquerda para a direita em qualquer idioma.
 
 ### A interface do próprio app {#the-apps-own-interface}
 
@@ -99,7 +99,7 @@ Você pode usar o teclado para rolar o conteúdo das sugestões de resposta sem 
 
 ## Sugestões de código com IA {#ai-code-suggestions}
 
-Para praticar programação e em entrevistas técnicas que permitem ferramentas de IA, o Power Interview AI pode analisar sua tela e sugerir soluções. Muitas avaliações de programação proíbem ajuda externa, então verifique as regras antes de usar numa entrevista real.
+Para praticar programação e em entrevistas técnicas que permitam ferramentas de IA, o Power Interview AI pode analisar sua tela e sugerir soluções. Muitas avaliações de programação proíbem ajuda externa, então verifique as regras antes de usar numa entrevista real.
 
 ### Fluxo de trabalho {#workflow}
 

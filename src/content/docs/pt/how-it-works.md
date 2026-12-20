@@ -8,7 +8,7 @@ Como o Power Interview AI funciona por dentro: o que roda no seu computador, o q
 
 O Power Interview AI tem três camadas:
 
-1. **App desktop**: interface, controles da sessão, configurações e estado local
+1. **App para desktop**: interface, controles da sessão, configurações e estado local
 2. **Runtime local**: captura de áudio e integrações com o sistema operacional
 3. **Serviços na nuvem**: transcrição, inferência do LLM e APIs de conta e pagamento
 
@@ -22,9 +22,9 @@ Juntas, essas camadas oferecem transcrição com baixa latência, sugestões tra
 
 ---
 
-## App desktop {#desktop-app}
+## App para desktop {#desktop-app}
 
-O app desktop é construído com Electron + React e inclui:
+O app para desktop é construído com Electron + React e inclui:
 
 - Autenticação e gerenciamento da conta
 - Armazenamento da configuração (perfil, currículo, contexto, preferências)
@@ -70,7 +70,7 @@ Uma [entrevista simulada](/docs/mock-interview) reaproveita as camadas de transc
 - **Um canal, não dois.** Não há chamada para captar, então o app nunca abre o canal de loopback. Só o seu microfone é transcrito.
 - **A fala do entrevistador é gerada e depois falada.** A próxima pergunta é escrita a partir do seu perfil, do contexto da vaga, da configuração escolhida e das perguntas já feitas, depois sintetizada em voz e transmitida de volta em partes. Seu microfone fica bloqueado enquanto ela toca, mais um pequeno intervalo por causa do eco do ambiente, para que a pergunta não seja transcrita como parte da sua resposta.
 - **A sua fala é transcrita e avaliada.** Quando você envia uma resposta, ou uma pausa longa o bastante a envia por você, a fala é avaliada, e o entrevistador faz uma pergunta de acompanhamento sobre a mesma pergunta ou passa para a próxima.
-- **O relatório é uma passada final pela sessão inteira.** Todas as perguntas e respostas são avaliadas juntas no final, e é por isso que leva um momento e por que sair antes avalia só o que foi respondido.
+- **O relatório é uma passada final pela sessão inteira.** Todas as perguntas e respostas são avaliadas juntas no final, e é por isso que ele leva um momento e que sair antes avalia só o que foi respondido.
 
 Quando o idioma da entrevista não tem voz disponível, a síntese é totalmente pulada: a pergunta é escrita em vez de falada e a sessão vai direto para a escuta.
 
@@ -105,4 +105,4 @@ O conteúdo da transcrição e das sugestões da sessão fica na memória enquan
 
 Toda conta começa com 15 minutos grátis no modelo Lite, com todos os recursos. Uma assinatura, de US$ 25 por um mês, US$ 60 por um trimestre (US$ 20 por mês) ou US$ 180 por um ano (US$ 15 por mês), dá entrevistas ao vivo e simuladas ilimitadas no modelo Max. Os passes são pré-pagos em criptomoedas e nunca renovam sozinhos; comprar outro enquanto um está ativo soma o tempo dele depois da data de término atual.
 
-No teste grátis, as sessões ao vivo e simuladas consomem o tempo por minuto, da primeira palavra até o fim da sessão. Qualquer sessão precisa de pelo menos um minuto de tempo grátis para começar, o app avisa quando faltam cinco minutos e um minuto, e uma sessão para quando o tempo grátis acaba; uma entrevista simulada ainda entrega o relatório. Assinantes nunca têm o tempo medido.
+No teste grátis, as sessões ao vivo e simuladas consomem o tempo grátis minuto a minuto, da primeira palavra até o fim da sessão. Qualquer sessão precisa de pelo menos um minuto de tempo grátis para começar, o app avisa quando faltam cinco minutos e um minuto, e uma sessão para quando o tempo grátis acaba; uma entrevista simulada ainda entrega o relatório. O tempo dos assinantes nunca é contado.

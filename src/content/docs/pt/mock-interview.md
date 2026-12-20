@@ -102,7 +102,7 @@ No relatório, **Treinar de novo** inicia outra rodada com a mesma configuraçã
 
 Com uma assinatura (US$ 25 por mês, US$ 60 por trimestre ou US$ 180 por ano), as entrevistas simuladas são **ilimitadas**: faça quantas quiser.
 
-No teste grátis, uma entrevista simulada consome o tempo grátis por minuto, como uma sessão ao vivo, da primeira pergunta até o relatório:
+No teste grátis, uma entrevista simulada consome o tempo grátis minuto a minuto, como uma sessão ao vivo, da primeira pergunta até o relatório:
 
 | Duração      | Costuma levar |
 | ------------ | ------------- |
@@ -128,7 +128,7 @@ Um idioma marcado como **só texto** na janela de configuração não tem voz di
 ## Como aproveitar ao máximo {#getting-the-most-out-of-it}
 
 - **Responda em voz alta e por completo.** Uma sessão simulada é avaliada pelo que você disse, não pelo que quis dizer. Ensaiar na cabeça não treina nada do que a entrevista vai pedir.
-- **Trate a pergunta de acompanhamento como o sinal que ela é.** Ela significa que a resposta deixou algo em aberto. Repare no que perguntam duas vezes para você.
+- **Trate a pergunta de acompanhamento como o sinal que ela é.** Ela significa que a resposta deixou algo em aberto. Repare no que o entrevistador pergunta duas vezes.
 - **Repita a mesma configuração.** As perguntas são geradas do zero a cada vez, então uma segunda sessão com a mesma senioridade e dificuldade traz material novo, não uma releitura.
 - **Leia a resposta mais forte e depois diga em voz alta.** A diferença entre a sua e ela é o treino.
 - **Desative as sugestões ao vivo numa sessão.** Elas vêm ativadas por padrão; desative pela barra da sessão quando o exercício for produzir a sua própria resposta, e não compará-la com a do assistente.

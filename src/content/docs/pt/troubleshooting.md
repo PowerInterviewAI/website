@@ -16,7 +16,7 @@ Soluções para problemas comuns do Power Interview AI: erros ao abrir o app e a
 **Possíveis causas e soluções:**
 
 - **Runtime ausente**: confira se você está numa versão compatível do sistema operacional (Windows 10/11 ou macOS 14.4+).
-- **Antivírus bloqueando**: alguns antivírus colocam em quarentena os executáveis de apps desktop. Adicione a pasta de instalação do Power Interview AI à lista de exceções do antivírus e tente abrir de novo.
+- **Antivírus bloqueando**: alguns antivírus colocam em quarentena os executáveis de apps para desktop. Adicione a pasta de instalação do Power Interview AI à lista de exceções do antivírus e tente abrir de novo.
 - **Instalação corrompida**: desinstale o app, apague os arquivos que sobrarem em `%AppData%\power-interview-ai` e instale de novo.
 
 ### O app abre, mas mostra uma tela branca {#the-app-opens-but-shows-a-blank-white-screen}
@@ -189,7 +189,7 @@ Se o dispositivo que você escolheu não pôde ser aberto (desconectado, em uso 
 
 ### A sugestão de código está errada ou não resolve o problema {#code-suggestion-is-incorrect-or-does-not-address-the-problem}
 
-- Tire capturas adicionais que incluam casos extremos, restrições ou exemplos de entrada e saída (`Ctrl+Shift+F9` para cada uma).
+- Tire capturas adicionais que incluam casos de borda, restrições ou exemplos de entrada e saída (`Ctrl+Shift+F9` para cada uma).
 - Limpe o conjunto anterior de capturas (`Ctrl+Shift+F10`) antes de capturar imagens de um problema novo.
 - Dê zoom na parte relevante do problema antes de capturar, para o modelo receber o texto em resolução maior.
 

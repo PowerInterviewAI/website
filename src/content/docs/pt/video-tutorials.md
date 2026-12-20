@@ -1,6 +1,6 @@
 # Tutoriais em vídeo {#video-tutorials}
 
-Doze passo a passos narrados do app desktop, gravados no app real com uma conta de exemplo: dez em inglês e a entrevista ao vivo também em espanhol e em japonês.
+Doze tutoriais narrados do app para desktop, gravados no app real com uma conta de exemplo: dez em inglês e a entrevista ao vivo também em espanhol e em japonês.
 
 Cada um começa na tela inicial e mostra cada etapa e cada atalho enquanto é narrado, com legendas. Assista na ordem para o tour completo ou vá direto à parte de que você precisa.
 
@@ -26,7 +26,7 @@ Inicie uma sessão ao vivo, veja cada pergunta do entrevistador aparecer enquant
 
 ## 4. Salvar uma entrevista {#4-saving-an-interview}
 
-Nada é gravado no disco até você salvar. **Parar** oferece Word ou Markdown, e o relatório em Word traz um resumo, a transcrição completa das duas pessoas e as respostas sugeridas. (1 minuto)
+Nada é gravado no disco até você salvar. **Parar** oferece Word ou Markdown, e o relatório em Word traz um resumo, a transcrição completa dos dois lados e as respostas sugeridas. (1 minuto)
 
 ![Tutorial 4: salvar uma entrevista ao vivo como relatório em Word](/media/tutorials/04-saving-an-interview.mp4)
 

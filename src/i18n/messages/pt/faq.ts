@@ -1,7 +1,7 @@
 import type { Faq } from '../en/faq';
 
 export const faq: Faq = {
-  eyebrow: 'Perguntas frequentes',
+  eyebrow: 'FAQ',
   seeAll: 'Ver todas as perguntas',
   title: 'Perguntas frequentes',
   description: 'Tudo o que vale saber antes de instalar.',
@@ -18,19 +18,19 @@ export const faq: Faq = {
       question: 'É legal usar o Power Interview AI?',
       category: 'gettingStarted',
       answer:
-        'O Power Interview AI foi feito para fins legítimos de estudo e preparação para entrevistas. Mesmo assim, é sua responsabilidade garantir que o seu uso respeita as leis aplicáveis e os termos de serviço das plataformas que você usa. Use sempre de forma ética e legal.',
+        'O Power Interview AI foi feito para fins legítimos de estudo e preparação para entrevistas. Mesmo assim, é sua responsabilidade garantir que o seu uso respeite as leis aplicáveis e os termos das plataformas que você usa. Use sempre de forma ética e legal.',
     },
     {
       question: 'Posso treinar com uma entrevista simulada?',
       category: 'product',
       answer:
-        'Sim, e ela acontece dentro do app, sem mandar você para outra ferramenta. Escolha uma senioridade, uma dificuldade e uma duração de 3, 5, 8 ou 12 perguntas, e um entrevistador de IA faz as perguntas em voz alta no seu idioma de entrevista, aprofunda com até duas perguntas de acompanhamento quando a resposta deixa algo em aberto e escuta enquanto você responde no microfone. Perguntas e avaliação usam o currículo e a descrição da vaga já salvos na sua conta. No final você recebe uma nota geral com pontos fortes e lacunas, além de cada pergunta avaliada separadamente com justificativa e uma versão mais forte da sua resposta, exportável em DOCX ou Markdown.',
+        'Sim, e ela acontece dentro do app, sem mandar você para outra ferramenta. Escolha uma senioridade, uma dificuldade e uma duração de 3, 5, 8 ou 12 perguntas, e um entrevistador de IA faz as perguntas em voz alta no seu idioma de entrevista, aprofunda com até duas perguntas de acompanhamento quando a resposta deixa algo em aberto e escuta enquanto você responde no microfone. As perguntas e a avaliação usam o currículo e a descrição da vaga já salvos na sua conta. No final você recebe uma nota geral com pontos fortes e lacunas, além de cada pergunta avaliada separadamente com justificativa e uma versão mais forte da sua resposta, exportável em DOCX ou Markdown.',
     },
     {
       question: 'Como funciona a proteção da privacidade?',
       category: 'privacy',
       answer:
-        'A configuração da sua entrevista (nome completo, perfil/currículo e contexto) fica salva na sua conta para acompanhar você em todos os dispositivos. Durante uma sessão, o áudio é transmitido aos nossos serviços para transcrição, e a transcrição e o seu perfil são usados para escrever cada sugestão. As capturas são enviadas quando você as faz e excluídas em até seis horas. O áudio e as transcrições nunca são guardados nos nossos servidores. Seu token de sessão e as configurações do dispositivo ficam na sua máquina. Nunca vendemos suas informações pessoais.',
+        'A configuração da sua entrevista (nome completo, perfil/currículo e contexto) fica salva na sua conta para acompanhar você em todos os dispositivos. Durante uma sessão, o áudio é transmitido aos nossos serviços para transcrição, e a transcrição e o seu perfil são usados para escrever cada sugestão. As capturas de tela são enviadas no momento em que você as tira e excluídas em até seis horas. O áudio e as transcrições nunca são guardados nos nossos servidores. Seu token de sessão e as configurações do dispositivo ficam no seu computador. Nunca vendemos suas informações pessoais.',
     },
     {
       question: 'Qual modelo de IA gera as sugestões?',
@@ -48,7 +48,7 @@ export const faq: Faq = {
       question: 'Em quais idiomas posso fazer entrevistas?',
       category: 'product',
       answer:
-        'Em 97, do inglês, espanhol, chinês e hindi ao cantonês, suaíli, persa e tâmil. A lista completa está na seção Idiomas da página inicial, e o seletor de idioma do app tem busca. Em 44 deles o entrevistador simulado fala em voz alta, e nos demais escreve as perguntas. Uma única configuração define qual modelo de fala transcreve a chamada, em que idioma chegam suas sugestões e em que idioma o relatório é exportado. Você pode mudar no meio da entrevista: a transcrição reconecta no novo idioma e as sugestões mudam na hora. Árabe, hebraico, persa, urdu e as outras escritas da direita para a esquerda aparecem da direita para a esquerda em todo o app.',
+        'São 97, do inglês, espanhol, chinês e hindi ao cantonês, suaíli, persa e tâmil. A lista completa está na seção Idiomas da página inicial, e o seletor de idioma do app tem busca. Em 44 deles o entrevistador simulado fala em voz alta, e nos demais escreve as perguntas. Uma única configuração define qual modelo de fala transcreve a chamada, em que idioma chegam suas sugestões e em que idioma o relatório é exportado. Você pode mudar no meio da entrevista: a transcrição reconecta no novo idioma e as sugestões mudam na hora. Árabe, hebraico, persa, urdu e os demais idiomas escritos da direita para a esquerda aparecem nesse sentido em todo o app.',
     },
     {
       question: 'Preciso de um hardware especial para usar o Power Interview AI?',
@@ -60,13 +60,13 @@ export const faq: Faq = {
       question: 'Qual é a precisão da transcrição com IA?',
       category: 'product',
       answer:
-        'Depende principalmente da qualidade do áudio: um microfone limpo e uma conexão estável dão os melhores resultados. Seu microfone e o áudio da chamada são transcritos em dois canais separados, então cada linha traz quem realmente falou.',
+        'Depende principalmente da qualidade do áudio: um microfone limpo e uma conexão estável dão os melhores resultados. Seu microfone e o áudio da chamada são transcritos em dois canais separados, então cada fala é atribuída à pessoa certa.',
     },
     {
       question: 'Posso usar em entrevistas de programação?',
       category: 'product',
       answer:
-        'Sim. Capture até seis telas de um problema de código para receber uma abordagem sugerida e código destacado. Use para praticar a explicação de soluções e em entrevistas que permitam ferramentas de IA.',
+        'Sim. Tire até seis capturas de tela de um problema de programação para receber uma abordagem sugerida e o código com destaque de sintaxe. Use para treinar como explicar soluções e em entrevistas que permitam ferramentas de IA.',
     },
     {
       question: 'Posso usar durante uma entrevista real?',
@@ -78,7 +78,7 @@ export const faq: Faq = {
       question: 'Quanto custa uma entrevista simulada?',
       category: 'billing',
       answer:
-        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. No teste grátis, uma simulação consome o tempo por minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então os 15 minutos grátis dão para uma sessão completa de 5 perguntas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
+        'Nada além do seu plano. Com uma assinatura, as entrevistas simuladas são ilimitadas. No teste grátis, a simulação consome seu tempo grátis minuto a minuto, como o assistente ao vivo: uma sessão de 5 perguntas costuma levar uns 13 minutos e uma de 8 uns 20, então os 15 minutos grátis dão para uma sessão completa de 5 perguntas. Se o seu tempo grátis acabar no meio da entrevista, ela termina ali e você ainda recebe o relatório.',
     },
     {
       question: 'Como funciona a assinatura?',
@@ -90,7 +90,7 @@ export const faq: Faq = {
       question: 'Quais formas de pagamento vocês aceitam?',
       category: 'billing',
       answer:
-        'Apenas criptomoedas. Não há pagamento por cartão, PayPal ou banco, então nunca pedimos dados de cartão nem bancários. Você paga uma única vez por um passe mensal, trimestral ou anual na sua conta em nosso site, que o app abre para você.',
+        'Apenas criptomoedas. Não há pagamento por cartão, PayPal ou banco, então nunca pedimos dados de cartão nem bancários. Você paga uma única vez por um passe mensal, trimestral ou anual na sua conta no nosso site, que o app abre para você.',
     },
     {
       question: 'Tem teste grátis?',
@@ -102,7 +102,7 @@ export const faq: Faq = {
       question: 'Posso usar minha conta em mais de um computador?',
       category: 'billing',
       answer:
-        'Sim. Seu perfil acompanha você em qualquer computador em que você fizer login. Mas uma conta só faz uma entrevista por vez: começar uma entrevista num segundo computador encerra a que está rodando no primeiro.',
+        'Sim. Seu perfil acompanha você em qualquer computador em que você entrar. Mas uma conta só faz uma entrevista por vez: começar uma entrevista num segundo computador encerra a que está rodando no primeiro.',
     },
     {
       question: 'Posso pedir reembolso?',

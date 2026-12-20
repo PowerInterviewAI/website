@@ -12,7 +12,7 @@ export const pricing: Pricing = {
     title: 'Como funciona a cobrança',
     free: 'Os 15 minutos grátis',
     freeText:
-      'Sessões ao vivo e simuladas consomem o tempo por minuto. Quando ele acaba, a sessão para, e uma entrevista simulada ainda entrega o relatório.',
+      'As sessões ao vivo e simuladas consomem esse tempo minuto a minuto. Quando ele acaba, a sessão para, e a entrevista simulada ainda entrega o relatório.',
     paid: 'Uma assinatura',
     paidText:
       'Pague uma vez em cripto por um mês, um trimestre ou um ano. Nada renova automaticamente: compre outro passe quando quiser, e o tempo dele é somado depois da sua data de término atual.',
@@ -20,9 +20,9 @@ export const pricing: Pricing = {
 
   plans: {
     free: 'Teste todos os recursos',
-    monthly: 'Para uma entrevista próxima',
-    quarterly: 'Para uma busca ativa',
-    yearly: 'Para uma busca mais longa',
+    monthly: 'Para uma entrevista que está chegando',
+    quarterly: 'Para uma busca de emprego ativa',
+    yearly: 'Para uma busca de emprego mais longa',
   },
   included: { every: 'Incluído em todos os planos', paid: 'Com qualquer plano pago' },
   popular: 'Recomendado',
