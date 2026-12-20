@@ -20,16 +20,18 @@ on:
 permissions:
   contents: write # to move refs/indexnow/last
 
-concurrency:
-  group: indexnow
-  cancel-in-progress: false
-
 jobs:
   submit:
     if: >-
       github.event.deployment_status.state == 'success' &&
       github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
+    # On the job, not the workflow, so a skipped run (a preview or a failed deploy) never takes the
+    # queue slot. A newer production run replacing a waiting one loses nothing: it diffs from the
+    # last commit reported, which covers the replaced run's changes.
+    concurrency:
+      group: indexnow
+      cancel-in-progress: false
     env:
       DEPLOYED: ${{ github.event.deployment.sha }}
     steps:
@@ -50,8 +52,12 @@ jobs:
             previous=$(git rev-parse refs/indexnow/last)
           fi
           echo "Last reported: ${previous:-none}; deployed: ${DEPLOYED}"
+          # A deploy whose commit is already covered (a redeploy, a rollback, or a late success
+          # report for an older deploy) has nothing new, and must not move the ref back.
+          if [ -n "$previous" ] && git merge-base --is-ancestor "$DEPLOYED" "$previous"; then
+            echo "Already reported; nothing to submit."
+            exit 0
+          fi
           node scripts/indexnow.mjs "$previous" "$DEPLOYED"
-
-      # Only after a successful submission, so a failed one is retried next deploy.
-      - name: Remember this commit
-        run: git push --force --quiet origin "${DEPLOYED}:refs/indexnow/last"
+          # Only after a successful submission, so a failed one is retried next deploy.
+          git push --force --quiet origin "${DEPLOYED}:refs/indexnow/last"
