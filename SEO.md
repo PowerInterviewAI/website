@@ -97,6 +97,25 @@ node scripts/indexnow.mjs "" HEAD --dry-run   # as a first run: the whole sitema
 file the diff can see): delete the stored ref with `git push origin :refs/indexnow/last`; the
 next production deploy then sends the whole sitemap.
 
+## Cloudflare in front of Vercel
+
+The domain is proxied through Cloudflare (`Server: cloudflare` and a `CF-RAY` header on every
+response), which forwards to Vercel. Some of what a crawler sees therefore comes from Cloudflare,
+not from this repository, and changes there take effect without a deploy:
+
+- **AI Search ("search for agents")** adds four tags to the `<head>` of every HTML response,
+  including the verification files in `public/`:
+  `agent:instructions`, `agent:endpoint`, `agent:method` and `agent:documentation`. They tell AI
+  agents to query `https://www.powerinterviewai.com/.well-known/search?q={query}` instead of
+  crawling pages, and that endpoint answers in Markdown. Neither the tags nor the endpoint exist
+  in this codebase; they are managed in the Cloudflare dashboard (AI Search). Noticed
+  2026-12-20; they did not affect the Yandex verification, since the file's text is unchanged.
+- When a page looks different live from what the code renders, compare with the Vercel URL of
+  the deployment before debugging the app: the difference may be added by Cloudflare.
+- A Cloudflare rule that blocks or challenges bots (Bot Fight Mode, a WAF rule, "Block AI
+  bots") overrides `robots.txt`: a crawler that is allowed there can still be turned away. Check
+  this first if a search engine reports fetch errors or 403s.
+
 ## robots.txt
 
 - Everything is allowed. Pages that must stay out of results (account, sign-in, 404s) say so with
