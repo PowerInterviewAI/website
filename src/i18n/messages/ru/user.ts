@@ -43,7 +43,7 @@ export const user: User = {
     sessionExpired: 'Сеанс истёк. Войдите снова.',
     loadFailed: 'Не удалось загрузить данные. Попробуйте ещё раз.',
     retry: 'Повторить',
-    invalidCredentials: 'Неверный e-mail или пароль.',
+    invalidCredentials: 'Неверный email или пароль.',
     inactiveAccount: 'Этот аккаунт отключён. Обратитесь в поддержку.',
     invalidCode: 'Код неверный или устарел. Запросите новый.',
     disposableEmail:
@@ -116,7 +116,7 @@ export const user: User = {
   appSignIn: {
     signingIn: 'Выполняем вход...',
     confirmTitle: 'Перейти в аккаунт',
-    confirmBody: 'Приложение для компьютера входит в этот браузер как {email}.',
+    confirmBody: 'Приложение для компьютера выполняет вход в этом браузере как {email}.',
     switchNote:
       'В этом браузере выполнен вход как {current}. Если продолжить, он переключится на {email}.',
     unknownCurrent:
@@ -150,7 +150,7 @@ export const user: User = {
     trialEmpty: 'Бесплатное время израсходовано',
     expiredLine: 'Подписка закончилась {date}',
     extend: 'Продлить подписку',
-    getPass: 'Без ограничений',
+    getPass: 'Перейти на безлимит',
     renew: 'Возобновить подписку',
     trialHint: 'С подпиской собеседования не ограничены и идут на модели Max.',
     expiredHint:
@@ -269,7 +269,7 @@ export const user: User = {
     close: 'Закрыть',
     buyingFor: 'Покупка для {email}.',
     buyingForUnknown:
-      'Не удалось подтвердить, какой это аккаунт. Проверьте его в разделе «Аккаунт» перед оплатой.',
+      'Не удалось подтвердить, какой это аккаунт. Проверьте его на странице «Обзор» перед оплатой.',
     notYou: 'Не вы? Сменить аккаунт',
     summary: '{price} за {months}',
     months: {
@@ -333,7 +333,7 @@ export const user: User = {
     saving: 'Обновление...',
     saved: 'Пароль обновлён.',
     signOutTitle: 'Выход',
-    signOutBody: 'Выйти из учётной записи в этом браузере.',
+    signOutBody: 'Выйти из аккаунта в этом браузере.',
     signOut: 'Выйти',
     signingOut: 'Выход...',
   },
