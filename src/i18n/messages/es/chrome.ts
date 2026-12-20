@@ -35,7 +35,7 @@ export const chrome: Chrome = {
     ctaTitle: 'Tu próxima entrevista es la que tiene que salir bien',
     ctaBody: 'Empieza con 15 minutos gratis en Windows o macOS. Sin tarjeta de crédito.',
     ctaButton: 'Descargar Power Interview AI',
-    tagline: 'Ensaya en voz alta y ten ayuda en directo en la llamada real, en tu idioma.',
+    tagline: 'Ensaya en voz alta y luego recibe ayuda en directo en la llamada real, en tu idioma.',
     product: 'Producto',
     resources: 'Recursos',
     legal: 'Legal',
@@ -59,7 +59,7 @@ export const chrome: Chrome = {
     contact: 'Contacto',
     email: 'Correo',
     rights: 'Todos los derechos reservados.',
-    madeTo: 'Hecho para ayudarte a bordar tus entrevistas protegiendo tu privacidad.',
+    madeTo: 'Hecho para que brilles en tus entrevistas sin renunciar a tu privacidad.',
   },
   englishOnly: {
     text: 'Por ahora esta página solo está disponible en inglés.',
@@ -69,7 +69,7 @@ export const chrome: Chrome = {
     pricing: {
       aria: 'Cargando precios',
       eyebrow: 'Precios',
-      title: '15 minutos gratis y después, sin límites',
+      title: '15 minutos gratis y luego, sin límites',
     },
     team: {
       aria: 'Cargando equipo',

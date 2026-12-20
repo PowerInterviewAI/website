@@ -119,11 +119,11 @@ Buscar un atajo en mitad de una pregunta te quita la atención que debería tene
 
 ---
 
-## Ensaya con una entrevista simulada {#rehearse-with-a-mock-interview}
+## Ensaya con una entrevista de práctica {#rehearse-with-a-mock-interview}
 
-El asistente da lo mejor de sí cuando confirma una respuesta que ya ibas a dar, no cuando te da una que nunca has dicho en voz alta. Una [entrevista simulada](/docs/mock-interview) es la forma de llegar ahí: usa el mismo perfil y el mismo contexto del puesto que la sesión real, así que las preguntas son las que el puesto va a plantear de verdad.
+El asistente da lo mejor de sí cuando confirma una respuesta que ya ibas a dar, no cuando te da una que nunca has dicho en voz alta. Una [entrevista de práctica](/docs/mock-interview) es la forma de llegar ahí: usa el mismo perfil y el mismo contexto del puesto que la sesión real, así que las preguntas son las que el puesto va a plantear de verdad.
 
-- **Hazla con el mismo contexto con el que te vas a entrevistar.** Una sesión simulada para la descripción del puesto que acabas de pegar ensaya ese puesto, no las entrevistas en general.
+- **Hazla con el mismo contexto con el que te vas a entrevistar.** Una sesión de práctica para la descripción del puesto que acabas de pegar ensaya ese puesto, no las entrevistas en general.
 - **Hazla con el nivel de la oferta, no con el que tienes.** La distancia entre los dos es justo lo que hay que practicar.
 - **Lee el informe antes de la lista de comprobación de abajo.** Su apartado de áreas de mejora es una lista de lo que debes preparar, escrita a partir de lo que dijiste de verdad.
 - **Desactiva las sugerencias en directo la primera vez.** Están activadas por defecto y muestran lo que habría respondido el asistente poco después de cada pregunta, algo que vale la pena comparar con tu propia respuesta, pero solo después de haberla dado.
@@ -136,7 +136,7 @@ Antes de cada entrevista, repasa esta lista:
 
 - [ ] El perfil (nombre, CV) está actualizado
 - [ ] El campo Contexto tiene la descripción del puesto correcta para este puesto
-- [ ] Has hecho una entrevista simulada con ese contexto y has leído su informe
+- [ ] Has hecho una entrevista de práctica con ese contexto y has leído su informe
 - [ ] **Power Interview AI se ha iniciado antes de unirte a la reunión**
 - [ ] El micrófono está seleccionado y probado
 - [ ] El idioma de la entrevista es el idioma en que se va a hacer de verdad la entrevista

@@ -20,7 +20,7 @@ export const docs: Docs = {
     introduction: 'Introducción',
     'video-tutorials': 'Videotutoriales',
     installation: 'Instalación',
-    'mock-interview': 'Entrevista simulada',
+    'mock-interview': 'Entrevista de práctica',
     'live-interview': 'Entrevista en directo',
     'best-practices': 'Buenas prácticas',
     'how-it-works': 'Cómo funciona',
@@ -41,7 +41,7 @@ export const docs: Docs = {
   help: {
     updated: 'Última actualización: {date}',
     title: '¿Sigues con dudas?',
-    body: 'Cuéntanos qué ha pasado y qué versión usas. Te ayudamos a resolverlo.',
+    body: 'Cuéntanos qué pasó y qué versión usas, y te ayudamos a resolverlo.',
     email: 'Escribir a soporte',
     discord: 'Preguntar en Discord',
   },
@@ -59,7 +59,7 @@ export const docs: Docs = {
   },
   notFound: {
     heading: 'Esta página no está en la documentación',
-    body: 'La guía que buscas no existe o ha cambiado de nombre. Empieza por el índice de la documentación o elige una de estas.',
+    body: 'La guía que buscas no existe o cambió de nombre. Empieza por el índice de la documentación o elige una de estas.',
     all: 'Toda la documentación',
     home: 'Volver al inicio',
   },

@@ -1,9 +1,9 @@
 import type { Hero } from '../en/hero';
 
 export const hero: Hero = {
-  title: 'Practica la entrevista. Ten apoyo en la de verdad.',
+  title: 'Practica la entrevista. Cuenta con apoyo en la real.',
   subtitle:
-    'Ensaya en voz alta con un entrevistador de IA que puntúa cada respuesta y, en la llamada real, ten transcripción y puntos clave en directo junto a Zoom, Meet o Teams. Cualquier trabajo, en tu idioma.',
+    'Ensaya en voz alta con un entrevistador de IA que puntúa cada respuesta y, en la llamada real, ten a mano la transcripción en directo y puntos clave junto a Zoom, Meet o Teams. Para cualquier trabajo, en tu idioma.',
   free: '15 minutos gratis',
   noCard: 'Sin tarjeta de crédito',
 
@@ -47,7 +47,7 @@ export const hero: Hero = {
     preview: 'Vista previa de la entrevista',
     before: 'Antes',
     during: 'Durante',
-    mock: 'Entrevista simulada',
+    mock: 'Entrevista de práctica',
     live: 'Ayuda en directo',
     question: 'Pregunta {n} de {total}',
     interviewer: 'Entrevistador',
@@ -82,7 +82,7 @@ export const hero: Hero = {
       'Guardar una entrevista',
       'Una ronda de práctica de código',
       'Describir un diagrama',
-      'Entrevista simulada e informe',
+      'Entrevista de práctica e informe',
       'Idiomas y ajustes',
       'Atajos de ventana y teclado',
       'Planes, sitio web y avisos',
@@ -94,7 +94,8 @@ export const hero: Hero = {
   install: {
     eyebrow: 'Instalación',
     title: 'Empieza tus 15 minutos gratis',
-    description: 'Descarga la app, añade tu CV y haz tu primera entrevista simulada esta noche.',
+    description:
+      'Descarga la app, añade tu CV y haz tu primera entrevista de práctica esta misma noche.',
     more: 'Más formas de instalar',
     tabCli: 'Línea de comandos',
     tabInstaller: 'Instalador',
@@ -104,7 +105,7 @@ export const hero: Hero = {
     copy: 'Copiar el comando de instalación',
     copied: 'Copiado',
     versionAgnostic:
-      'Se muestra el comando independiente de la versión: la versión se busca al instalar.',
+      'Este comando sirve para cualquier versión: la más reciente se busca en el momento de instalar.',
     windowsInstaller: 'Instalador de Windows',
     latestRelease: 'última versión',
     macArm: 'macOS - Apple Silicon',

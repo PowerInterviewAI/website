@@ -12,7 +12,7 @@ export const pricing: Pricing = {
     title: 'Cómo funciona la facturación',
     free: 'Los 15 minutos gratis',
     freeText:
-      'Las sesiones en directo y de práctica los consumen por minutos. Cuando se acaban, la sesión se detiene, y una entrevista de práctica aun así te da su informe.',
+      'Las sesiones en directo y de práctica los consumen por minutos. Cuando se acaban, la sesión se detiene, pero una entrevista de práctica te entrega igualmente su informe.',
     paid: 'Una suscripción',
     paidText:
       'Paga una sola vez en cripto por un mes, un trimestre o un año. Nada se renueva automáticamente: compra otro pase cuando quieras y su tiempo se añade después de tu fecha de fin actual.',
@@ -20,13 +20,13 @@ export const pricing: Pricing = {
 
   plans: {
     free: 'Prueba todas las funciones',
-    monthly: 'Para una entrevista próxima',
+    monthly: 'Para una entrevista que se acerca',
     quarterly: 'Para una búsqueda activa',
     yearly: 'Para una búsqueda más larga',
   },
   included: { every: 'Incluido en todos los planes', paid: 'Con cualquier plan de pago' },
   popular: 'Recomendado',
-  save: 'Ahorra un {percent}%',
+  save: 'Ahorra un {percent} %',
   planNames: { free: 'Gratis', monthly: 'Mensual', quarterly: 'Trimestral', yearly: 'Anual' },
   perMonth: '/ mes',
   freeLine: '15 minutos de entrevistas, una vez',
@@ -35,7 +35,7 @@ export const pricing: Pricing = {
     suggestions: 'Sugerencias en directo y a petición',
     mock: 'Entrevistas de práctica con informe puntuado',
     freeModel: 'Modelo Lite',
-    sotaModel: 'Modelo Max, sin límite de uso en la práctica',
+    sotaModel: 'Modelo Max, prácticamente sin límite de uso',
     oneHour: '15 minutos de tiempo de entrevista',
     unlimited: 'Tiempo de entrevista ilimitado',
     noRenewal: 'Sin renovación automática',

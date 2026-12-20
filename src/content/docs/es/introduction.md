@@ -1,6 +1,6 @@
 # Introducción {#introduction}
 
-Power Interview AI es un coach de entrevistas con IA para escritorio: entrevistas simuladas habladas con un informe puntuado y, después, transcripción y sugerencias en directo durante la llamada real.
+Power Interview AI es un coach de entrevistas con IA para escritorio: entrevistas de práctica habladas con un informe puntuado y, después, transcripción y sugerencias en directo durante la llamada real.
 
 Funciona en Windows y macOS junto a Google Meet, Zoom, Microsoft Teams y otras apps de reuniones, no necesita extensiones del navegador ni bots en la reunión, y guarda notas estructuradas cuando termina la llamada.
 
@@ -10,26 +10,26 @@ Funciona en Windows y macOS junto a Google Meet, Zoom, Microsoft Teams y otras a
 
 ## Qué hace {#what-it-does}
 
-**Antes de la entrevista**, hace una simulada. Un entrevistador de IA formula sus preguntas en voz alta, escucha mientras respondes por el micrófono, repregunta cuando una respuesta deja algo abierto y te entrega un informe puntuado de cada respuesta que diste, con una versión más sólida de cada una.
+**Antes de la entrevista**, te hace un ensayo completo. Un entrevistador de IA formula sus preguntas en voz alta, escucha mientras respondes por el micrófono, repregunta cuando una respuesta deja algo abierto y te entrega un informe puntuado de cada respuesta que diste, con una versión más sólida de cada una.
 
 **Durante la entrevista**, escucha la conversación, la transcribe en tiempo real y te sugiere puntos clave breves sacados de tu perfil: tu nombre, tu CV y la descripción del puesto. En las rondas técnicas que permiten herramientas de IA, también puede leer un problema de código a partir de una captura de pantalla y sugerir una solución.
 
 Las dos etapas leen el mismo perfil, así que tanto las preguntas que practicas como las sugerencias que ves en la llamada tratan del puesto al que de verdad te presentas.
 
-El modelo lo ponemos nosotros: no hay nada que conectar ni configurar. Las cuentas nuevas empiezan con el modelo Lite durante sus 15 minutos gratis, y una suscripción te pasa al modelo Max, con tiempo de entrevista ilimitado y sin límite de uso en la práctica.
+El modelo lo ponemos nosotros: no hay nada que conectar ni configurar. Las cuentas nuevas empiezan con el modelo Lite durante sus 15 minutos gratis, y una suscripción te pasa al modelo Max, con tiempo de entrevista ilimitado y prácticamente sin límite de uso.
 
 ---
 
 ## Funciones principales {#core-features}
 
-### Entrevista simulada {#mock-interview}
+### Entrevista de práctica {#mock-interview}
 
-- Una entrevista de práctica completa dentro de la app: el entrevistador de IA **formula sus preguntas en voz alta**, escucha tus respuestas habladas y las puntúa
-- Elige un nivel (de junior a staff), una dificultad y una duración de 3, 5, 8 o 12 preguntas; el puesto sale del contexto del puesto que ya tienes en tu cuenta
+- Una entrevista de práctica completa, dentro de la propia app: el entrevistador de IA **formula sus preguntas en voz alta**, escucha tus respuestas habladas y las puntúa
+- Elige un nivel (de junior a staff), una dificultad y una duración de 3, 5, 8 o 12 preguntas; el puesto se toma del contexto que ya tienes en tu cuenta
 - Preguntas de comportamiento, técnicas, situacionales y de cierre, con hasta dos repreguntas cuando una respuesta deja algo abierto
 - Termina con un informe puntuado: una puntuación global con fortalezas y áreas de mejora y, después, cada pregunta puntuada por separado con su justificación y una versión más sólida de tu respuesta, exportable a `.docx` o Markdown
 - Funciona en los 97 idiomas de entrevista y formula sus preguntas en voz alta en 44 de ellos; si un idioma no tiene voz, el entrevistador escribe sus preguntas
-- Consulta la guía de la [entrevista simulada](/docs/mock-interview) para verla paso a paso
+- Consulta la guía de la [entrevista de práctica](/docs/mock-interview) para verla paso a paso
 
 ### Transcripción en tiempo real {#real-time-transcription}
 
@@ -79,7 +79,7 @@ El modelo lo ponemos nosotros: no hay nada que conectar ni configurar. Las cuent
 
 ### Planes y pagos {#plans-payments}
 
-- 15 minutos gratis para cada cuenta nueva, con el modelo Lite y todas las funciones, que se consumen por minutos en las sesiones en directo y simuladas
+- 15 minutos gratis para cada cuenta nueva, con el modelo Lite y todas las funciones, que se consumen por minutos en las sesiones en directo y de práctica
 - Una suscripción ($25 al mes, $60 al trimestre o $180 al año) hace ilimitadas todas las sesiones con el modelo Max
 - Los pases se pagan por adelantado en criptomoneda y nunca se renuevan solos
 - Tu plan y su fecha de fin, o el tiempo gratis que te queda, se muestran en directo dentro de la app

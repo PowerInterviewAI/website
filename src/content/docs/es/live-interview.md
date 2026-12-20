@@ -2,7 +2,7 @@
 
 Cómo usar Power Interview AI durante una entrevista en directo: transcripción, sugerencias de IA, ayuda con el código, modo sigiloso, controles de la ventana y cómo guardar tus notas.
 
-Si la entrevista aún no ha llegado, empieza mejor por la guía de la [entrevista simulada](/docs/mock-interview): ensayar en voz alta es el paso anterior a este.
+Si la entrevista aún no ha llegado, empieza mejor por la guía de la [entrevista de práctica](/docs/mock-interview): ensayar en voz alta es el paso anterior a este.
 
 ---
 
@@ -199,7 +199,7 @@ Si un micrófono que eliges no se puede abrir (desconectado, en uso por otra app
 
 La **barra de navegación** a la izquierda de la ventana contiene:
 
-- **Inicio**: inicia una entrevista simulada o el asistente en directo
+- **Inicio**: inicia una entrevista de práctica o el asistente en directo
 - **Cuenta**: tu perfil, más un enlace para cambiar tu contraseña y ver tus pagos en el sitio web
 - **Configuración**: idioma de la aplicación, micrófono, idioma de la entrevista, estilo de las sugerencias y ajustes de la ventana
 - **Suscripción**: tu plan y los pases que puedes comprar
@@ -233,7 +233,7 @@ Después eliges dónde guardar el archivo. **Descartar e ir al inicio** descarta
 
 Todas las cuentas empiezan con 15 minutos gratis con el modelo Lite. Con una suscripción, el asistente es ilimitado y usa el modelo Max. Tu plan y su fecha de fin, o el tiempo gratis que te queda, se muestran en directo en la barra de título, y en la barra de estado mientras estás en modo sigiloso.
 
-Con la prueba gratis, una sesión necesita al menos un minuto de tiempo gratis para empezar. La app te avisa cuando quedan unos cinco minutos y cuando queda uno, y cuando el tiempo se acaba la sesión se detiene y ofrece guardar la entrevista (en modo sigiloso solo se detiene, y la app te lo pregunta la próxima vez que inicies una sesión). Una [entrevista simulada](/docs/mock-interview) consume el tiempo gratis de la misma forma.
+Con la prueba gratis, una sesión necesita al menos un minuto de tiempo gratis para empezar. La app te avisa cuando quedan unos cinco minutos y cuando queda uno, y cuando el tiempo se acaba la sesión se detiene y ofrece guardar la entrevista (en modo sigiloso solo se detiene, y la app te lo pregunta la próxima vez que inicies una sesión). Una [entrevista de práctica](/docs/mock-interview) consume el tiempo gratis de la misma forma.
 
 Para suscribirte:
 

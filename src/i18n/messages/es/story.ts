@@ -2,11 +2,11 @@ import type { Story } from '../en/story';
 
 export const story: Story = {
   answer: {
-    eyebrow: 'Entrevista simulada',
+    eyebrow: 'Entrevista de práctica',
     title: 'Escucha cómo suena una respuesta mejor',
     description:
-      'Responde en voz alta. El informe explica por qué funcionó o no tu respuesta y escribe una versión mejor con tu propia experiencia.',
-    question: 'Háblame de una ocasión con un plazo difícil.',
+      'Responde en voz alta. El informe explica por qué tu respuesta obtuvo esa puntuación y escribe una versión más sólida a partir de tu propia experiencia.',
+    question: 'Háblame de una vez en que tuviste que cumplir un plazo difícil.',
     weakLabel: 'Tu primer intento',
     strongLabel: 'Respuesta mejorada',
     weak: 'Una vez tuvimos un plazo ajustado, así que el equipo trabajó mucho y al final lo conseguimos.',
@@ -17,37 +17,37 @@ export const story: Story = {
     points: [
       'Puntuación por pregunta',
       'Repreguntas si falta detalle',
-      'Exporta en DOCX o Markdown',
+      'Exportación a DOCX o Markdown',
     ],
   },
   tour: {
     title: 'Todo en 90 segundos',
     description:
-      'Entrevistas simuladas, ayuda en directo, pruebas de código y el informe inteligente tras la llamada, narrado en inglés. Las personas que aparecen son ficticias.',
+      'Entrevistas de práctica, ayuda en directo, rondas de código y el informe inteligente tras la llamada, con narración en inglés. Las personas que aparecen son ficticias.',
     play: 'Reproducir el recorrido de 90 segundos',
   },
   modes: {
     eyebrow: 'Una app, dos modos',
     title: 'Antes de la entrevista y durante ella',
     description:
-      'Practica con un entrevistador de IA que te puntúa y deja abierta la ayuda en directo en la llamada real. Usa uno o los dos.',
+      'Practica con un entrevistador de IA que te puntúa y luego ten la ayuda en directo abierta en la llamada real. Usa uno de los dos modos o ambos.',
     shared:
-      'Los dos modos leen el mismo CV y la misma oferta, y ambos son ilimitados con cualquier suscripción.',
+      'Los dos modos usan el mismo CV y la misma descripción del puesto, y ambos son ilimitados con cualquier suscripción.',
     mock: {
       tag: 'Antes',
-      title: 'Entrevista simulada',
+      title: 'Entrevista de práctica',
       body: 'Un entrevistador de IA hace sus preguntas en voz alta, insiste en las respuestas flojas y puntúa cada una.',
       points: [
         'Preguntas escritas para tu puesto y nivel',
         'Hasta dos repreguntas por pregunta',
-        'Un informe puntuado con una respuesta mejor para cada una',
+        'Un informe puntuado con una respuesta más sólida para cada pregunta',
       ],
-      link: 'Cómo funciona la entrevista simulada',
+      link: 'Cómo funciona la entrevista de práctica',
     },
     live: {
       tag: 'Durante',
       title: 'Entrevista en directo',
-      body: 'Transcripción en directo y puntos clave breves junto a Zoom, Google Meet o Teams mientras transcurre la llamada.',
+      body: 'Transcripción en directo y puntos clave breves junto a Zoom, Google Meet o Teams, mientras dura la llamada.',
       points: [
         'Las dos partes de la llamada, transcritas',
         'Sugerencias basadas en tu propio CV',
@@ -58,17 +58,17 @@ export const story: Story = {
   },
   live: {
     eyebrow: 'Entrevista en directo',
-    title: 'Puntos clave mientras transcurre la llamada',
+    title: 'Puntos clave en plena llamada',
     description:
       'La app escucha a las dos partes de la llamada y muestra al lado puntos breves y relevantes, sacados de tu CV y del puesto al que aspiras. Ningún bot se une a la reunión.',
     points: [
       {
         title: 'Las dos voces, transcritas',
-        body: 'Tu micrófono y el audio de la llamada, etiquetados por persona mientras habláis.',
+        body: 'Tu micrófono y el audio de la llamada, con cada hablante identificado mientras transcurre la conversación.',
       },
       {
-        title: 'Sugerencias desde tu experiencia',
-        body: 'Cada una se basa en tu CV y en la oferta, no en consejos genéricos.',
+        title: 'Sugerencias basadas en tu experiencia',
+        body: 'Cada una parte de tu CV y de la descripción del puesto, no de consejos genéricos.',
       },
       {
         title: 'Cambia de idioma en plena llamada',
@@ -76,7 +76,7 @@ export const story: Story = {
       },
       {
         title: 'Exporta la sesión',
-        body: 'Guarda un resumen, la transcripción y tus sugerencias en directo en Word o Markdown.',
+        body: 'Guarda un resumen, la transcripción y tus sugerencias en directo en formato Word o Markdown.',
       },
     ],
     imageAlt:
@@ -87,7 +87,8 @@ export const story: Story = {
   roles: {
     eyebrow: 'Cualquier trabajo',
     title: 'Tu puesto. Tus preguntas.',
-    description: 'Añade tu CV y la oferta. Cada pregunta se escribe para el puesto que quieres.',
+    description:
+      'Añade tu CV y la descripción del puesto. Cada pregunta se escribe para el puesto que buscas.',
     controls: {
       previous: 'Puesto anterior',
       next: 'Puesto siguiente',
@@ -102,7 +103,7 @@ export const story: Story = {
       },
       sales: {
         label: 'Ventas',
-        question: '¿Cómo recuperarías una venta que se ha enfriado antes del cierre del trimestre?',
+        question: '¿Cómo reactivarías una venta que se enfrió antes del cierre del trimestre?',
       },
       nurse: {
         label: 'Enfermería',
@@ -110,7 +111,7 @@ export const story: Story = {
       },
       teacher: {
         label: 'Docencia',
-        question: '¿Cómo apoyas a un alumno que se ha quedado atrás?',
+        question: '¿Cómo apoyas a un alumno que se quedó atrás respecto al resto de la clase?',
       },
       finance: {
         label: 'Finanzas',
@@ -122,15 +123,15 @@ export const story: Story = {
     eyebrow: 'Para desarrolladores',
     title: 'Prepárate para la prueba de código en directo',
     description:
-      'Convierte cualquier problema en una solución guiada y practica cómo explicarla como espera un entrevistador.',
+      'Convierte cualquier problema de código en una solución guiada y practica cómo explicarla tal como espera un entrevistador.',
     steps: [
       {
         title: 'Captura el problema',
         body: 'Añade hasta seis capturas del enunciado, las restricciones y los ejemplos.',
       },
       {
-        title: 'Ve el enfoque',
-        body: 'Recibe una solución sugerida con código resaltado.',
+        title: 'Mira el enfoque',
+        body: 'Recibe al momento una solución sugerida, con el código resaltado.',
       },
       {
         title: 'Explícalo tú',
@@ -142,7 +143,7 @@ export const story: Story = {
     approach: 'Ordena por inicio y fusiona cada intervalo que se solape con el último.',
     complexityLabel: 'Complejidad',
     note: 'Úsalo para practicar y en entrevistas que permitan herramientas de IA. Sigue siempre las normas de cada empresa.',
-    cta: 'Practicar entrevistas de código',
+    cta: 'Practica entrevistas de programación',
   },
   notes: {
     eyebrow: 'Notas de la entrevista',
@@ -164,16 +165,16 @@ export const story: Story = {
       },
       {
         title: 'Word o Markdown',
-        body: 'Se ofrece al detener la sesión y antes de cualquier acción que la descartaría.',
+        body: 'Se te ofrece al detener la sesión y antes de cualquier acción que la descarte.',
       },
     ],
     panel: 'Notas de la entrevista',
     sample: {
       title: 'Entrevista para Customer Success Manager - Alex Rivera',
-      date: 'Fecha/Hora: 12/3/2026, 5:21',
+      date: 'Fecha y hora: 12/3/2026, 5:21 a. m.',
       summaryHeading: 'Resumen',
       summary:
-        'Se habló de recuperar cuentas, planificar renovaciones y gestionar escalados. Respuestas concretas que empezaban por el resultado.',
+        'Se habló de recuperar cuentas, planificar renovaciones y gestionar escalamientos. Respuestas concretas que empezaban por el resultado.',
       strengths: {
         heading: 'Puntos fuertes',
         items: ['Ejemplos claros, resultado primero', 'Seguimiento rápido y personal'],
@@ -194,7 +195,7 @@ export const story: Story = {
         },
       ],
     },
-    cta: 'Obtén notas de tu próxima llamada',
+    cta: 'Consigue las notas de tu próxima llamada',
     note: 'Las notas salen de una sesión en directo: úsala solo en entrevistas que permitan herramientas de IA y sigue siempre las normas de cada empresa.',
   },
   checker: {
@@ -202,6 +203,6 @@ export const story: Story = {
     placeholder: 'Escribe un idioma, como tamil o தமிழ்',
     voice: 'Hablado y escrito',
     written: 'Preguntas escritas',
-    none: 'Sin resultados. Prueba con el nombre en inglés o nativo.',
+    none: 'Sin resultados. Prueba con el nombre en inglés o en el propio idioma.',
   },
 };

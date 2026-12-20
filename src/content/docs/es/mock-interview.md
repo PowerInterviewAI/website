@@ -1,12 +1,12 @@
-# Entrevista simulada {#mock-interview}
+# Entrevista de práctica {#mock-interview}
 
-Una entrevista simulada es una sesión de práctica completa dentro de la app: un entrevistador de IA formula sus preguntas en voz alta, escucha tus respuestas habladas y las puntúa.
+Una entrevista de práctica es un ensayo completo dentro de la app: un entrevistador de IA formula sus preguntas en voz alta, escucha tus respuestas habladas y las puntúa.
 
 Usa el mismo perfil y el mismo contexto del puesto que tus sesiones en directo, así que las preguntas tratan del puesto al que de verdad te presentas y la puntuación, de la experiencia que de verdad tienes.
 
 Empieza por aquí si la entrevista aún no ha llegado: puedes hacer una sesión esta misma noche, y el [asistente en directo](/docs/live-interview) toma el relevo cuando llegue la llamada real.
 
-![Tutorial en video: una entrevista simulada, de la configuración al informe puntuado](/media/tutorials/07-mock-interview.mp4)
+![Tutorial en video: una entrevista de práctica, de la configuración al informe puntuado](/media/tutorials/07-mock-interview.mp4)
 
 ---
 
@@ -30,7 +30,7 @@ Antes de cada sesión, la app te pregunta si el contexto del puesto está actual
 
 Elige **Iniciar entrevista de práctica** en la pantalla de inicio. El diálogo de configuración te pide tres cosas:
 
-![Diálogo de configuración de la entrevista simulada](/media/docs/mock/setup.png)
+![Diálogo de configuración de la entrevista de práctica](/media/docs/mock/setup.png)
 
 | Ajuste         | Opciones                               | Notas                                                                                         |
 | -------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -46,7 +46,7 @@ El puesto no se pregunta a propósito. El contexto del puesto de tu cuenta ya lo
 
 ## Cómo transcurre una sesión {#how-a-session-runs}
 
-![Una entrevista simulada de ejemplo esperando a que el candidato termine de responder](/media/docs/mock/session.png)
+![Una entrevista de práctica de ejemplo esperando a que el candidato termine de responder](/media/docs/mock/session.png)
 
 Cada pregunta sigue el mismo ciclo:
 
@@ -69,7 +69,7 @@ Las preguntas son de cuatro tipos (**de comportamiento**, **técnicas**, **situa
 
 Una pregunta que recibe un minuto entero de silencio se registra como omitida y se puntúa como tal, igual que ocurriría en una entrevista real. Por el mismo motivo, no hay botón para saltar ni para repetir.
 
-Estos atajos funcionan durante una entrevista simulada, junto con los de colocar, mover y redimensionar la ventana de la [guía de la entrevista en directo](/docs/live-interview):
+Estos atajos funcionan durante una entrevista de práctica, junto con los de colocar, mover y redimensionar la ventana de la [guía de la entrevista en directo](/docs/live-interview):
 
 | Acción                                         | Windows                | macOS         |
 | ---------------------------------------------- | ---------------------- | ------------- |
@@ -78,7 +78,7 @@ Estos atajos funcionan durante una entrevista simulada, junto con los de colocar
 | Desplazar la sugerencia (bajar/subir/final)    | `Ctrl+Shift+[J, K, L]` | `⌃⌥[J, K, L]` |
 | Ampliar, reducir o restablecer el zoom         | `Ctrl+Shift+[=, -, 0]` | `⌃⌥[=, -, 0]` |
 
-El modo sigiloso y las capturas de pantalla no están disponibles durante una entrevista simulada: existen para una llamada en directo, y aquí no hay llamada. La navegación está bloqueada mientras dura la sesión: usa **Terminar entrevista** para salir.
+El modo sigiloso y las capturas de pantalla no están disponibles durante una entrevista de práctica: existen para una llamada en directo, y aquí no hay llamada. La navegación está bloqueada mientras dura la sesión: usa **Terminar entrevista** para salir.
 
 ---
 
@@ -100,9 +100,9 @@ Desde el informe, **Practicar de nuevo** inicia otra ronda con la misma configur
 
 ## Cuánto cuesta una sesión {#what-a-session-costs}
 
-Con una suscripción ($25 al mes, $60 al trimestre o $180 al año), las entrevistas simuladas son **ilimitadas**: haz todas las que quieras.
+Con una suscripción ($25 al mes, $60 al trimestre o $180 al año), las entrevistas de práctica son **ilimitadas**: haz todas las que quieras.
 
-Con la prueba gratis, una entrevista simulada consume tiempo gratis por minutos, igual que una sesión en directo, desde la primera pregunta hasta el informe:
+Con la prueba gratis, una entrevista de práctica consume tiempo gratis por minutos, igual que una sesión en directo, desde la primera pregunta hasta el informe:
 
 | Duración      | Suele durar  |
 | ------------- | ------------ |
@@ -119,7 +119,7 @@ Con la prueba gratis necesitas que te quede al menos un minuto para empezar. La 
 
 ## Idiomas {#languages}
 
-Una entrevista simulada funciona en cualquiera de los 97 idiomas de entrevista, que se elige con el mismo ajuste que una sesión en directo. El entrevistador formula sus preguntas en voz alta en 44 de ellos.
+Una entrevista de práctica funciona en cualquiera de los 97 idiomas de entrevista, que se elige con el mismo ajuste que una sesión en directo. El entrevistador formula sus preguntas en voz alta en 44 de ellos.
 
 Un idioma marcado como **solo texto** en el diálogo de configuración no tiene voz disponible. El entrevistador escribe sus preguntas en lugar de decirlas, el control **Estoy listo** sustituye al final del audio, y todo lo demás (la transcripción, las repreguntas, la puntuación y el informe) sigue igual.
 
@@ -127,8 +127,8 @@ Un idioma marcado como **solo texto** en el diálogo de configuración no tiene 
 
 ## Cómo sacarle el máximo partido {#getting-the-most-out-of-it}
 
-- **Responde en voz alta y por completo.** Una sesión simulada se puntúa por lo que dijiste, no por lo que querías decir. Ensayar mentalmente no entrena nada de lo que te pedirá la entrevista.
-- **Trata una repregunta como la señal que es.** Significa que la respuesta dejó algo abierto. Fíjate en qué te preguntan dos veces una y otra vez.
+- **Responde en voz alta y por completo.** Una sesión de práctica se puntúa por lo que dijiste, no por lo que querías decir. Ensayar mentalmente no entrena nada de lo que te va a exigir la entrevista.
+- **Trata una repregunta como la señal que es.** Significa que la respuesta dejó algo abierto. Fíjate en qué temas te siguen repreguntando.
 - **Repite la misma configuración.** Las preguntas se generan de nuevo cada vez, así que una segunda sesión con el mismo nivel y la misma dificultad es material nuevo, no una relectura.
 - **Lee la respuesta más sólida y luego dila en voz alta.** La distancia entre la tuya y esa es la práctica.
 - **Desactiva las sugerencias en directo en alguna sesión.** Están activadas por defecto; desactívalas desde la barra de la sesión cuando el ejercicio sea construir tu propia respuesta en lugar de compararla con la del asistente.

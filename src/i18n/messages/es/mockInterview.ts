@@ -2,25 +2,25 @@ import type { MockInterview } from '../en/mockInterview';
 
 export const mockInterview: MockInterview = {
   eyebrow: 'Entrevista de práctica',
-  title: 'Ensaya la entrevista antes de hacerla',
+  title: 'Ensaya antes de la entrevista real',
   description:
-    'Una entrevista de práctica hablada dentro de la misma aplicación de escritorio. Pregunta, respondes en voz alta y te devuelve un informe puntuado sobre lo que dijiste de verdad.',
+    'Una entrevista de práctica hablada, dentro de la misma app de escritorio. El entrevistador pregunta, tú respondes en voz alta y recibes un informe puntuado sobre lo que dijiste realmente.',
   steps: [
     {
       title: 'Elige el formato',
-      body: 'Nivel de júnior a staff, dificultad y 3, 5, 8 o 12 preguntas. Nada más que rellenar: la entrevista se construye con el CV y la descripción del puesto que ya tienes en tu cuenta, los mismos que lee el asistente en directo.',
+      body: 'Nivel de junior a staff, dificultad y 3, 5, 8 o 12 preguntas. Nada más que rellenar: la entrevista se prepara a partir del CV y la descripción del puesto que ya tienes en tu cuenta, los mismos que lee el asistente en directo.',
     },
     {
       title: 'El entrevistador habla',
-      body: 'Preguntas de comportamiento, técnicas, situacionales y de cierre, formuladas en voz alta en tu idioma de entrevista. Una respuesta pobre provoca hasta dos repreguntas sobre la misma pregunta, como haría un entrevistador real.',
+      body: 'Preguntas de comportamiento, técnicas, situacionales y de cierre, formuladas en voz alta en tu idioma de entrevista. Si una respuesta se queda corta, puede repreguntarte hasta dos veces sobre la misma pregunta, como haría un entrevistador real.',
     },
     {
       title: 'Respondes en voz alta',
-      body: 'Tu micrófono se transcribe mientras hablas y avanzas cuando estés listo. Después de cada pregunta aparece una sugerencia del asistente en directo para compararla con tu respuesta. Desactiva las sugerencias cuando quieras pensarlo todo tú.',
+      body: 'Tu micrófono se transcribe mientras hablas y pasas a la siguiente cuando estás listo. Después de cada pregunta aparece una sugerencia del asistente en directo para compararla con tu respuesta. Desactiva las sugerencias cuando quieras pensarlo todo tú.',
     },
     {
       title: 'Recibes una evaluación',
-      body: 'Una puntuación global con tus fortalezas y carencias y, después, cada pregunta puntuada por separado, con el porqué y una versión más sólida de tu respuesta.',
+      body: 'Una puntuación global con tus fortalezas y áreas de mejora y, después, cada pregunta puntuada por separado, con el porqué y una versión más sólida de tu respuesta.',
     },
   ],
   details: {
@@ -41,7 +41,7 @@ export const mockInterview: MockInterview = {
       body: 'Expórtalo como DOCX o Markdown, en el idioma de tu entrevista, y guárdalo junto a las notas de tus llamadas reales.',
     },
   },
-  cta: 'Practica antes de la real',
+  cta: 'Practica antes de la entrevista real',
   guide: 'Leer la guía de la entrevista de práctica',
   cost: 'Lo que cuesta una sesión',
 };

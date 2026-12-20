@@ -32,7 +32,7 @@ No se escribe nada en el disco hasta que lo guardas. **Detener** ofrece Word o M
 
 ## 5. Sugerencias a petición: una ronda de código en modo sigiloso {#5-triggered-suggestions-a-coding-round-in-stealth-mode}
 
-Un problema de código de ejemplo resuelto en modo sigiloso, atajo a atajo: aparca y atenúa la ventana, captura el problema completo en varias capturas de pantalla, pregunta, desplázate por la respuesta, escríbela y ejecútala. Úsalo para practicar, y solo en entrevistas que permitan herramientas de IA. (2 minutos)
+Un problema de código de ejemplo resuelto en modo sigiloso, atajo a atajo: coloca y atenúa la ventana, captura el problema completo en varias capturas de pantalla, pregunta, desplázate por la respuesta, escríbela y ejecútala. Úsalo para practicar, y solo en entrevistas que permitan herramientas de IA. (2 minutos)
 
 ![Tutorial 5: una ronda de práctica de código en modo sigiloso con sugerencias a petición](/media/tutorials/05-coding-round-stealth.mp4)
 
@@ -42,11 +42,11 @@ Las sugerencias a petición no son solo para código. Un diagrama de diseño de 
 
 ![Tutorial 6: una sugerencia a petición que describe un diagrama de arquitectura](/media/tutorials/06-diagram-triggered-suggestion.mp4)
 
-## 7. La entrevista simulada y su informe {#7-the-mock-interview-and-its-report}
+## 7. La entrevista de práctica y su informe {#7-the-mock-interview-and-its-report}
 
 Prepara una sesión de práctica, responde en voz alta a preguntas habladas y lee el informe puntuado: una puntuación global, fortalezas, áreas de mejora y una respuesta más sólida para cada pregunta. (2 minutos)
 
-![Tutorial 7: una entrevista simulada, de la configuración al informe puntuado](/media/tutorials/07-mock-interview.mp4)
+![Tutorial 7: una entrevista de práctica, de la configuración al informe puntuado](/media/tutorials/07-mock-interview.mp4)
 
 ## 8. Idiomas y ajustes {#8-languages-and-settings}
 
@@ -84,4 +84,4 @@ La entrevista en directo en japonés: la misma sesión y todos los controles del
 
 ---
 
-¿Prefieres leer? Empieza por la [introducción](/docs/introduction) o ve directamente a las guías de la [entrevista en directo](/docs/live-interview) y de la [entrevista simulada](/docs/mock-interview).
+¿Prefieres leer? Empieza por la [introducción](/docs/introduction) o ve directamente a las guías de la [entrevista en directo](/docs/live-interview) y de la [entrevista de práctica](/docs/mock-interview).
