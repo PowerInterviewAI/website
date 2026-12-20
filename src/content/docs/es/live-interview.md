@@ -71,7 +71,7 @@ El árabe, el hebreo, el persa, el urdu y las demás escrituras de derecha a izq
 
 ### La interfaz de la propia app {#the-apps-own-interface}
 
-Los botones, los menús y los diálogos siguen un ajuste aparte, **Idioma de la aplicación**: inglés, alemán, español, francés, portugués, ruso, japonés, coreano o chino simplificado. Es el primer paso de la configuración inicial y la primera fila de **Configuración**, y nunca se deduce del idioma de la entrevista: alguien que habla ruso y se entrevista en inglés quiere la transcripción en inglés y la app en ruso.
+Los botones, los menús y los diálogos siguen un ajuste aparte, **Idioma de la aplicación**: inglés, alemán, español, francés, portugués, ruso, japonés, coreano o chino simplificado. Es el primer paso de la configuración inicial y la primera fila de **Configuración**, y nunca se deduce del idioma de la entrevista: alguien que habla ruso y hace la entrevista en inglés quiere la transcripción en inglés y la aplicación en ruso.
 
 ---
 

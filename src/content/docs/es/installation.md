@@ -44,7 +44,7 @@ La primera vez que abras la app:
 
 1. **Inicia sesión** con tu cuenta de Power Interview AI.
 2. **Sigue el asistente de configuración.** Sus ocho pasos son el idioma de la aplicación, tu perfil (nombre y CV), el contexto del puesto, el idioma de la entrevista, tu micrófono, el estilo de las sugerencias, las sugerencias en directo en las entrevistas de práctica y el tamaño de la interfaz.
-3. **Cambia lo que quieras más adelante**: tu perfil y el contexto del puesto están en **Cuenta**, y el resto en **Configuración**, desde donde también puedes volver a ejecutar la configuración.
+3. **Cambia lo que quieras más adelante**: tu perfil y el contexto del puesto están en **Cuenta**, y el resto en **Configuración**, desde donde también puedes repetir la configuración inicial.
 
 Tras la configuración, la pantalla de inicio ofrece **Iniciar entrevista de práctica** e **Iniciar asistente en directo**.
 

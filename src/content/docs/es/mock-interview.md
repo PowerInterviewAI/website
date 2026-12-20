@@ -16,7 +16,7 @@ Empieza por aquí si la entrevista aún no ha llegado: puedes hacer una sesión 
 | ---------------- | ----------------------------------- | ------------------------------------------------------------------------ |
 | Nombre completo  | **Cuenta**                          | El entrevistador se dirige a ti por tu nombre.                           |
 | Perfil / CV      | **Cuenta**                          | Las preguntas y la puntuación se basan en él.                            |
-| Contexto del puesto | **Cuenta**                       | Sustituye al puesto, que el diálogo de configuración ya no pregunta.     |
+| Contexto del puesto | **Cuenta**                       | Sustituye al puesto, que la ventana de inicio ya no pregunta.            |
 | Micrófono        | **Configuración**                   | Tus respuestas se transcriben a partir de él.                            |
 | Plan             | La prueba gratis o una suscripción  | Consulta [Cuánto cuesta una sesión](#what-a-session-costs).              |
 
@@ -28,9 +28,9 @@ Antes de cada sesión, la app te pregunta si el contexto del puesto está actual
 
 ## Iniciar una sesión {#starting-a-session}
 
-Elige **Iniciar entrevista de práctica** en la pantalla de inicio. El diálogo de configuración te pide tres cosas:
+Elige **Iniciar entrevista de práctica** en la pantalla de inicio. Se abre la ventana de inicio de la entrevista de práctica, que te pide tres cosas:
 
-![Diálogo de configuración de la entrevista de práctica](/media/docs/mock/setup.png)
+![Ventana de inicio de la entrevista de práctica](/media/docs/mock/setup.png)
 
 | Ajuste         | Opciones                               | Notas                                                                                         |
 | -------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -65,7 +65,7 @@ Las preguntas son de cuatro tipos (**de comportamiento**, **técnicas**, **situa
 | **Sugerencias en directo** (bombilla) | Muestra lo que habría respondido el asistente en directo, en un panel junto a la pregunta. Aparece poco después de que la pregunta se haya formulado entera, y solo para la pregunta en pantalla. **Activado por defecto**, y también se define en Configuración y en la configuración inicial. Desactívalo en una sesión en la que lo importante sea construir tu propia respuesta sin ayuda. |
 | **Solo pistas / Frases completas** | Cambia cómo se leen esas sugerencias. El asistente en directo usa el mismo ajuste.                                                                                                                                                                                                                                                    |
 | **Terminar entrevista**        | Te pide confirmación y termina la sesión. Lo que hayas respondido se puntúa igualmente; el resto se descarta.                                                                                                                                                                                                                             |
-| **Estoy listo**                | Aparece solo en una pregunta que el entrevistador escribió en lugar de decirla (consulta [Idiomas](#languages)). Tu respuesta se graba desde que lo pulsas, así que puedes leer la pregunta primero.                                                                                                                                       |
+| **Empezar a responder**        | Aparece solo en una pregunta que el entrevistador escribió en lugar de decirla (consulta [Idiomas](#languages)). Tu respuesta se graba desde que lo pulsas, así que puedes leer la pregunta primero.                                                                                                                                       |
 
 Una pregunta que recibe un minuto entero de silencio se registra como omitida y se puntúa como tal, igual que ocurriría en una entrevista real. Por el mismo motivo, no hay botón para saltar ni para repetir.
 
@@ -88,13 +88,13 @@ El modo sigiloso y las capturas de pantalla no están disponibles durante una en
 
 Cuando se responde la pregunta de cierre, la sesión se puntúa en conjunto y el informe sustituye a la pantalla de la entrevista.
 
-- **Puntuación global**, con un veredicto claro junto a ella: Excelente, Sólida, En desarrollo o Necesita trabajo.
+- **Puntuación global**, con un veredicto claro junto a ella: Excelente, Sólida, En desarrollo o Necesita mejorar.
 - **Fortalezas** y **Áreas de mejora**, sacadas de la sesión y no de tu CV.
 - **Cada pregunta, puntuada por separado**: tu respuesta tal como se transcribió, la puntuación, por qué quedó donde quedó y una versión más sólida de la respuesta que diste.
 
 Elige **Guardar como Word** (.docx) o **Guardar como Markdown** (.md) para conservarlo: el informe solo está en memoria hasta que lo guardas, y la app te pregunta antes de descartar uno que no hayas guardado. El informe se escribe en el idioma en que hiciste la entrevista, encabezados incluidos, para que quede junto a las exportaciones de tus llamadas reales.
 
-Desde el informe, **Practicar de nuevo** inicia otra ronda con la misma configuración, y **Hecho** vuelve a la pantalla de inicio.
+Desde el informe, **Practicar de nuevo** inicia otra ronda con la misma configuración, y **Listo** vuelve a la pantalla de inicio.
 
 ---
 
@@ -111,7 +111,7 @@ Con la prueba gratis, una entrevista de práctica consume tiempo gratis por minu
 | 8 preguntas   | 20 minutos   |
 | 12 preguntas  | 30 minutos   |
 
-Son estimaciones: las respuestas largas y las repreguntas alargan la sesión. El diálogo de configuración muestra la estimación y cuántos minutos cubre tu tiempo gratis. Los 15 minutos gratis cubren una sesión completa de 5 preguntas.
+Son estimaciones: las respuestas largas y las repreguntas alargan la sesión. La ventana de inicio muestra la estimación y cuántos minutos cubre tu tiempo gratis. Los 15 minutos gratis cubren una sesión completa de 5 preguntas.
 
 Con la prueba gratis necesitas que te quede al menos un minuto para empezar. La app te avisa cuando quedan unos cinco minutos y cuando queda uno, y si el tiempo se acaba en plena entrevista, la sesión termina ahí, conserva la respuesta que estabas dando y genera tu informe igualmente.
 
@@ -121,7 +121,7 @@ Con la prueba gratis necesitas que te quede al menos un minuto para empezar. La 
 
 Una entrevista de práctica funciona en cualquiera de los 97 idiomas de entrevista, que se elige con el mismo ajuste que una sesión en directo. El entrevistador formula sus preguntas en voz alta en 44 de ellos.
 
-Un idioma marcado como **solo texto** en el diálogo de configuración no tiene voz disponible. El entrevistador escribe sus preguntas en lugar de decirlas, el control **Estoy listo** sustituye al final del audio, y todo lo demás (la transcripción, las repreguntas, la puntuación y el informe) sigue igual.
+Un idioma marcado como **solo texto** en la ventana de inicio no tiene voz disponible. El entrevistador escribe sus preguntas en lugar de decirlas, el botón **Empezar a responder** sustituye al final del audio, y todo lo demás (la transcripción, las repreguntas, la puntuación y el informe) sigue igual.
 
 ---
 
