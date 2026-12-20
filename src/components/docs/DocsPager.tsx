@@ -29,7 +29,7 @@ export const DocsPager: React.FC<DocNeighbours> = ({ previous, next }) => {
               <ArrowLeft className="size-3.5" aria-hidden="true" />
               {t.previous}
             </span>
-            <span className="font-medium capitalize text-foreground group-hover:text-primary">
+            <span className="font-medium text-foreground group-hover:text-primary">
               {previous.title}
             </span>
           </LocalizedLink>
@@ -49,7 +49,7 @@ export const DocsPager: React.FC<DocNeighbours> = ({ previous, next }) => {
               {t.next}
               <ArrowRight className="size-3.5" aria-hidden="true" />
             </span>
-            <span className="font-medium capitalize text-foreground group-hover:text-primary">
+            <span className="font-medium text-foreground group-hover:text-primary">
               {next.title}
             </span>
           </LocalizedLink>

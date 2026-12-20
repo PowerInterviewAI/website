@@ -168,7 +168,12 @@ const SearchPanel: React.FC<{ groups: DocNavGroup[]; onClose: () => void }> = ({
   const options: Option[] = useMemo(() => {
     if (!searching) {
       return groups.flatMap((group) =>
-        group.docs.map((doc) => ({ key: doc.slug, slug: doc.slug, id: '', title: doc.title }))
+        group.docs.map((doc) => ({
+          key: doc.slug,
+          slug: doc.slug,
+          id: '',
+          title: (t.pages as Record<string, string>)[doc.slug] ?? doc.title,
+        }))
       );
     }
     return findInDocs(index ?? [], terms).map((entry) => ({
@@ -179,7 +184,7 @@ const SearchPanel: React.FC<{ groups: DocNavGroup[]; onClose: () => void }> = ({
       context: entry.heading ? entry.page : undefined,
       text: snippet(entry.text, terms),
     }));
-  }, [searching, groups, index, terms]);
+  }, [searching, groups, index, terms, t.pages]);
 
   useEffect(() => {
     listRef.current
@@ -291,7 +296,7 @@ const SearchPanel: React.FC<{ groups: DocNavGroup[]; onClose: () => void }> = ({
               <>
                 <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="min-w-0 flex-1">
-                  <span className={cn('block font-medium', !searching && 'capitalize')}>
+                  <span className="block font-medium">
                     <Marked text={option.title} terms={terms} />
                   </span>
                   {option.context && (

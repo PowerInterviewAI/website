@@ -50,7 +50,7 @@ export const DocsBreadcrumb: React.FC<DocsBreadcrumbProps> = ({ current }) => {
         {current && (
           <li className="flex items-center gap-1.5">
             <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-            <span aria-current="page" className="font-medium capitalize text-foreground">
+            <span aria-current="page" className="font-medium text-foreground">
               {current}
             </span>
           </li>
