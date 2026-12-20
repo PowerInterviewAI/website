@@ -80,15 +80,15 @@ Ein einzelner Screenshot einer langen Aufgabenstellung übersieht oft wichtige D
 - Beispieleingaben und erwartete Ausgaben
 - Relevante Randbedingungen oder Beispiele weiter unten
 
-Drücke für jede Aufnahme `Ctrl+Shift+F9` und dann `Ctrl+Shift+F11` zum Abschicken (mit `Ctrl+Shift+F10` löschst du die Aufnahmen, wenn dir ein Fehler passiert).
+Drücke für jeden Screenshot `Ctrl+Shift+F9` und dann `Ctrl+Shift+F11` zum Abschicken (mit `Ctrl+Shift+F10` löschst du die Screenshots, wenn dir ein Fehler passiert).
 
-Bei einer Nachfrage, etwa einem fehlschlagenden Test oder einer neuen Randbedingung, nimm nur den neuen Teil auf und schick ihn ab: Deine früheren Screenshots aus der Sitzung gehen mit (insgesamt bis zu 12 Bilder). Drücke `Ctrl+Shift+F10`, bevor du zu einer anderen Aufgabe wechselst, damit die alte nicht mit hineingemischt wird.
+Bei einer Nachfrage, etwa einem fehlschlagenden Test oder einer neuen Randbedingung, erstelle nur vom neuen Teil einen Screenshot und schick ihn ab: Deine früheren Screenshots aus der Sitzung gehen mit (insgesamt bis zu 12 Bilder). Drücke `Ctrl+Shift+F10`, bevor du zu einer anderen Aufgabe wechselst, damit die alte nicht mit hineingemischt wird.
 
 ---
 
 ## Tarnmodus und Fensterplatzierung {#stealth-mode-window-placement}
 
-Standardmäßig ist das App-Fenster von Bildschirmaufnahmen ausgeschlossen, um die angezeigten persönlichen Daten zu schützen. Unter macOS können manche neueren Rekorder und Meeting-Apps es trotzdem aufnehmen. Bevor du die App in einem echten Interview nutzt, vergewissere dich, dass der Arbeitgeber oder die Testplattform KI-Unterstützung erlaubt.
+Standardmäßig ist das App-Fenster von Bildschirmaufnahmen ausgeschlossen, um die angezeigten persönlichen Daten zu schützen. Unter macOS können manche neueren Aufnahmeprogramme und Meeting-Apps es trotzdem aufnehmen. Bevor du die App in einem echten Interview nutzt, vergewissere dich, dass der Arbeitgeber oder die Testplattform KI-Unterstützung erlaubt.
 
 ### Leg die Fensterposition vor dem Interview fest {#set-up-your-window-position-before-the-interview}
 
@@ -112,7 +112,7 @@ Wenn du zwei Monitore hast, lass deinen Videocall auf dem mit der Kamera und Pow
 Im Interview steuerst du die App größtenteils über die Tastatur. Übe, bis du:
 
 - Durch Vorschläge scrollen kannst, ohne auf die Tastatur zu schauen
-- Einen Screenshot aus dem Gedächtnis aufnehmen und abschicken kannst
+- Einen Screenshot aus dem Gedächtnis erstellen und abschicken kannst
 - Tarnmodus und Deckkraft ohne Zögern umschalten kannst
 
 Nach einem Tastenkürzel zu suchen, während eine Frage läuft, kostet dich die Aufmerksamkeit, die dem Interviewer gehören sollte.

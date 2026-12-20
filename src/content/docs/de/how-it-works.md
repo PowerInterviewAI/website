@@ -59,7 +59,7 @@ Nicht jeder Redebeitrag des Interviewers braucht eine Antwort. Bevor eine Anfrag
 
 ### Codevorschläge {#code-suggestions}
 
-Wenn du Screenshots aufnimmst, schickt die App sie an den Dienst für Codevorschläge und streamt die Antwort dann formatiert in den Bereich „Vorschläge auf Abruf“.
+Wenn du Screenshots erstellst, schickt die App sie an den Dienst für Codevorschläge und streamt die Antwort dann formatiert in den Bereich „Vorschläge auf Abruf“.
 
 ---
 

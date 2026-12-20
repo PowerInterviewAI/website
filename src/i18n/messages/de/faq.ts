@@ -30,7 +30,7 @@ export const faq: Faq = {
       question: 'Wie funktioniert der Datenschutz?',
       category: 'privacy',
       answer:
-        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dir auf allen Geräten zur Verfügung steht. Während einer Sitzung wird der Ton zur Transkription an unsere Dienste gestreamt, und aus Transkript und Profil entsteht jeder Vorschlag. Screenshots werden bei der Aufnahme hochgeladen und innerhalb von sechs Stunden gelöscht. Ton und Transkripte werden nie auf unseren Servern gespeichert. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen deine persönlichen Daten niemals.',
+        'Deine Interviewkonfiguration - vollständiger Name, Profil/Lebenslauf und Kontext - wird in deinem Konto gespeichert, damit sie dir auf allen Geräten zur Verfügung steht. Während einer Sitzung wird der Ton zur Transkription an unsere Dienste gestreamt, und aus Transkript und Profil entsteht jeder Vorschlag. Screenshots werden beim Erstellen hochgeladen und innerhalb von sechs Stunden gelöscht. Ton und Transkripte werden nie auf unseren Servern gespeichert. Dein Sitzungstoken und deine Geräteeinstellungen bleiben auf deinem Rechner. Wir verkaufen deine persönlichen Daten niemals.',
     },
     {
       question: 'Welches KI-Modell steckt hinter den Vorschlägen?',

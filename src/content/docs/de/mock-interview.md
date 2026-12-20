@@ -76,7 +76,7 @@ Diese Tastenkürzel funktionieren während eines Probeinterviews, zusammen mit d
 | Interview beenden (fragt vorher)              | `Ctrl+Shift+Q`         | `⌃⌥Q`         |
 | Stichpunkte / Ganze Sätze umschalten          | `Ctrl+Shift+F7`        | `⌃⌥F7`        |
 | Vorschlag scrollen (ab/auf/Ende)              | `Ctrl+Shift+[J, K, L]` | `⌃⌥[J, K, L]` |
-| Zoom vergrößern/verkleinern oder zurücksetzen | `Ctrl+Shift+[=, -, 0]` | `⌃⌥[=, -, 0]` |
+| Vergrößern/Verkleinern/Zurücksetzen           | `Ctrl+Shift+[=, -, 0]` | `⌃⌥[=, -, 0]` |
 
 Tarnmodus und Screenshots sind während eines Probeinterviews nicht verfügbar - sie sind für ein Live-Gespräch da, und hier gibt es kein Gespräch. Die Navigation ist gesperrt, solange die Sitzung läuft: Nutze **Interview beenden**, um sie zu verlassen.
 

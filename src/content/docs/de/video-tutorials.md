@@ -32,7 +32,7 @@ Nichts wird auf die Festplatte geschrieben, bis du es speicherst. „Stopp“ bi
 
 ## 5. Vorschläge auf Abruf: eine Coding-Runde im Tarnmodus {#5-triggered-suggestions-a-coding-round-in-stealth-mode}
 
-Eine Beispiel-Coding-Aufgabe, gelöst im Tarnmodus, ein Tastenkürzel nach dem anderen: das Fenster parken und abblenden, die ganze Aufgabe in mehreren Screenshots aufnehmen, abrufen, durch die Antwort scrollen, sie eintippen und ausführen. Nutze das zum Üben und nur in Interviews, die KI-Tools erlauben. (2 Minuten)
+Eine Beispiel-Coding-Aufgabe, gelöst im Tarnmodus, ein Tastenkürzel nach dem anderen: das Fenster parken und abblenden, die ganze Aufgabe mit mehreren Screenshots erfassen, abrufen, durch die Antwort scrollen, sie eintippen und ausführen. Nutze das zum Üben und nur in Interviews, die KI-Tools erlauben. (2 Minuten)
 
 ![Tutorial 5: eine Coding-Übungsrunde im Tarnmodus mit Vorschlägen auf Abruf](/media/tutorials/05-coding-round-stealth.mp4)
 

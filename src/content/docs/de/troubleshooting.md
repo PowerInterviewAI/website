@@ -189,9 +189,9 @@ Ließ sich das gewählte Gerät nicht öffnen - abgezogen, von einer anderen Anw
 
 ### Der Codevorschlag ist falsch oder geht an der Aufgabe vorbei {#code-suggestion-is-incorrect-or-does-not-address-the-problem}
 
-- Nimm zusätzliche Screenshots mit Grenzfällen, Randbedingungen oder Beispiel-Ein- und -Ausgaben auf (`Ctrl+Shift+F9` für jeden).
-- Lösche die vorherigen Screenshots (`Ctrl+Shift+F10`), bevor du Bilder für eine neue Aufgabe aufnimmst.
-- Zoome vor der Aufnahme auf den relevanten Teil der Aufgabe, damit das Modell Text in höherer Auflösung bekommt.
+- Erstelle zusätzliche Screenshots von Grenzfällen, Randbedingungen oder Beispiel-Ein- und -Ausgaben (`Ctrl+Shift+F9` für jeden).
+- Lösche die vorherigen Screenshots (`Ctrl+Shift+F10`), bevor du Screenshots für eine neue Aufgabe erstellst.
+- Zoome vor dem Screenshot auf den relevanten Teil der Aufgabe, damit das Modell Text in höherer Auflösung bekommt.
 
 ---
 

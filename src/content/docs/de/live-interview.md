@@ -103,11 +103,11 @@ Für Coding-Übungen und technische Interviews, die KI-Tools erlauben, kann Powe
 
 ### Ablauf {#workflow}
 
-1. Wenn eine Coding-Aufgabe auf dem Bildschirm erscheint (in deinem Browser, deiner IDE oder einem geteilten Bildschirm), drücke `Ctrl+Shift+F9`, um einen Screenshot aufzunehmen. Passt die Aufgabe auf einen einzigen Screenshot, erledigt `Ctrl+Shift+F12` Aufnahme und Abruf in einem Schritt.
-2. Du kannst bis zu **6 Screenshots** aufnehmen, um mehr Kontext zu liefern (z. B. Teile der Aufgabe weiter unten oder in anderen Tabs). Screenshots aus deinen früheren Anfragen in derselben Sitzung werden mitgeschickt, insgesamt bis zu 12 Bilder, sodass eine Nachfrage mit der ursprünglichen Aufgabe im Blick beantwortet wird.
+1. Wenn eine Coding-Aufgabe auf dem Bildschirm erscheint (in deinem Browser, deiner IDE oder einem geteilten Bildschirm), drücke `Ctrl+Shift+F9`, um einen Screenshot zu erstellen. Passt die Aufgabe auf einen einzigen Screenshot, erledigt `Ctrl+Shift+F12` Screenshot und Abruf in einem Schritt.
+2. Du kannst bis zu **6 Screenshots** erstellen, um mehr Kontext zu liefern (z. B. Teile der Aufgabe weiter unten oder in anderen Tabs). Screenshots aus deinen früheren Anfragen in derselben Sitzung werden mitgeschickt, insgesamt bis zu 12 Bilder, sodass eine Nachfrage mit der ursprünglichen Aufgabe im Blick beantwortet wird.
 3. Drücke `Ctrl+Shift+F11`, um die Screenshots zur Analyse zu schicken (nicht nötig, wenn du F12 verwendet hast). Wartet kein Screenshot, ruft dieselbe Taste stattdessen einen Vorschlag zum Gespräch ab.
 4. Die KI verarbeitet die Bilder und streamt einen Lösungsvorschlag mit hervorgehobenem Code in den Bereich **Vorschläge auf Abruf**, deine neueste Frage oben.
-5. Um die aufgenommenen Screenshots zu löschen (z. B. bei Fehlern oder wenn du zu einer neuen Aufgabe wechselst), drücke `Ctrl+Shift+F10`. Das löscht auch die früheren Screenshots, die sonst mitgeschickt würden.
+5. Um die erstellten Screenshots zu löschen (z. B. bei Fehlern oder wenn du zu einer neuen Aufgabe wechselst), drücke `Ctrl+Shift+F10`. Das löscht auch die früheren Screenshots, die sonst mitgeschickt würden.
 
 ![Video-Tutorial: eine Coding-Übungsrunde im Tarnmodus mit Vorschlägen auf Abruf](/media/tutorials/05-coding-round-stealth.mp4)
 
@@ -127,7 +127,7 @@ Der Bereich „Vorschläge auf Abruf“ hat eigene Tasten: U und I scrollen nach
 
 ## Tarnmodus {#stealth-mode}
 
-Standardmäßig ist das App-Fenster von Bildschirmaufnahmen ausgeschlossen, um die angezeigten persönlichen Daten zu schützen. Du kannst Aufnahmen zulassen, indem du unter Einstellungen **Fenster vor Bildschirmaufnahmen verbergen** ausschaltest, und die Einstellung gilt auch im Tarnmodus. Unter macOS ist der Schutz begrenzt: Neuere Rekorder und manche Meeting-Apps können das Fenster trotzdem aufnehmen. Diese Einstellung ändert nichts an den Regeln eines Arbeitgebers: Nutze die Live-Hilfe nur, wo KI-Unterstützung erlaubt ist.
+Standardmäßig ist das App-Fenster von Bildschirmaufnahmen ausgeschlossen, um die angezeigten persönlichen Daten zu schützen. Du kannst Aufnahmen zulassen, indem du unter Einstellungen **Fenster vor Bildschirmaufnahmen verbergen** ausschaltest, und die Einstellung gilt auch im Tarnmodus. Unter macOS ist das Verbergen nur eingeschränkt möglich: Neuere Aufnahmeprogramme und manche Meeting-Apps können das Fenster trotzdem aufnehmen. Diese Einstellung ändert nichts an den Regeln eines Arbeitgebers: Nutze die Live-Hilfe nur, wo KI-Unterstützung erlaubt ist.
 
 Beim Tarnmodus geht es um **Fokuskontrolle**. Er ist verfügbar, sobald ein Live-Interview läuft. Ist er aktiv, wird das Fenster zu einem durchklickbaren Overlay, das deiner Coding-Aufgabe, deiner IDE oder deinem Videocall nicht den Fokus stiehlt, und seine Taskleisten-Schaltfläche (unter macOS das Dock-Symbol) ist ausgeblendet. Du behältst jederzeit die volle Kontrolle über Tastatur und Maus.
 
@@ -252,16 +252,16 @@ Unter macOS ist der Grundmodifikator **Control+Option** (`⌃⌥`) statt `Ctrl+S
 | Aktion                                             | Windows                         | macOS         |
 | -------------------------------------------------- | ------------------------------- | ------------- |
 | Sitzung stoppen und Tarnmodus beenden              | `Ctrl+Shift+Q`                  | `⌃⌥Q`         |
-| Tarnmodus ein-/ausschalten                         | `Ctrl+Shift+M`                  | `⌃⌥M`         |
+| Tarnmodus umschalten                               | `Ctrl+Shift+M`                  | `⌃⌥M`         |
 | Deckkraft im Tarnmodus wechseln                    | `Ctrl+Shift+N`                  | `⌃⌥N`         |
 | Stichpunkte / Ganze Sätze umschalten               | `Ctrl+Shift+F7`                 | `⌃⌥F7`        |
 | Fenster positionieren (Ziffernblock)               | `Ctrl+Shift+1` – `Ctrl+Shift+9` | `⌃⌥1` – `⌃⌥9` |
 | Fenster verschieben                                | `Ctrl+Alt+Shift+Arrow`          | `⌃⌥⇧Arrow`    |
 | Fenstergröße ändern                                | `Ctrl+Win+Shift+Arrow`          | `⌃⌥⌘Arrow`    |
-| Zoom vergrößern/verkleinern oder zurücksetzen      | `Ctrl+Shift+[=, -, 0]`          | `⌃⌥[=, -, 0]` |
+| Vergrößern/Verkleinern/Zurücksetzen                | `Ctrl+Shift+[=, -, 0]`          | `⌃⌥[=, -, 0]` |
 | Bereich der Live-Vorschläge scrollen (ab/auf/Ende) | `Ctrl+Shift+[J, K, L]`          | `⌃⌥[J, K, L]` |
 | Bereich der Vorschläge auf Abruf scrollen          | `Ctrl+Shift+[U, I, O]`          | `⌃⌥[U, I, O]` |
-| Bildschirm aufnehmen                               | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
-| Aufnahmen löschen                                  | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
+| Screenshot erstellen                               | `Ctrl+Shift+F9`                 | `⌃⌥F9`        |
+| Screenshots löschen                                | `Ctrl+Shift+F10`                | `⌃⌥F10`       |
 | Vorschlag abrufen                                  | `Ctrl+Shift+F11`                | `⌃⌥F11`       |
-| Aufnehmen, falls keine wartet, dann abrufen        | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
+| Mit Screenshots abrufen (ggf. vorher erstellen)    | `Ctrl+Shift+F12`                | `⌃⌥F12`       |
