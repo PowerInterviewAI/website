@@ -127,7 +127,7 @@ Le panneau Suggestions à la demande a ses propres touches : U et I descendent
 
 ## Mode furtif {#stealth-mode}
 
-Par défaut, la fenêtre de l’application est exclue des captures d’écran afin de protéger les données personnelles qu’elle affiche. Vous pouvez autoriser la capture en désactivant **Masquer la fenêtre des captures d’écran** dans les **Réglages**, et ce choix s’applique aussi en mode furtif. Sur macOS, la protection est limitée : les enregistreurs récents et certaines applications de visioconférence peuvent malgré tout capturer la fenêtre. Ce réglage ne change rien aux règles d’un employeur : n’utilisez l’aide en direct que là où l’assistance par IA est permise.
+Par défaut, la fenêtre de l’application est exclue des captures d’écran afin de protéger les données personnelles qu’elle affiche. Vous pouvez autoriser la capture en désactivant **Masquer la fenêtre lors des captures d’écran** dans les **Réglages**, et ce choix s’applique aussi en mode furtif. Sur macOS, la protection est limitée : les enregistreurs récents et certaines applications de visioconférence peuvent malgré tout capturer la fenêtre. Ce réglage ne change rien aux règles d’un employeur : n’utilisez l’aide en direct que là où l’assistance par IA est permise.
 
 Le mode furtif est une affaire de **contrôle du focus**. Il est disponible une fois qu’un entretien en direct est lancé. Quand il est actif, la fenêtre devient un calque traversable par les clics qui ne prend pas le focus à votre exercice de code, à votre IDE ou à votre appel vidéo, et son bouton dans la barre des tâches (l’icône du Dock sur macOS) est masqué. Vous gardez à tout moment le plein contrôle de votre clavier et de votre souris.
 

@@ -32,11 +32,11 @@ Choisissez **Démarrer un entretien d’entraînement** sur l’écran d’accue
 
 ![Fenêtre de configuration de l’entretien d’entraînement](/media/docs/mock/setup.png)
 
-| Réglage              | Options                              | Remarques                                                                                              |
-| -------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| **Niveau**           | Junior, Confirmé, Senior, Staff+     | Détermine la profondeur des questions et ce que les réponses doivent apporter.                          |
-| **Difficulté**       | Échauffement, Standard, Difficile    | Indépendante du niveau : un entretien junior difficile, cela existe vraiment.                           |
-| **Questions posées** | 3, 5, 8 ou 12                        | Chaque durée indique à peu près combien de temps elle prend, et quelle part en couvre votre temps gratuit. |
+| Réglage                 | Options                              | Remarques                                                                                              |
+| ----------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| **Niveau**              | Junior, Confirmé, Senior, Staff+     | Détermine la profondeur des questions et ce que les réponses doivent apporter.                          |
+| **Difficulté**          | Échauffement, Standard, Difficile    | Indépendante du niveau : un entretien junior difficile, cela existe vraiment.                           |
+| **Nombre de questions** | 3, 5, 8 ou 12                        | Chaque durée indique à peu près combien de temps elle prend, et quelle part en couvre votre temps gratuit. |
 
 La langue de l’entretien est le même réglage que celui de l’assistant en direct, modifié au même endroit : changez-la ici et l’assistant en direct suit, et inversement.
 
@@ -65,7 +65,7 @@ Les questions sont de quatre types (**comportementales**, **techniques**, **situ
 | **Suggestions en direct** (ampoule)       | Montre ce que l’assistant en direct aurait répondu, dans un panneau à côté de la question. Elles apparaissent peu après que la question a été entièrement posée, et uniquement pour la question affichée. **Activées par défaut**, et réglables aussi dans les Réglages et dans la configuration initiale. Désactivez-les pour une séance où l’objectif est de construire votre réponse sans aide. |
 | **Indices seulement / Phrases complètes** | Change la présentation de ces suggestions. L’assistant en direct utilise le même réglage.                                                                                                                                                                                                                                                           |
 | **Terminer l’entretien**                  | Vous demande confirmation, puis met fin à la séance. Ce qui a été répondu est quand même noté ; le reste est abandonné.                                                                                                                                                                                                                              |
-| **Je suis prêt**                          | N’apparaît que pour une question que le recruteur a écrite au lieu de la prononcer (voir [Langues](#languages)). Votre réponse est enregistrée à partir du moment où vous appuyez dessus : vous pouvez donc lire la question d’abord.                                                                                                                 |
+| **Je commence**                           | N’apparaît que pour une question que le recruteur a écrite au lieu de la prononcer (voir [Langues](#languages)). Votre réponse est enregistrée à partir du moment où vous appuyez dessus : vous pouvez donc lire la question d’abord.                                                                                                                 |
 
 Une question accueillie par une minute entière de silence est enregistrée comme passée et notée comme telle, comme elle le serait lors d’un véritable entretien. Il n’y a ni bouton pour passer ni bouton pour répéter, pour la même raison.
 
@@ -121,7 +121,7 @@ Pendant l’essai gratuit, il vous faut au moins une minute restante pour commen
 
 Un entretien d’entraînement se déroule dans n’importe laquelle des 97 langues d’entretien, choisie avec le même réglage qu’une séance en direct. Le recruteur pose ses questions à voix haute dans 44 d’entre elles.
 
-Une langue marquée **texte seul** dans la fenêtre de configuration n’a pas de voix disponible. Le recruteur écrit ses questions au lieu de les prononcer, le bouton **Je suis prêt** remplace la fin de l’audio, et tout le reste (transcription, relances, notation, rapport) est inchangé.
+Une langue marquée **texte seul** dans la fenêtre de configuration n’a pas de voix disponible. Le recruteur écrit ses questions au lieu de les prononcer, le bouton **Je commence** remplace la fin de l’audio, et tout le reste (transcription, relances, notation, rapport) est inchangé.
 
 ---
 
