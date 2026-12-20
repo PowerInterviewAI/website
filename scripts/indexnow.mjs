@@ -53,11 +53,17 @@ async function urlsToSubmit() {
   const site = files.filter((file) => file.startsWith('src/') || file.startsWith('public/'));
   if (site.length === 0) return [];
 
-  const docs = site.map((file) => file.match(/^src\/content\/docs\/([\w-]+)\.md$/)?.[1]);
+  // src/content/docs/<slug>.md is the English page (/docs/<slug>), and
+  // src/content/docs/<locale>/<slug>.md its translation (/<locale>/docs/<slug>).
+  const docs = site.map((file) => {
+    const match = file.match(/^src\/content\/docs\/(?:([a-z]{2})\/)?([\w-]+)\.md$/);
+    return match && `${SITE}${match[1] ? `/${match[1]}` : ''}/docs/${match[2]}`;
+  });
   if (docs.every(Boolean)) {
-    // Only doc markdown changed. The docs are English-only, one URL each (see sitemap.ts).
+    // Only doc markdown changed: name those pages, as far as the live sitemap lists them (a
+    // translation it does not list falls back to English and is not its own page).
     const live = new Set(await sitemapUrls());
-    return docs.map((slug) => `${SITE}/docs/${slug}`).filter((url) => live.has(url));
+    return [...new Set(docs)].filter((url) => live.has(url));
   }
   return sitemapUrls();
 }
