@@ -8,7 +8,7 @@ import { Backdrop } from '@/components/ui/backdrop';
 import { TOUR_VIDEO } from '@/config/homeMedia';
 import { LANGUAGE_COUNT } from '@/config/languages';
 import { SECTIONS } from '@/config/routes';
-import type { Locale } from '@/i18n/config';
+import { type Locale, LOCALE_META } from '@/i18n/config';
 import { pluralize } from '@/i18n/format';
 import { getMessages } from '@/i18n/messages';
 
@@ -57,7 +57,7 @@ export const HeroSection: React.FC<{ locale: Locale }> = ({ locale }) => {
                   wraps inside its own block. */}
               {sentences(t.title).map((sentence, i) => (
                 <React.Fragment key={i}>
-                  {i > 0 && ' '}
+                  {i > 0 && LOCALE_META[locale].space}
                   <span className="inline-block">{sentence}</span>
                 </React.Fragment>
               ))}
