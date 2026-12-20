@@ -72,7 +72,7 @@ export const faq: Faq = {
       question: '¿Puedo usarlo durante una entrevista real?',
       category: 'privacy',
       answer:
-        'La ayuda en directo puede funcionar junto a Zoom, Google Meet o Teams, pero algunas empresas y plataformas de evaluación no permiten la asistencia de IA. Revisa las normas de cada entrevista y úsala solo donde esté permitida. La ventana de la app se excluye por defecto de las capturas de pantalla para proteger los datos personales que muestra.',
+        'La ayuda en directo puede funcionar junto a Zoom, Google Meet o Teams, pero algunas empresas y plataformas de evaluación no permiten la asistencia de IA. Revisa las normas de cada entrevista y úsala solo donde esté permitida.',
     },
     {
       question: '¿Cuánto cuesta una entrevista de práctica?',

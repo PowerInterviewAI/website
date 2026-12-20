@@ -72,7 +72,7 @@ export const faq: Faq = {
       question: '可以在正式面试中使用吗？',
       category: 'privacy',
       answer:
-        '实时帮助可在 Zoom、Google Meet 或 Teams 旁运行，但部分雇主和测评平台不允许使用 AI 辅助。请事先了解每场面试的规定，仅在允许时使用。为保护窗口中显示的个人信息，应用窗口默认不会被屏幕捕获。',
+        '实时帮助可在 Zoom、Google Meet 或 Teams 旁运行，但部分雇主和测评平台不允许使用 AI 辅助。请事先了解每场面试的规定，仅在允许时使用。',
     },
     {
       question: '一次模拟面试要花多少钱？',

@@ -72,7 +72,7 @@ export const faq: Faq = {
       question: 'Kann ich es in einem echten Interview nutzen?',
       category: 'privacy',
       answer:
-        'Die Live-Hilfe kann neben Zoom, Google Meet oder Teams laufen, aber manche Arbeitgeber und Testplattformen erlauben keine KI-Unterstützung. Prüfe die Regeln jedes Interviews und nutze sie nur, wo sie zulässig ist. Das App-Fenster ist standardmäßig von Bildschirmaufnahmen ausgeschlossen, um die angezeigten persönlichen Daten zu schützen.',
+        'Die Live-Hilfe kann neben Zoom, Google Meet oder Teams laufen, aber manche Arbeitgeber und Testplattformen erlauben keine KI-Unterstützung. Prüfe die Regeln jedes Interviews und nutze sie nur, wo sie zulässig ist.',
     },
     {
       question: 'Was kostet ein Probeinterview?',

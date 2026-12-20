@@ -72,7 +72,7 @@ export const faq: Faq = {
       question: 'Puis-je l’utiliser pendant un véritable entretien ?',
       category: 'privacy',
       answer:
-        'L’aide en direct peut fonctionner à côté de Zoom, Google Meet ou Teams, mais certains employeurs et plateformes d’évaluation n’autorisent pas l’assistance par IA. Vérifiez les règles de chaque entretien et utilisez-la uniquement lorsqu’elle est permise. La fenêtre de l’application est exclue par défaut des captures d’écran afin de protéger les données personnelles affichées.',
+        'L’aide en direct peut fonctionner à côté de Zoom, Google Meet ou Teams, mais certains employeurs et plateformes d’évaluation n’autorisent pas l’assistance par IA. Vérifiez les règles de chaque entretien et utilisez-la uniquement lorsqu’elle est permise.',
     },
     {
       question: 'Combien coûte un entretien d’entraînement ?',

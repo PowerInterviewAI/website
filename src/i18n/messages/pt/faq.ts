@@ -72,7 +72,7 @@ export const faq: Faq = {
       question: 'Posso usar durante uma entrevista real?',
       category: 'privacy',
       answer:
-        'A ajuda ao vivo pode funcionar ao lado do Zoom, Google Meet ou Teams, mas algumas empresas e plataformas de avaliação não permitem assistência de IA. Verifique as regras de cada entrevista e use apenas onde for permitido. Por padrão, a janela do app fica fora das capturas de tela para proteger os dados pessoais exibidos.',
+        'A ajuda ao vivo pode funcionar ao lado do Zoom, Google Meet ou Teams, mas algumas empresas e plataformas de avaliação não permitem assistência de IA. Verifique as regras de cada entrevista e use apenas onde for permitido.',
     },
     {
       question: 'Quanto custa uma entrevista simulada?',

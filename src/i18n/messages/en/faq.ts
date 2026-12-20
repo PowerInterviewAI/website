@@ -84,7 +84,7 @@ export const faq = {
       question: 'Can I use it during a real interview?',
       category: 'privacy',
       answer:
-        'Live help can run beside Zoom, Google Meet or Teams, but some employers and assessment platforms do not allow AI assistance. Check the rules for each interview and use it only where it is permitted. The app window is excluded from screen capture by default to protect the personal details it shows.',
+        'Live help can run beside Zoom, Google Meet or Teams, but some employers and assessment platforms do not allow AI assistance. Check the rules for each interview and use it only where it is permitted.',
     },
     {
       question: 'What does a mock interview cost?',
