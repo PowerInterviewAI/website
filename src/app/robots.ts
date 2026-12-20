@@ -49,6 +49,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: AI_AND_SEARCH_CRAWLERS, allow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    // No `host`: it is a Yandex-only directive (retired by Yandex in 2018) that Bing's robots.txt
+    // tester reports as an error. The canonical tags and the apex-to-www redirect say the same.
   };
 }
