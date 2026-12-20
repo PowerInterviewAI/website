@@ -1,9 +1,9 @@
 import type { Hero } from '../en/hero';
 
 export const hero: Hero = {
-  title: '면접은 연습으로 준비하고, 실전은 도움을 받으세요.',
+  title: '면접은 미리 연습하고, 실전에서는 든든한 지원을 받으세요.',
   subtitle:
-    '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 자막과 답변 포인트를 띄우세요. 모든 직무, 내 언어로.',
+    '모든 답변을 채점하는 AI 면접관과 소리 내어 연습하고, 실제 통화에서는 Zoom, Meet, Teams 옆에 실시간 전사와 답변 포인트를 띄워 두세요. 어떤 직무든, 내 언어로.',
   free: '15분 무료',
   noCard: '신용카드 불필요',
 
@@ -15,7 +15,7 @@ export const hero: Hero = {
     rolesLabel: '직무',
     roles: 'IT뿐 아니라 모든 직무',
     privacyLabel: '개인정보',
-    privacy: '전사 내용은 저장되지 않음',
+    privacy: '전사 기록은 저장하지 않음',
   },
 
   account: {
@@ -37,14 +37,14 @@ export const hero: Hero = {
     free: '무료 다운로드',
     stickyNote: '15분 무료',
     mobileNote: 'Power Interview AI는 Windows PC와 Mac에서 실행됩니다.',
-    shareLink: 'PC로 링크 보내기',
-    copyLink: 'PC용 링크 복사',
+    shareLink: '내 PC로 링크 보내기',
+    copyLink: 'PC에서 열 링크 복사',
     linkCopied: '링크 복사됨',
-    shareText: 'PC에 Power Interview AI 다운로드',
+    shareText: 'PC에서 Power Interview AI 다운로드하기',
   },
 
   surface: {
-    preview: '면접 미리보기',
+    preview: '면접 미리 보기',
     before: '면접 전',
     during: '면접 중',
     mock: '모의 면접',
@@ -54,12 +54,12 @@ export const hero: Hero = {
     you: '나',
     score: '점수',
     strength: '강점',
-    gap: '개선점',
+    gap: '보완점',
     suggestion: '제안',
     language: '면접 언어',
     yours: '브라우저 언어',
-    pauseLanguages: '언어 미리보기 일시정지',
-    playLanguages: '언어 미리보기 재생',
+    pauseLanguages: '언어 미리 보기 일시 정지',
+    playLanguages: '언어 미리 보기 재생',
     allLanguages: '전체 {count}개 언어',
   },
 
@@ -93,23 +93,23 @@ export const hero: Hero = {
 
   install: {
     eyebrow: '설치',
-    title: '무료 15분 시작하기',
-    description: '앱을 다운로드하고 이력서를 추가한 뒤 오늘 밤 첫 모의 면접을 시작하세요.',
+    title: '무료 15분으로 시작하기',
+    description: '앱을 다운로드하고 이력서를 추가한 뒤, 오늘 밤 바로 첫 모의 면접을 해 보세요.',
     more: '다른 설치 방법',
     tabCli: '명령줄',
     tabInstaller: '설치 프로그램',
-    tabSource: '소스에서',
+    tabSource: '소스 코드',
     windows: 'Windows',
     macos: 'macOS',
     copy: '설치 명령어 복사',
     copied: '복사됨',
-    versionAgnostic: '버전과 무관한 명령어를 보여 줍니다 - 릴리스는 설치할 때 조회됩니다.',
+    versionAgnostic: '버전과 관계없이 쓸 수 있는 명령어입니다. 릴리스는 설치할 때 조회합니다.',
     windowsInstaller: 'Windows 설치 프로그램',
     latestRelease: '최신 릴리스',
     macArm: 'macOS - Apple 실리콘',
     macIntel: 'macOS - Intel',
     viewReleases: 'GitHub에서 모든 릴리스 보기',
-    sourceText: '저장소를 클론해 소스에서 실행하세요. Node.js 22.15 이상이 필요합니다.',
+    sourceText: '저장소를 클론해 소스 코드에서 실행하세요. Node.js 22.15 이상이 필요합니다.',
     viewBuild: '빌드 방법 보기',
   },
 };

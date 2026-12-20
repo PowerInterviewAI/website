@@ -234,7 +234,7 @@ v1.9.5보다 오래된 릴리스에서 업데이트한 경우에 발생합니다
 
 ### 로그아웃하고 내 계정 데이터를 지우고 싶습니다 {#i-want-to-sign-out-and-remove-my-account-data}
 
-계정 메뉴(내비게이션 레일 아래쪽의 내 이름 머리글자, 또는 제목 표시줄의 ☰)를 열고 **로그아웃**을 선택하세요. 세션 토큰과 기기 설정 같은 로컬 데이터는 Electron Store가 사용자 프로필 폴더(Windows는 `%AppData%\power-interview-ai`, macOS는 `~/Library/Application Support/power-interview-ai`)에서 관리합니다. 로그아웃한 뒤 이 폴더를 직접 지우면 로컬에 저장된 데이터가 모두 지워집니다. 면접 설정(이름, 프로필/이력서, 배경 정보)은 그 폴더가 아니라 계정에 저장되므로 다음에 로그인하면 복원됩니다.
+계정 메뉴(탐색 막대 아래쪽의 내 이름 머리글자, 또는 제목 표시줄의 ☰)를 열고 **로그아웃**을 선택하세요. 세션 토큰과 기기 설정 같은 로컬 데이터는 Electron Store가 사용자 프로필 폴더(Windows는 `%AppData%\power-interview-ai`, macOS는 `~/Library/Application Support/power-interview-ai`)에서 관리합니다. 로그아웃한 뒤 이 폴더를 직접 지우면 로컬에 저장된 데이터가 모두 지워집니다. 면접 설정(이름, 프로필/이력서, 배경 정보)은 그 폴더가 아니라 계정에 저장되므로 다음에 로그인하면 복원됩니다.
 
 ### 앱이 자동으로 로그아웃됩니다 {#the-app-is-logging-me-out-automatically}
 

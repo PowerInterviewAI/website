@@ -23,7 +23,7 @@ export const docs: Docs = {
     'mock-interview': '모의 면접',
     'live-interview': '실시간 면접',
     'best-practices': '모범 사례',
-    'how-it-works': '작동 방식',
+    'how-it-works': '작동 원리',
     troubleshooting: '문제 해결',
   },
   search: {
@@ -41,9 +41,9 @@ export const docs: Docs = {
   help: {
     updated: '최종 업데이트: {date}',
     title: '아직 해결되지 않았나요?',
-    body: '어떤 문제가 있었는지와 사용 중인 버전을 알려 주세요. 해결을 도와드리겠습니다.',
-    email: '지원팀에 이메일',
-    discord: 'Discord에서 질문',
+    body: '어떤 문제가 있었는지, 어떤 버전을 쓰고 있는지 알려 주세요. 해결할 수 있도록 도와드리겠습니다.',
+    email: '지원팀에 이메일 보내기',
+    discord: 'Discord에서 질문하기',
   },
   pager: {
     label: '문서 페이지 이동',
@@ -58,7 +58,7 @@ export const docs: Docs = {
   },
   notFound: {
     heading: '문서에 없는 페이지입니다',
-    body: '찾으시는 가이드가 없거나 이름이 바뀌었습니다. 문서 목록에서 시작하거나 아래 문서 중 하나를 골라 보세요.',
+    body: '찾으시는 가이드가 없거나 이름이 바뀌었습니다. 문서 목록에서 다시 찾아보거나 아래 가이드 중 하나를 골라 보세요.',
     all: '전체 문서',
     home: '홈으로 돌아가기',
   },
