@@ -127,7 +127,7 @@ The Triggered Suggestions panel has its own keys: U and I move down and up, O ju
 
 ## Stealth Mode
 
-By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture with **Allow screen capture** in Configuration, and the setting applies in stealth mode too. On macOS the protection is limited: newer recorders and some meeting apps can still capture the window. This setting does not change an employer's rules: use live help only where AI assistance is permitted.
+By default, the app window is excluded from screen capture to protect the personal details it shows. You can allow capture by turning off **Hide window from screen capture** in Configuration, and the setting applies in stealth mode too. On macOS the protection is limited: newer recorders and some meeting apps can still capture the window. This setting does not change an employer's rules: use live help only where AI assistance is permitted.
 
 Stealth mode is about **focus control**. It is available once a live interview is running. When active, the window becomes a click-through overlay that will not steal focus from your coding challenge, IDE, or video call, and its taskbar button (the Dock icon on macOS) is hidden. You stay in full control of your keyboard and mouse at all times.
 
