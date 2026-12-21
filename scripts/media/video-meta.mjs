@@ -8,11 +8,12 @@
  * shallow, so git cannot say when a file was first added. Run this after adding or replacing a
  * video and commit the result:
  *
- *   node scripts/media/video-meta.mjs
+ *   node scripts/media/video-meta.mjs && pnpm exec prettier --write src/config/videos.ts
  *
  * The publish date is the commit that first added the file at its path (a re-recorded clip at
  * the same URL keeps its date, which is what Google asks for); a file not yet committed gets
- * today. Needs ffprobe on PATH and a full (not shallow) clone.
+ * the current time. Written with a timezone, which Google asks for in `uploadDate`. Needs ffprobe
+ * on PATH and a full (not shallow) clone.
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -38,7 +39,9 @@ const walk = (dir) =>
     return entry.isDirectory() ? walk(full) : entry.name.endsWith('.mp4') ? [full] : [];
   });
 
-const today = new Date().toISOString().slice(0, 10);
+/** A date as UTC to the second: 2026-11-23T18:27:04Z. */
+const utc = (date) => date.toISOString().replace(/\.\d+Z$/, 'Z');
+const now = new Date();
 const entries = walk(path.join(publicDir, 'media'))
   .map((file) => {
     const src = '/' + path.relative(publicDir, file).split(path.sep).join('/');
@@ -47,11 +50,11 @@ const entries = walk(path.join(publicDir, 'media'))
         run('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file])
       )
     );
-    const added = run('git', ['log', '--diff-filter=A', '--format=%cs', '--', file])
+    const added = run('git', ['log', '--diff-filter=A', '--format=%cI', '--', file])
       .split('\n')
       .filter(Boolean)
       .pop();
-    return { src, seconds, uploadDate: added ?? today };
+    return { src, seconds, uploadDate: utc(added ? new Date(added) : now) };
   })
   .sort((a, b) => a.src.localeCompare(b.src));
 
@@ -68,7 +71,7 @@ fs.writeFileSync(
  */
 export interface VideoMeta {
   seconds: number;
-  /** YYYY-MM-DD. */
+  /** ISO 8601 in UTC, with the time: Google warns about a date without a timezone. */
   uploadDate: string;
 }
 
